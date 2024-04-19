@@ -1,0 +1,15 @@
+#include "human.hpp"
+class Client : public Human
+{
+private:
+    // TODO add cart as a member after product is implemented
+    bool wants_invoice;
+
+public:
+    // TODO Implement after product is implemented
+    // void add_to_cart();
+    void ask_question() const;
+    void check_price() const;
+    void go_to_register() const;
+    virtual void pick_action();
+};

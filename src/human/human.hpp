@@ -2,7 +2,7 @@
 #pragma once
 class Human
 {
-private:
+protected:
     static void validate_name(const std::string &first_name, const std::string &last_name);
     std::string first_name;
     std::string last_name;

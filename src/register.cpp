@@ -5,9 +5,17 @@ void Register::assign_cashier(const Cashier &cashier)
 }
 void Register::handle_client()
 {
-    std::shared_ptr<Client> client = client_queue.front();
+    if (!this->is_open())
+    {
+        // throw a custom error here
+        // cant handle a client in a closed register
+    }
+    if (!client_queue.empty())
+    {
+        std::shared_ptr<Client> client = client_queue.front();
 
-    this->employee.value()->handle_client(*client);
+        this->employee.value()->handle_client(*client);
+    }
 }
 Register::Register()
 {

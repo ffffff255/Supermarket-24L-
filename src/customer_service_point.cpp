@@ -1,9 +1,6 @@
 #include "customer_service_point.hpp"
-void CustomerServicePoint::assign_employee(const Employee &employee)
-{
-    this->employee = std::make_unique<Employee>(employee);
-}
-bool CustomerServicePoint::is_open() const
+
+bool CustomerServicePoint::is_open()
 {
     return this->employee.has_value();
 }

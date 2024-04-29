@@ -1,5 +1,6 @@
 #include "human/cashier.hpp"
 #include "human/client.hpp"
+#include "bill/bill.hpp"
 #include "customer_service_point.hpp"
 #include <queue>
 #include <optional>
@@ -9,6 +10,8 @@ class Register : public CustomerServicePoint
 {
 private:
     std::optional<std::shared_ptr<Cashier>> cashier;
+    std::vector<std::shared_ptr<Bill>> bills;
+    std::optional<std::shared_ptr<Bill>> current_bill;
 
 public:
     Register();

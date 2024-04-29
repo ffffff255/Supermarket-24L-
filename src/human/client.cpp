@@ -19,3 +19,7 @@ std::shared_ptr<Product> Client::remove_from_cart()
     cart.pop_back();
     return last_element;
 }
+bool Client::get_wants_invoice() const
+{
+    return wants_invoice;
+}

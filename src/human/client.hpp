@@ -17,6 +17,7 @@ public:
     bool is_cart_empty() const;
     void ask_question() const;
     void check_price() const;
+    bool get_wants_invoice() const;
     void go_to_register() const;
     virtual void pick_action();
     virtual ~Client();

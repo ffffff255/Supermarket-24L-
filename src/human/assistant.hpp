@@ -3,5 +3,5 @@
 class Assistant : public Employee
 {
 public:
-    void handle_client(Client &client);
+    bool handle_client(Client &client);
 };

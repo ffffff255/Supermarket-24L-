@@ -7,6 +7,9 @@
 
 class Register : public CustomerServicePoint
 {
+private:
+    std::optional<std::shared_ptr<Cashier>> cashier;
+
 public:
     Register();
     // TODO for now it's a void

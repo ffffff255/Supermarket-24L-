@@ -5,6 +5,6 @@ class Employee : public Human
 {
 public:
     using Human::Human;
-    virtual void handle_client(Client &client);
+    // virtual bool handle_client(Client &client);
     virtual ~Employee();
 };

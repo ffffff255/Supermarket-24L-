@@ -1,5 +1,6 @@
 #include "supermarket.hpp"
 #include "iostream"
+#include "product/hygiene_product.hpp"
 // TODO write a proper constructor, this is all for tests
 Supermarket::Supermarket(const unsigned int &total_registers, const unsigned int &open_registers)
 {
@@ -20,7 +21,7 @@ Supermarket::Supermarket(const unsigned int &total_registers, const unsigned int
         this->registers[i]->assign_cashier(cashier);
     }
     Client client = Client("Jonh", "Client", 135);
-    // client.add_to_cart(Product("Product1", 1230));
+    client.add_to_cart(std::make_shared<HygieneProduct>(HygieneProduct("Product1", 100)));
     this->registers[0]->add_client(client);
 }
 void Supermarket::handle_registers()

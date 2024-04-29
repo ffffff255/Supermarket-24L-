@@ -1,8 +1,14 @@
 #include "cashier.hpp"
 #include <iostream>
-void Cashier::handle_client(Client &client)
+#include <optional>
+std::optional<std::shared_ptr<Product>> Cashier::scan_product(std::shared_ptr<Client> client)
 {
-    auto product = client.remove_from_cart();
-    std::cout << product->get_name() << " " << product->get_vat_ammount() << "\n";
     std::cout << "I  am a cashier\n";
+    if (!client->is_cart_empty())
+    {
+        auto product = client->remove_from_cart();
+        std::cout << product->get_name() << " " << product->get_brutto_price() << "\n";
+        return product;
+    }
+    return std::nullopt;
 }

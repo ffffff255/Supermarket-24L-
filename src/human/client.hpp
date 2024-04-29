@@ -12,8 +12,7 @@ private:
 
 public:
     using Human::Human;
-    // TODO Implement after product is implemented
-    void add_to_cart(const Product &product);
+    void add_to_cart(std::shared_ptr<Product> product);
     std::shared_ptr<Product> remove_from_cart();
     bool is_cart_empty() const;
     void ask_question() const;

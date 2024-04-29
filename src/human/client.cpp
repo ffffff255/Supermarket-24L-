@@ -1,9 +1,9 @@
 #include "client.hpp"
 Client::~Client() {}
 void Client::pick_action() {}
-void Client::add_to_cart(const Product &product)
+void Client::add_to_cart(std::shared_ptr<Product> product)
 {
-    this->cart.push_back(std::make_shared<Product>(std::move(product)));
+    this->cart.push_back(product);
 }
 bool Client::is_cart_empty() const
 {

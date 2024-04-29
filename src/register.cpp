@@ -1,0 +1,15 @@
+#include "register.hpp"
+void Register::assign_cashier(const Cashier &cashier)
+{
+    this->employee = std::make_unique<Cashier>(cashier);
+}
+void Register::handle_client()
+{
+    std::shared_ptr<Client> client = client_queue.front();
+
+    this->employee.value()->handle_client(*client);
+}
+Register::Register()
+{
+    this->employee = std::nullopt;
+}

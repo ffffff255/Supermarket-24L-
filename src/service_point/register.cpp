@@ -1,6 +1,6 @@
 #include "register.hpp"
-#include "bill/invoice.hpp"
-#include "bill/receipt.hpp"
+#include "../bill/invoice.hpp"
+#include "../bill/receipt.hpp"
 void Register::assign_cashier(const Cashier &cashier)
 {
     this->employee = std::make_unique<Cashier>(cashier);

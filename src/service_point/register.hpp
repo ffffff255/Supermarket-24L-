@@ -1,6 +1,6 @@
-#include "human/cashier.hpp"
-#include "human/client.hpp"
-#include "bill/bill.hpp"
+#include "../human/cashier.hpp"
+#include "../human/client.hpp"
+#include "../bill/bill.hpp"
 #include "customer_service_point.hpp"
 #include <queue>
 #include <optional>

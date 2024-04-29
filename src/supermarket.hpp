@@ -1,4 +1,4 @@
-#include "register.hpp"
+#include "service_point/register.hpp"
 #include "human/assistant.hpp"
 #include <utility>
 class Supermarket

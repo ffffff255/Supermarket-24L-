@@ -18,9 +18,6 @@ public:
     // TODO for now it's a void
     // The client we will be handling is the first one in the queue
     void handle_client();
-    // bool is_open() const;
     // TODO Maybe change the argument type to pointer
     void assign_cashier(const Cashier &cashier);
-    // Abandon in class hierarchy
-    void close_register();
 };

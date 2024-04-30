@@ -8,6 +8,7 @@ enum class Location
     Hygiene,
     Drinks,
     Unspecified,
+    ServicePoint,
 };
 
 std::ostream &operator<<(std::ostream &os, const Location &location);

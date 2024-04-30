@@ -10,5 +10,6 @@ std::optional<std::shared_ptr<Product>> Cashier::scan_product(std::shared_ptr<Cl
         std::cout << product->get_name() << " " << product->get_brutto_price() << "\n";
         return product;
     }
+    std::cout << "Handing bill\n";
     return std::nullopt;
 }

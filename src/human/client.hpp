@@ -9,6 +9,7 @@ private:
     // TODO add cart as a member after product is implemented
     std::vector<std::shared_ptr<Product>> cart;
     bool wants_invoice;
+    Location location;
 
 public:
     using Human::Human;
@@ -19,6 +20,8 @@ public:
     void check_price() const;
     bool get_wants_invoice() const;
     void go_to_register() const;
+    Location get_location() const;
+    void set_location(const Location &location);
     virtual void pick_action();
     virtual ~Client();
 };

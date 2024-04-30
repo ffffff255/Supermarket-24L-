@@ -27,19 +27,19 @@ void Register::handle_client()
             {
                 current_bill = std::make_shared<Receipt>(Receipt());
             }
-            auto product = this->cashier.value()->scan_product(client);
-            if (product)
-            {
-                current_bill.value()->add_product(product.value());
-            }
-            else
-            {
-                // Done handling the client
-                // We can just give him the bill and let him go
-                this->bills.push_back(current_bill.value());
-                current_bill.reset();
-                this->client_queue.pop();
-            }
+        }
+        auto product = this->cashier.value()->scan_product(client);
+        if (product)
+        {
+            current_bill.value()->add_product(product.value());
+        }
+        else
+        {
+            // Done handling the client
+            // We can just give him the bill and let him go
+            this->bills.push_back(current_bill.value());
+            current_bill.reset();
+            this->client_queue.pop();
         }
     }
 }

@@ -10,6 +10,7 @@ void CustomerServicePoint::close_point()
 }
 void CustomerServicePoint::add_client(Client &client)
 {
+    client.set_location(Location::ServicePoint);
     this->client_queue.push(std::make_unique<Client>(client));
 }
 CustomerServicePoint::CustomerServicePoint()
@@ -19,3 +20,7 @@ CustomerServicePoint::CustomerServicePoint()
 void CustomerServicePoint::handle_client() {}
 
 CustomerServicePoint::~CustomerServicePoint() {}
+unsigned int CustomerServicePoint::queue_length() const
+{
+    return client_queue.size();
+}

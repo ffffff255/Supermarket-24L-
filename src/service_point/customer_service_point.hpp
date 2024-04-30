@@ -3,6 +3,7 @@
 #include <queue>
 #include <optional>
 #include <memory>
+#pragma once
 class CustomerServicePoint
 {
 protected:
@@ -12,6 +13,7 @@ protected:
     std::queue<std::shared_ptr<Client>> client_queue;
 
 public:
+    unsigned int queue_length() const;
     CustomerServicePoint();
     // TODO for now it's a void
     // The client we will be handling is the first one in the queue

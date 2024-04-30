@@ -23,3 +23,12 @@ bool Client::get_wants_invoice() const
 {
     return wants_invoice;
 }
+Location Client::get_location() const
+{
+    return location;
+}
+
+void Client::set_location(const Location &location)
+{
+    this->location = location;
+}

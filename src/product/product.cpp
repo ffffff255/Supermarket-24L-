@@ -7,7 +7,7 @@ void Product::validate_name(std::string name)
     }
 }
 
-Product::Product(std::string name, unsigned int price)
+Product::Product(const std::string &name, const unsigned int &price)
 {
     validate_name(name);
     this->name = name;

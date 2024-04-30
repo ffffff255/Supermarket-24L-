@@ -7,7 +7,7 @@ private:
     unsigned int volume;
 
 public:
-    using Product::Product;
+    DrinkProduct(const std::string &name, const unsigned int &price);
     unsigned int get_brutto_price() const;
     Location get_location() const;
 };

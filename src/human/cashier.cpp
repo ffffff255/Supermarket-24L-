@@ -13,3 +13,4 @@ std::optional<std::shared_ptr<Product>> Cashier::scan_product(std::shared_ptr<Cl
     std::cout << "Handing bill\n";
     return std::nullopt;
 }
+Cashier::Cashier(const std::string &first_name, const std::string &last_name, const unsigned int &id) : Employee{first_name, last_name, id} {}

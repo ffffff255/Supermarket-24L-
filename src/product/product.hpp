@@ -23,7 +23,7 @@ protected:
     std::string name;
 
 public:
-    Product(std::string name, unsigned int price);
+    Product(const std::string &name, const unsigned int &price);
     virtual ~Product();
     void set_price(const unsigned int &price);
     void set_name(const std::string &name);

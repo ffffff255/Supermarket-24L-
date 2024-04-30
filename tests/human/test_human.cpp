@@ -1,5 +1,5 @@
-#include "../includes/catch_amalgamated.hpp"
-#include "../src/human/human.hpp"
+#include "../../includes/catch_amalgamated.hpp"
+#include "../../src/human/human.hpp"
 TEST_CASE("Init")
 {
     SECTION("Valid init")

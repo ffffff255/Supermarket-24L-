@@ -7,3 +7,4 @@ unsigned int DrinkProduct::get_brutto_price() const
 {
     return (this->price * 108) / 100;
 }
+DrinkProduct::DrinkProduct(const std::string &name, const unsigned int &price) : Product(name, price) {}

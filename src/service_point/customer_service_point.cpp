@@ -8,10 +8,11 @@ void CustomerServicePoint::close_point()
 {
     this->employee.reset();
 }
-void CustomerServicePoint::add_client(Client &client)
+void CustomerServicePoint::add_client(std::shared_ptr<Client> client)
 {
-    client.set_location(Location::ServicePoint);
-    this->client_queue.push(std::make_unique<Client>(client));
+    // TODO probably change how this works
+    client->set_location(Location::ServicePoint);
+    this->client_queue.push(client);
 }
 CustomerServicePoint::CustomerServicePoint()
 {

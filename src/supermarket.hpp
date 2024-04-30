@@ -15,6 +15,7 @@ private:
 public:
     Supermarket(const unsigned int &total_registers, const unsigned int &open_registers, const unsigned int &total_helpdesks, const unsigned int &open_helpdesks);
     std::shared_ptr<Register> get_least_popular_register();
+    std::shared_ptr<HelpDesk> get_least_popular_helpdesk();
     void handle_registers();
     void handle_helpdesks();
 };

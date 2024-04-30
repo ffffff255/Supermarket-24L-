@@ -41,6 +41,25 @@ TEST_CASE("Base product")
         REQUIRE(product.get_brutto_price() == 120);
     }
 }
+TEST_CASE("Operator==")
+{
+    SECTION("Product comparison")
+    {
+        auto product = Product("Name", 100);
+        auto product2 = Product("Name", 100);
+        auto product3 = Product("Name1", 100);
+        auto product4 = Product("Name", 150);
+        REQUIRE(product2 == product);
+        REQUIRE(product != product3);
+        REQUIRE(product != product4);
+    }
+    SECTION("Different type")
+    {
+        auto product = Product("Name", 100);
+        auto product2 = HygieneProduct("Name", 100);
+        REQUIRE(product != product2);
+    }
+}
 TEST_CASE("Hygiene product")
 {
     SECTION("Valid init")

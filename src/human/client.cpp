@@ -32,3 +32,13 @@ void Client::set_location(const Location &location)
 {
     this->location = location;
 }
+Client::Client(const std::string &first_name, const std::string &last_name, const unsigned int &client_id) : Human(first_name, last_name, client_id), wants_invoice{false}, location{Location::Unspecified}
+{
+}
+Client::Client(const std::string &first_name, const std::string &last_name, const unsigned int &client_id, const bool &wants_invoice) : Human(first_name, last_name, client_id), wants_invoice{wants_invoice}, location{Location::Unspecified}
+{
+}
+const std::vector<std::shared_ptr<Product>> &Client::get_cart() const
+{
+    return this->cart;
+}

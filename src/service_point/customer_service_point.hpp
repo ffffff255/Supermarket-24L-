@@ -22,6 +22,6 @@ public:
     // TODO Maybe change the argument type to pointer
     // Abandon in class hierarchy
     void close_point();
-    void add_client(Client &client);
+    void add_client(std::shared_ptr<Client> client);
     virtual ~CustomerServicePoint();
 };

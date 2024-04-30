@@ -7,7 +7,7 @@ std::optional<std::shared_ptr<Client>> HelpDesk::answer_question()
     if (!client_queue.empty())
     {
         auto client = client_queue.front();
-        std::cout << "Client: " << client->get_first_name() << " " << client->get_last_name() << "asked a question\n";
+        std::cout << "Client: " << client->get_first_name() << " " << client->get_last_name() << " asked a question\n";
         client_queue.pop();
         return client;
     }

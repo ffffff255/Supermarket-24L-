@@ -62,6 +62,7 @@ void Supermarket::handle_helpdesks()
         }
     }
 }
+
 std::shared_ptr<Register> Supermarket::get_least_popular_register()
 {
     auto cmp = [](std::shared_ptr<Register> &register1, std::shared_ptr<Register> &register2)
@@ -77,5 +78,22 @@ std::shared_ptr<Register> Supermarket::get_least_popular_register()
         return register1->queue_length() < register2->queue_length();
     };
     std::vector<std::shared_ptr<Register>>::iterator min_element = std::min_element(registers.begin(), registers.end(), cmp);
+    return *min_element;
+}
+std::shared_ptr<HelpDesk> Supermarket::get_least_popular_helpdesk()
+{
+    auto cmp = [](std::shared_ptr<HelpDesk> &helpdesk1, std::shared_ptr<HelpDesk> &helpdesk2)
+    {
+        if (!helpdesk1->is_open())
+        {
+            return false;
+        }
+        if (!helpdesk2->is_open())
+        {
+            return true;
+        }
+        return helpdesk1->queue_length() < helpdesk2->queue_length();
+    };
+    std::vector<std::shared_ptr<HelpDesk>>::iterator min_element = std::min_element(helpdesks.begin(), helpdesks.end(), cmp);
     return *min_element;
 }

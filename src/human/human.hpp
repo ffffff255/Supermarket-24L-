@@ -4,9 +4,9 @@ class Human
 {
 protected:
     static void validate_name(const std::string &first_name, const std::string &last_name);
+    unsigned int id;
     std::string first_name;
     std::string last_name;
-    unsigned int id;
 
 public:
     Human(const std::string &first_name, const std::string &last_name, const unsigned int &id);

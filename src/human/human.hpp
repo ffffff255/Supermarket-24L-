@@ -16,5 +16,6 @@ public:
     std::string get_first_name() const;
     std::string get_last_name() const;
     unsigned int get_id() const;
+    bool operator==(const Human &rh) const;
     virtual ~Human();
 };

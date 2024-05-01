@@ -9,6 +9,7 @@ std::optional<std::shared_ptr<Client>> HelpDesk::answer_question()
         auto client = client_queue.front();
         std::cout << "Client: " << client->get_first_name() << " " << client->get_last_name() << " asked a question\n";
         client_queue.pop();
+        client->set_location(Location::Drinks);
         return client;
     }
     return std::nullopt;

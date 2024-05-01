@@ -8,6 +8,8 @@
 
 class Register : public CustomerServicePoint
 {
+    friend class Supermarket;
+
 private:
     std::optional<std::shared_ptr<Cashier>> cashier;
     std::vector<std::shared_ptr<Bill>> bills;

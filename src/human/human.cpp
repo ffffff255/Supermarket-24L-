@@ -42,4 +42,8 @@ unsigned int Human::get_id() const
 {
     return this->id;
 }
+bool Human::operator==(const Human &rh) const
+{
+    return rh.get_first_name() == this->first_name && rh.get_last_name() == this->last_name && this->id == rh.get_id();
+}
 Human::~Human() {}

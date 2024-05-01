@@ -9,6 +9,7 @@ enum class Location
     Drinks,
     Unspecified,
     ServicePoint,
+    Outside,
 };
 
 std::ostream &operator<<(std::ostream &os, const Location &location);

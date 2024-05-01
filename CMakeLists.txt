@@ -4,6 +4,7 @@ SET(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} ${GCC_COMPILE_FLAGS}")
 project(SupermarketSimulation)
 
 add_executable(simulation src/main.cpp 
+src/simulation.cpp
 src/supermarket.cpp
 src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/human/assistant.cpp 
 src/service_point/customer_service_point.cpp src/service_point/register.cpp src/service_point/help_desk.cpp

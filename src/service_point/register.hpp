@@ -17,7 +17,6 @@ private:
 
 public:
     Register();
-    // TODO for now it's a void
     // The client we will be handling is the first one in the queue
     void handle_client();
     // TODO Maybe change the argument type to pointer

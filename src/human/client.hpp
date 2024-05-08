@@ -20,7 +20,6 @@ enum class Action
 class Client : public Human
 {
 private:
-    // TODO add cart as a member after product is implemented
     std::vector<std::shared_ptr<Product>> cart;
     bool wants_invoice;
     Location location;

@@ -2,6 +2,7 @@
 #include "iostream"
 #include "product/hygiene_product.hpp"
 #include "human/assistant.hpp"
+#include "errors.hpp"
 #include <algorithm>
 #include <format>
 // TODO write a proper constructor, this is all for tests
@@ -11,12 +12,12 @@ Supermarket::Supermarket(const unsigned int &total_registers, const unsigned int
     if (total_registers < open_registers)
     {
         // TODO make custom error for this
-        throw std::invalid_argument("Can't have more open registers than total registers");
+        throw RegisterAmountError("Can't have more open registers than total registers");
     }
     if (total_helpdesks < open_helpdesks)
     {
         // TODO make custom error for this
-        throw std::invalid_argument("Can't have more open registers than total registers");
+        throw HelpdeskAmountError("Can't have more open registers than total registers");
     }
     for (unsigned int i = 0; i < total_registers; i++)
     {
@@ -150,7 +151,7 @@ void Supermarket::handle_roaming_clients(RandomType &random_engine)
         case Action::GoToLocation:
             // everything was done in the function already
             // change the way we display where the client went
-            std::cout << std::format("Client: {} {} has gone to {} section\n", client->get_first_name(), client->get_last_name(), (int)client->get_location());
+            std::cout << std::format("Client: {} {} has gone to ", client->get_first_name(), client->get_last_name()) << client->get_location() << " section\n";
             break;
         case Action::PickProduct:
             // TODO write the actual logic for this

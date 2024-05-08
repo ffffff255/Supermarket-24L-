@@ -66,6 +66,12 @@ std::ostream &operator<<(std::ostream &os, const Location &location)
     case Location::Unspecified:
         os << "Unspecified";
         break;
+    case Location::ServicePoint:
+        os << "ServicePoint";
+        break;
+    case Location::Outside:
+        os << "Outside";
+        break;
     default:
         break;
     }

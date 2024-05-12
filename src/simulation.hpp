@@ -4,11 +4,11 @@ class Simulation
 {
 private:
     unsigned int current_tick;
-    unsigned int tick_ammount;
+    unsigned int tick_amount;
     void load_config(const std::string &config_filepath);
     // Highly questionable approach but it doesn't require unnecessary initializations
-    std::unique_ptr<Supermarket> supermarket;
-    std::vector<std::shared_ptr<Client>> clients;
+    Supermarket supermarket;
+    std::vector<std::unique_ptr<Client>> clients;
     RandomType random_engine;
     void handle_clients();
 

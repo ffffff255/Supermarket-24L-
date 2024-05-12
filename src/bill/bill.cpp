@@ -1,31 +1,31 @@
 #include "bill.hpp"
-void Bill::add_product(std::shared_ptr<Product> product)
+
+void Bill::add_product(std::unique_ptr<Product> product) noexcept
 {
-    this->products.push_back(product);
+    this->products.push_back(std::move(product));
 }
-Bill::Bill()
-{
-}
-Bill::~Bill() {}
-unsigned int Bill::calculate_brutto_sum() const
+
+unsigned int Bill::calculate_brutto_sum() const noexcept
 {
     unsigned int sum = 0;
-    for (auto &&product : products)
+    for (const auto &product : products)
     {
         sum += product->get_brutto_price();
     }
     return sum;
 }
-unsigned int Bill::calculate_netto_sum() const
+
+unsigned int Bill::calculate_netto_sum() const noexcept
 {
     unsigned int sum = 0;
-    for (auto &&product : products)
+    for (const auto &product : products)
     {
         sum += product->get_netto_price();
     }
     return sum;
 }
-unsigned int Bill::calculate_vat_sum() const
+
+unsigned int Bill::calculate_vat_sum() const noexcept
 {
     return this->calculate_brutto_sum() - this->calculate_netto_sum();
 }

@@ -1,16 +1,18 @@
 #include "cashier.hpp"
 #include <iostream>
 #include <optional>
-std::optional<std::shared_ptr<Product>> Cashier::scan_product(std::shared_ptr<Client> client)
+
+std::optional<std::unique_ptr<Product>> Cashier::scan_product(const std::unique_ptr<Client> &client)
 {
-    std::cout << "I  am a cashier\n";
-    if (!client->is_cart_empty())
+    std::cout << "I am a cashier\n";
+    if (!client->cart_empty())
     {
         auto product = client->remove_from_cart();
         std::cout << product->get_name() << " " << product->get_brutto_price() << "\n";
         return product;
     }
     std::cout << "Handing bill\n";
-    return std::nullopt;
+    return {};
 }
+
 Cashier::Cashier(const std::string &first_name, const std::string &last_name, const unsigned int &id) : Employee{first_name, last_name, id} {}

@@ -1,5 +1,6 @@
 #include "employee.hpp"
 #pragma once
+
 class Assistant : public Employee
 {
 public:

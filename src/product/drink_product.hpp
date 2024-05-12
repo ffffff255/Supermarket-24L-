@@ -1,5 +1,6 @@
 #include "product.hpp"
 #pragma once
+
 class DrinkProduct : public Product
 {
 private:
@@ -8,6 +9,6 @@ private:
 
 public:
     DrinkProduct(const std::string &name, const unsigned int &price);
-    unsigned int get_brutto_price() const;
-    Location get_location() const;
+    unsigned int get_brutto_price() const noexcept;
+    Location get_location() const noexcept;
 };

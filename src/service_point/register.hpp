@@ -11,14 +11,14 @@ class Register : public CustomerServicePoint
     friend class Supermarket;
 
 private:
-    std::optional<std::shared_ptr<Cashier>> cashier;
-    std::vector<std::shared_ptr<Bill>> bills;
-    std::optional<std::shared_ptr<Bill>> current_bill;
+    std::optional<std::unique_ptr<Cashier>> employee;
+    std::vector<std::unique_ptr<Bill>> bills;
+    std::optional<std::unique_ptr<Bill>> current_bill;
 
 public:
-    Register();
+    Register() noexcept;
     // The client we will be handling is the first one in the queue
     void handle_client();
     // TODO Maybe change the argument type to pointer
-    void assign_cashier(const Cashier &cashier);
+    void assign_cashier(const Cashier &cashier) noexcept;
 };

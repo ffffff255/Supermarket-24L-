@@ -1,27 +1,25 @@
 #include "customer_service_point.hpp"
 
-bool CustomerServicePoint::is_open()
+bool CustomerServicePoint::is_open() const noexcept
 {
-    return this->employee.has_value();
+    return this->employee != nullptr;
 }
-void CustomerServicePoint::close_point()
+
+void CustomerServicePoint::close_point() noexcept
 {
     this->employee.reset();
 }
-void CustomerServicePoint::add_client(std::shared_ptr<Client> client)
+
+void CustomerServicePoint::add_client(std::unique_ptr<Client> client)
 {
     // TODO probably change how this works
     client->set_location(Location::ServicePoint);
-    this->client_queue.push(client);
+    this->client_queue.push(std::move(client));
 }
-CustomerServicePoint::CustomerServicePoint()
-{
-    this->employee = std::nullopt;
-};
+
 void CustomerServicePoint::handle_client() {}
 
-CustomerServicePoint::~CustomerServicePoint() {}
-unsigned int CustomerServicePoint::queue_length() const
+unsigned int CustomerServicePoint::queue_length() const noexcept
 {
     return client_queue.size();
 }

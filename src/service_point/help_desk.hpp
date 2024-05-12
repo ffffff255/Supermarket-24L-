@@ -5,8 +5,8 @@
 class HelpDesk : public CustomerServicePoint
 {
 public:
-    HelpDesk();
+    HelpDesk() noexcept;
     void assign_assistant(const Assistant &assistant);
-    std::optional<std::shared_ptr<Client>> answer_question();
+    std::optional<std::unique_ptr<Client>> answer_question();
     void handle_client();
 };

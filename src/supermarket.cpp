@@ -26,7 +26,7 @@ Supermarket::Supermarket(const unsigned int &total_registers, const unsigned int
     }
     for (unsigned int i = 0; i < open_registers; i++)
     {
-        this->registers[i]->assign_cashier(Cashier("John", "Cashier", i));
+        this->registers[i]->assign_cashier(std::make_unique<Cashier>("John", "Cashier", i));
     }
     for (unsigned int i = 0; i < total_helpdesks; i++)
     {
@@ -34,7 +34,7 @@ Supermarket::Supermarket(const unsigned int &total_registers, const unsigned int
     }
     for (unsigned int i = 0; i < open_helpdesks; i++)
     {
-        this->helpdesks[i]->assign_assistant(Assistant("John", "Assistant", i));
+        this->helpdesks[i]->assign_assistant(std::make_unique<Assistant>("John", "Assistant", i));
     }
 }
 

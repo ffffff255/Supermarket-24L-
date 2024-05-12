@@ -20,5 +20,5 @@ public:
     // The client we will be handling is the first one in the queue
     void handle_client();
     // TODO Maybe change the argument type to pointer
-    void assign_cashier(const Cashier &cashier) noexcept;
+    void assign_cashier(std::unique_ptr<Cashier> cashier) noexcept;
 };

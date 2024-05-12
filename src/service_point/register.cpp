@@ -2,9 +2,9 @@
 #include "../bill/invoice.hpp"
 #include "../bill/receipt.hpp"
 
-void Register::assign_cashier(const Cashier &cashier) noexcept
+void Register::assign_cashier(std::unique_ptr<Cashier> cashier) noexcept
 {
-    this->employee = std::make_unique<Cashier>(cashier);
+    this->employee = std::move(cashier);
 }
 
 void Register::handle_client()

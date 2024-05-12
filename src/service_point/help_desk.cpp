@@ -16,9 +16,9 @@ std::optional<std::unique_ptr<Client>> HelpDesk::answer_question()
     return {};
 }
 
-void HelpDesk::assign_assistant(const Assistant &assistant)
+void HelpDesk::assign_assistant(std::unique_ptr<Assistant> assistant)
 {
-    this->employee = std::make_unique<Assistant>(assistant);
+    this->employee = std::move(assistant);
 }
 
 void HelpDesk::handle_client() {}

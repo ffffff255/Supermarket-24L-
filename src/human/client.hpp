@@ -38,4 +38,5 @@ public:
     const Location &get_location() const noexcept;
     void set_location(const Location &location) noexcept;
     virtual Action pick_action(RandomType &random_engine);
+    virtual ~Client() = default;
 };

@@ -50,12 +50,12 @@ void Simulation::handle_clients()
 }
 void Simulation::run()
 {
-    clients.push_back(std::move(std::make_unique<Client>(Client("John", "1", 1))));
-    clients.push_back(std::move(std::make_unique<Client>(Client("John", "2", 2))));
-    clients.push_back(std::move(std::make_unique<Client>(Client("John", "3", 3))));
-    clients.push_back(std::move(std::make_unique<Client>(Client("John", "4", 4))));
-    clients.push_back(std::move(std::make_unique<Client>(Client("John", "5", 5))));
-    clients.push_back(std::move(std::make_unique<Client>(Client("John", "6", 6))));
+    clients.push_back(std::move(std::make_unique<Client>("John", "1", 1)));
+    clients.push_back(std::move(std::make_unique<Client>("John", "2", 2)));
+    clients.push_back(std::move(std::make_unique<Client>("John", "3", 3)));
+    clients.push_back(std::move(std::make_unique<Client>("John", "4", 4)));
+    clients.push_back(std::move(std::make_unique<Client>("John", "5", 5)));
+    clients.push_back(std::move(std::make_unique<Client>("John", "6", 6)));
     while (current_tick < tick_amount)
     {
         supermarket.handle_roaming_clients(this->random_engine);

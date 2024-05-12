@@ -12,14 +12,15 @@ private:
     std::vector<std::unique_ptr<Register>> registers;
     std::vector<std::unique_ptr<HelpDesk>> helpdesks;
     // TODO dear GOD, change that before we submit the project
-    void move_client_to_service_point(const std::unique_ptr<CustomerServicePoint> &csp, std::unique_ptr<Client> client, ClientIterator &clit);
+    void move_client_to_register(const std::vector<std::unique_ptr<Register>>::iterator &reg, std::unique_ptr <Client> client, ClientIterator &clit);
+    void move_client_to_helpdesk(const std::vector<std::unique_ptr<HelpDesk>>::iterator &desk, std::unique_ptr <Client> client, ClientIterator &clit);
     // Stores product type and quantity
     // std::vector<std::pair<Product, unsigned int>> stocked_products;
 
 public:
     Supermarket(const unsigned int &total_registers, const unsigned int &open_registers, const unsigned int &total_helpdesks, const unsigned int &open_helpdesks);
-    std::unique_ptr<Register> get_least_popular_register();
-    std::unique_ptr<HelpDesk> get_least_popular_helpdesk();
+    std::vector<std::unique_ptr<Register>>::iterator get_least_popular_register();
+    std::vector<std::unique_ptr<HelpDesk>>::iterator get_least_popular_helpdesk();
     void handle_registers();
     void handle_helpdesks();
     void handle_roaming_clients(RandomType &random_engine);

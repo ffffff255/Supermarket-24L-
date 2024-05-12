@@ -62,6 +62,6 @@ void Simulation::run()
         supermarket.handle_registers();
         supermarket.handle_helpdesks();
         this->handle_clients();
-        current_tick++;
+        ++current_tick;
     }
 }

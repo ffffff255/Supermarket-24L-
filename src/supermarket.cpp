@@ -63,7 +63,7 @@ void Supermarket::handle_helpdesks()
     }
 }
 
-std::unique_ptr<Register> Supermarket::get_least_popular_register()
+std::vector<std::unique_ptr<Register>>::iterator Supermarket::get_least_popular_register()
 {
     auto cmp = [](const std::unique_ptr<Register> &register1, const std::unique_ptr<Register> &register2)
     {
@@ -77,11 +77,10 @@ std::unique_ptr<Register> Supermarket::get_least_popular_register()
         }
         return register1->queue_length() < register2->queue_length();
     };
-    std::vector<std::unique_ptr<Register>>::iterator min_element = std::min_element(registers.begin(), registers.end(), cmp);
-    return std::move(*min_element);
+    return std::min_element(registers.begin(), registers.end(), cmp);
 }
 
-std::unique_ptr<HelpDesk> Supermarket::get_least_popular_helpdesk()
+std::vector<std::unique_ptr<HelpDesk>>::iterator Supermarket::get_least_popular_helpdesk()
 {
     auto cmp = [](const std::unique_ptr<HelpDesk> &helpdesk1, const std::unique_ptr<HelpDesk> &helpdesk2)
     {
@@ -95,8 +94,7 @@ std::unique_ptr<HelpDesk> Supermarket::get_least_popular_helpdesk()
         }
         return helpdesk1->queue_length() < helpdesk2->queue_length();
     };
-    std::vector<std::unique_ptr<HelpDesk>>::iterator min_element = std::min_element(helpdesks.begin(), helpdesks.end(), cmp);
-    return std::move(*min_element);
+    return std::min_element(helpdesks.begin(), helpdesks.end(), cmp);
 }
 
 void Supermarket::collect_bills()
@@ -123,9 +121,16 @@ void Supermarket::add_client(std::unique_ptr<Client> client) noexcept
     this->roaming_clients.push_back(std::move(client));
 }
 
-void Supermarket::move_client_to_service_point(const std::unique_ptr<CustomerServicePoint> &csp, std::unique_ptr<Client> client, ClientIterator &client_it)
+void Supermarket::move_client_to_register(const std::vector<std::unique_ptr<Register>>::iterator &reg, std::unique_ptr<Client> client, ClientIterator &client_it)
 {
-    csp->add_client(std::move(client));
+    (*reg)->add_client(std::move(client));
+    std::erase(roaming_clients, nullptr);
+    --client_it;
+}
+
+void Supermarket::move_client_to_helpdesk(const std::vector<std::unique_ptr<HelpDesk>>::iterator &desk, std::unique_ptr<Client> client, ClientIterator &client_it)
+{
+    (*desk)->add_client(std::move(client));
     std::erase(roaming_clients, nullptr);
     --client_it;
 }
@@ -143,11 +148,11 @@ void Supermarket::handle_roaming_clients(RandomType &random_engine)
         case Action::AskQuestion:
             std::cout << std::format("Client: {} {} has gone to the helpdesk to ask question\n", (*it)->get_first_name(), (*it)->get_last_name());
             // Add client to helpdesk
-            this->move_client_to_service_point(this->get_least_popular_helpdesk(), std::move((*it)), it);
+            this->move_client_to_helpdesk(this->get_least_popular_helpdesk(), std::move((*it)), it);
             break;
         case Action::GoToRegister:
             std::cout << std::format("Client: {} {} has gone to the register\n", (*it)->get_first_name(), (*it)->get_last_name());
-            this->move_client_to_service_point(this->get_least_popular_register(), std::move((*it)), it);
+            this->move_client_to_register(this->get_least_popular_register(), std::move((*it)), it);
             break;
         case Action::GoToLocation:
             // everything was done in the function already

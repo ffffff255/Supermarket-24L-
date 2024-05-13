@@ -69,19 +69,24 @@ void Client::set_random_location(RandomType &random_engine) noexcept
         break;
     }
 }
+Action Client::handle_get_action_outside_shop(unsigned int &random_num) const
+{
+
+    random_num %= 2;
+    if (random_num)
+        return Action::EnterMarket;
+    return Action::Wait;
+    // Calling pick action on a client at a service point shouldn't happen
+    // Maybe we could throw an error
+}
 
 Action Client::pick_action(RandomType &random_engine)
 {
     unsigned int random_num = random_engine();
-
     if (location == Location::Outside)
     {
-        random_num %= 2;
-        if (random_num) return Action::EnterMarket;
-        return Action::Wait;
+        return handle_get_action_outside_shop(random_num);
     }
-    // Calling pick action on a client at a service point shouldn't happen
-    // Maybe we could throw an error
     if (location == Location::ServicePoint || location == Location::Unspecified)
     {
         return Action::Wait;

@@ -19,11 +19,12 @@ enum class Action
 
 class Client : public Human
 {
-private:
+protected:
     std::vector<std::unique_ptr<Product>> cart;
     const bool wants_invoice;
     Location location;
     void set_random_location(RandomType &random_engine) noexcept;
+    Action handle_get_action_outside_shop(unsigned int &random_num) const;
 
 public:
     Client(const std::string &first_name, const std::string &last_name, const unsigned int &id);

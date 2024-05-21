@@ -82,3 +82,8 @@ std::ostream &operator<<(std::ostream &os, const Product &product)
     os << product.get_name() << " " << product.get_location() << " " << product.get_brutto_price();
     return os;
 }
+
+bool Product::operator==(const Product &rh) const noexcept
+{
+    return this->name == rh.get_name() && this->get_brutto_price() == rh.get_brutto_price() && this->get_location() == rh.get_location();
+}

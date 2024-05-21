@@ -35,5 +35,5 @@ public:
     virtual unsigned int get_brutto_price() const noexcept;
     virtual Location get_location() const noexcept;
     friend std::ostream &operator<<(std::ostream &os, const Product &product);
-    bool operator==(const Product &rh) const noexcept = default;
+    bool operator==(const Product &rh) const noexcept;
 };

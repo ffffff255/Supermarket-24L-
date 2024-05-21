@@ -34,7 +34,7 @@ TEST_CASE("Cart methods")
     {
         auto client = Client("John", "Client", 150, true);
         auto product = Product("Name", 100);
-        client.add_to_cart(std::make_shared<Product>(product));
+        client.add_to_cart(std::make_unique<Product>(product));
         REQUIRE(product == *client.get_cart()[0]);
     }
     SECTION("Remove from cart")
@@ -42,10 +42,10 @@ TEST_CASE("Cart methods")
         auto client = Client("John", "Client", 150, true);
         auto product = Product("Name", 100);
         auto product2 = Product("Name2", 100);
-        client.add_to_cart(std::make_shared<Product>(product));
-        client.add_to_cart(std::make_shared<Product>(product2));
-        REQUIRE(product2 == *client.remove_from_cart());
-        REQUIRE(product == *client.remove_from_cart());
-        REQUIRE(client.is_cart_empty());
+        client.add_to_cart(std::make_unique<Product>(product));
+        client.add_to_cart(std::make_unique<Product>(product2));
+        REQUIRE(product2 == *(client.remove_from_cart()));
+        REQUIRE(product == *(client.remove_from_cart()));
+        REQUIRE(client.cart_empty());
     }
 }

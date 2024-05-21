@@ -9,7 +9,8 @@ src/supermarket.cpp
 src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/human/assistant.cpp 
 src/service_point/customer_service_point.cpp src/service_point/register.cpp src/service_point/help_desk.cpp
 src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp
-src/bill/bill.cpp src/bill/receipt.cpp src/bill/invoice.cpp)
+src/bill/bill.cpp src/bill/receipt.cpp src/bill/invoice.cpp
+src/errors.cpp)
 add_executable(test_human tests/human/test_human.cpp src/human/human.cpp)
 add_executable(test_client tests/human/test_human.cpp src/human/human.cpp src/human/client.cpp src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp)
 add_executable(test_cashier tests/human/test_human.cpp src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp)

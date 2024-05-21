@@ -4,13 +4,13 @@
 
 TEST_CASE("Scan product")
 {
-    auto client = std::make_shared<Client>(Client("John", "Client", 150, true));
+    auto client = std::make_unique<Client>(Client("John", "Client", 150, true));
     auto product = Product("Name", 100);
-    client->add_to_cart(std::make_shared<Product>(product));
+    client->add_to_cart(std::make_unique<Product>(product));
     auto cashier = Cashier("Mike", "Cashier", 152);
     auto scanned_product = cashier.scan_product(client);
     REQUIRE(scanned_product);
-    REQUIRE(*scanned_product.value() == product);
+    REQUIRE(*(scanned_product.value()) == product);
     scanned_product = cashier.scan_product(client);
     REQUIRE(!scanned_product);
 }

@@ -1,28 +1,25 @@
-#include "human.hpp"
-#include "../product/product.hpp"
+#pragma once
 #include <memory>
 #include <vector>
 #include <random>
-using RandomType = std::linear_congruential_engine<std::uint_fast32_t, 48271, 0, 2147483647>;
-#pragma once
+#include "../product/product.hpp"
+#include "human.hpp"
 
 enum class Action
 {
-    GoToRegister,
-    CheckPrice,
-    GoToLocation,
     AskQuestion,
+    GoToLocation,
+    CheckPrice,
     PickProduct,
-    Wait,
-    EnterMarket,
+    Leave,
 };
 
 class Client : public Human
 {
 private:
-    std::vector<std::unique_ptr<Product>> cart;
     const bool wants_invoice;
     Location location;
+    std::vector<std::unique_ptr<Product>> cart;
     void set_random_location(RandomType &random_engine) noexcept;
 
 public:

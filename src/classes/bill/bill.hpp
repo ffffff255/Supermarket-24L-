@@ -1,7 +1,7 @@
-#include "../product/product.hpp"
+#pragma once
 #include <memory>
 #include <vector>
-#pragma once
+#include "../product/product.hpp"
 
 class Bill
 {

@@ -1,5 +1,5 @@
-#include "bill.hpp"
 #pragma once
+#include "bill.hpp"
 
 class Invoice : public Bill
 {

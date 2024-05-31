@@ -1,32 +1,21 @@
-#include "supermarket.hpp"
-#include "iostream"
+#include <iostream>
+#include <algorithm>
+#include <format>
 #include "product/hygiene_product.hpp"
 #include "human/assistant.hpp"
 #include "errors.hpp"
-#include <algorithm>
-#include <format>
+#include "supermarket.hpp"
 
-// TODO write a proper constructor, this is all for tests
-Supermarket::Supermarket(const unsigned int &total_registers, const unsigned int &open_registers, const unsigned int &total_helpdesks, const unsigned int &open_helpdesks)
+Supermarket::Supermarket(const uint8_t &open_registers, const uint8_t &total_registers, const uint8_t &active_assistants, const uint8_t &open_helpdesks, std::unique_ptr<ProductStock> products_ptr)
 {
-
-    if (total_registers < open_registers)
+    if (total_registers < open_registers) throw RegisterAmountError("Can't have more open registers than total registers");
+    for (uint8_t i = 0; i != total_registers; ++i)
     {
-        // TODO make custom error for this
-        throw RegisterAmountError("Can't have more open registers than total registers");
+        this->registers.emplace_back();
     }
-    if (total_helpdesks < open_helpdesks)
+    for (uint8_t i = 0; i != open_registers; ++i)
     {
-        // TODO make custom error for this
-        throw HelpdeskAmountError("Can't have more open helpdesks than total helpdesks");
-    }
-    for (unsigned int i = 0; i != total_registers; i++)
-    {
-        this->registers.push_back(std::move(std::make_unique<Register>()));
-    }
-    for (unsigned int i = 0; i < open_registers; i++)
-    {
-        this->registers[i]->assign_cashier(std::make_unique<Cashier>("John", "Cashier", i));
+        this->employees.push_back(std::move(std::make_unique<Cashier>()))
     }
     for (unsigned int i = 0; i < total_helpdesks; i++)
     {

@@ -1,5 +1,5 @@
-#include "product.hpp"
 #pragma once
+#include "product.hpp"
 
 class FoodProduct : public Product
 {

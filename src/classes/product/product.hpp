@@ -1,6 +1,6 @@
+#pragma once
 #include <string>
 #include <iostream>
-#pragma once
 
 enum class Location
 {

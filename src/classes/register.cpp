@@ -1,11 +1,6 @@
-#include "register.hpp"
 #include "../bill/invoice.hpp"
 #include "../bill/receipt.hpp"
-
-void Register::assign_cashier(std::unique_ptr<Cashier> cashier) noexcept
-{
-    this->employee = std::move(cashier);
-}
+#include "register.hpp"
 
 void Register::handle_client()
 {

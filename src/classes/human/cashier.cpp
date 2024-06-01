@@ -1,4 +1,3 @@
-#include <iostream>
 #include "cashier.hpp"
 
 // std::optional<std::unique_ptr<Product>> Cashier::scan_product(const std::unique_ptr<Client> &client)

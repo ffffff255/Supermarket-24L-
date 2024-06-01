@@ -12,7 +12,7 @@ private:
     unsigned int client_spawn_interval; // if 0, no clients spawn beyond the initial ones
     unsigned short max_clients; // max concurrent client amount, no limit if 0
     U8P client_spawn_range; // no special cases for 0 as min/max
-    U8P client_cart_range; // no limit if max is 0
+    U8P client_cart_range; // no limit if max is 0, instead random chance to leave
     U8P open_reg_range; // min must be at least 1
     U8P assistant_range; // min must be at least 1?
     U8P storeman_range; // min must be at least 1?

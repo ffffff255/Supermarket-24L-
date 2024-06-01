@@ -11,9 +11,10 @@ class Register
     friend class Supermarket;
 
 private:
-    bool active;
-    std::vector<std::unique_ptr<Bill>> bills;
-    std::optional<std::unique_ptr<Bill>> current_bill;
+    bool open_;
+    std::queue<std::unique_ptr<Client>> queue_;
+    std::vector<std::unique_ptr<Bill>> bills_;
+    std::optional<std::unique_ptr<Bill>> current_bill_;
 
 public:
     Register() noexcept;

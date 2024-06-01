@@ -1,8 +1,8 @@
 #include <iostream>
 #include <algorithm>
 #include <format>
-#include "product/hygiene_product.hpp"
 #include "human/assistant.hpp"
+#include "product.hpp"
 #include "errors.hpp"
 #include "supermarket.hpp"
 

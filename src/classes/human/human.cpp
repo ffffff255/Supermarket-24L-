@@ -18,16 +18,9 @@ Human::Human(const std::string &name, const std::string &surname) : action_time_
     this->surname_ = surname;
 }
 
-void Human::set_name(const std::string &new_name)
+const unsigned int &Human::id() const noexcept
 {
-    validate_name_(new_name);
-    this->name_ = new_name;
-}
-
-void Human::set_surname(const std::string &new_surname)
-{
-    validate_name_(new_surname);
-    this->surname_ = new_surname;
+    return this->id_;
 }
 
 const std::string &Human::name() const noexcept
@@ -40,9 +33,21 @@ const std::string &Human::surname() const noexcept
     return this->surname_;
 }
 
-const unsigned int &Human::id() const noexcept
+void Human::set_name(const std::string &new_name)
 {
-    return this->id_;
+    validate_name_(new_name);
+    this->name_ = new_name;
+}
+
+void Human::set_surname(const std::string &new_surname)
+{
+    validate_name_(new_surname);
+    this->surname_ = new_surname;
+}
+
+bool Human::action_completed() const noexcept
+{
+    return this->action_time_ == 0;
 }
 
 bool Human::operator==(const Human &rh) const noexcept

@@ -1,5 +1,4 @@
 #pragma once
-#include <optional>
 #include "employee.hpp"
 
 class Cashier : public Employee

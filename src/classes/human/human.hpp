@@ -1,4 +1,5 @@
 #pragma once
+#include <random>
 #include <string>
 
 using RandomType = std::minstd_rand;
@@ -15,11 +16,12 @@ protected:
 
 public:
     Human(const std::string &name, const std::string &surname);
-    void set_name(const std::string &new_name);
-    void set_surname(const std::string &new_surname);
+    const unsigned int &id() const noexcept;
     const std::string &name() const noexcept;
     const std::string &surname() const noexcept;
-    const unsigned int &id() const noexcept;
+    void set_name(const std::string &new_name);
+    void set_surname(const std::string &new_surname);
+    bool action_completed() const noexcept;
     bool operator==(const Human &rh) const noexcept;
     virtual ~Human();
 };

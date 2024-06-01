@@ -4,15 +4,17 @@
 enum class Section : char
 {
     Entrance,
+    Help,
+    BakedGoods,
     Dairy,
     Snack,
     Fruit,
     Vegetable,
     Meat,
     Hygiene,
-    Drinks,
+    Drink,
     Alcohol,
-    Registers
+    Exit
 };
 
 std::ostream &operator<<(std::ostream &os, const Section &section);

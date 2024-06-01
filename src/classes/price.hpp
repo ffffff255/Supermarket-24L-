@@ -1,11 +1,10 @@
 #pragma once
 #include <ostream>
-#include "output.hpp"
 // class for formatting price display in << operations
 class Price
 {
 private:
-    unsigned int val;
+    unsigned int value_;
 public:
     Price(const unsigned int &value);
     const unsigned int &value() const noexcept;

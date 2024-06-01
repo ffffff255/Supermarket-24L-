@@ -5,7 +5,7 @@
 class Output
 {
 private:
-    std::ofstream file;
+    std::ofstream file_;
 
 public:
     Output(const std::string &output_filename);
@@ -18,5 +18,5 @@ template <typename T>
 inline Output &Output::operator<<(const T &obj)
 {
     std::cout << obj;
-    this->file << obj;
+    this->file_ << obj;
 }

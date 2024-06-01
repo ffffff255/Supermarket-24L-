@@ -13,7 +13,7 @@ class Supermarket
 {
 private:
     Output out;
-    std::vector<Register> open_registers;
+    std::vector<Register> registers;
     std::vector<std::unique_ptr<Employee>> employees;
     std::unique_ptr<ProductStock> product_stock;
     std::vector<std::unique_ptr<Client>> roaming_clients;
@@ -24,7 +24,7 @@ private:
     void move_client_to_assistant(const EmployeeIterator &assistant, std::unique_ptr<Client> client);
 
 public:
-    Supermarket(const uint8_t &active_cashiers, const uint8_t &active_assistants, const uint8_t &active_storemen, std::unique_ptr<ProductStock> products_ptr);
+    Supermarket(const uint8_t &total_registers, std::unique_ptr<ProductStock> products_ptr);
     void add_client(std::unique_ptr<Client> client) noexcept;
     void add_employee(std::unique_ptr<Employee> employee) 
     void total_clients() const noexcept;

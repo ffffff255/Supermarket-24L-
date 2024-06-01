@@ -23,11 +23,15 @@
         {std::make_shared<HygieneProduct>("Shampoo", 2000), 10}, \
         {std::make_shared<FoodProduct>("Bread", 660), 20},       \
         {std::make_shared<AlcoholProduct>("Tequila", 4569), 7},
+const std::vector<const std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen", "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
+const std::vector<const std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud", "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe", "Yareli", "Z"};
 
-void Simulation::randomise_employees()
+
+void Simulation::generate_supermarket()
 {
-    uint8_t open_regs{assistant_range.first}, assistants{assistant_range.first}, storemen{storeman_range.first};
-    uint8_t reg_diff{this->open_reg_range.second - this->open_reg_range.first},
+    this->supermarket = std::make_unique<Supermarket>(this->open_reg_range.second, std::move(std::make_unique<ProductStock>(this->products)));
+    uint_fast8_t open_regs{this->open_reg_range.first}, assistants{this->assistant_range.first}, storemen{this->storeman_range.first};
+    uint_fast8_t reg_diff{this->open_reg_range.second - this->open_reg_range.first},
         ass_diff{this->assistant_range.second - this->assistant_range.first},
         store_diff{this->storeman_range.second - this->storeman_range.first};
     if (reg_diff != 0)
@@ -36,14 +40,13 @@ void Simulation::randomise_employees()
         assistants += this->random_engine() % ass_diff;
     if (store_diff != 0)
         storemen += this->random_engine() % store_diff;
-    this->supermarket = std::make_unique<Supermarket>(open_regs, this->open_reg_range.second, assistants, storemen, std::move(std::make_unique<ProductStock>(this->products)));
 }
 
 void Simulation::spawn_clients()
 {
-    uint8_t count{this->client_spawn_range.first};
-    uint8_t c_diff{this->client_cart_range.second - this->client_cart_range.first};
-    uint8_t type;
+    uint_fast8_t count{this->client_spawn_range.first};
+    uint_fast8_t c_diff{this->client_cart_range.second - this->client_cart_range.first};
+    uint_fast8_t type;
     std::string name, surname;
     bool wants_invoice;
     if (c_diff != 0)
@@ -51,8 +54,8 @@ void Simulation::spawn_clients()
     while (count != 0 && (this->supermarket->total_clients() != this->max_clients || this->max_clients == 0))
     {
         type = this->random_engine() % CLIENT_TYPES;
-        name = CLIENT_NAMES[this->random_engine() % CLIENT_NAMES.size()];
-        surname = CLIENT_SURNAMES[this->random_engine() % CLIENT_SURNAMES.size()];
+        name = NAMES[this->random_engine() % NAMES.size()];
+        surname = SURNAMES[this->random_engine() % SURNAMES.size()];
         wants_invoice = this->random_engine() % 2;
         switch (type)
         {

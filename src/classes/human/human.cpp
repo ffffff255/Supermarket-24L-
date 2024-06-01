@@ -2,60 +2,55 @@
 #include <vector>
 #include "human.hpp"
 
-const std::vector<const std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen", "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
-const std::vector<const std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud", "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe", "Yareli", "Z"};
-
-void Human::validate_name(const std::string &name)
+void Human::validate_name_(const std::string &name)
 {
     if (name.empty()) throw std::invalid_argument("Name cannot be empty");
 }
 
-unsigned int Human::n{0};
+unsigned int Human::n_{0};
 
-Human::Human(const std::string &first_name, const std::string &last_name)
+Human::Human(const std::string &name, const std::string &surname) : action_time_{0}
 {
-    validate_name(first_name);
-    validate_name(last_name);
-    this->id = Human::n++;
-    this->first_name = first_name;
-    this->last_name = last_name;
+    validate_name_(name);
+    validate_name_(surname);
+    this->id_ = Human::n_++;
+    this->name_ = name;
+    this->surname_ = surname;
 }
 
-Human::Human(RandomType &random_engine) : id{Human::n++}, first_name{NAMES[random_engine()%NAMES.size()]}, last_name{SURNAMES[random_engine()%SURNAMES.size()]} {}
-
-void Human::set_first_name(const std::string &first_name)
+void Human::set_name(const std::string &new_name)
 {
-    validate_name(first_name);
-    this->first_name = first_name;
+    validate_name_(new_name);
+    this->name_ = new_name;
 }
 
-void Human::set_last_name(const std::string &last_name)
+void Human::set_surname(const std::string &new_surname)
 {
-    validate_name(last_name);
-    this->last_name = last_name;
+    validate_name_(new_surname);
+    this->surname_ = new_surname;
 }
 
-const std::string &Human::get_first_name() const noexcept
+const std::string &Human::name() const noexcept
 {
-    return this->first_name;
+    return this->name_;
 }
 
-const std::string &Human::get_last_name() const noexcept
+const std::string &Human::surname() const noexcept
 {
-    return this->last_name;
+    return this->surname_;
 }
 
-const unsigned int &Human::get_id() const noexcept
+const unsigned int &Human::id() const noexcept
 {
-    return this->id;
+    return this->id_;
 }
 
 bool Human::operator==(const Human &rh) const noexcept
 {
-    return this->id == rh.get_id();
+    return this->id_ == rh.id();
 }
 
 Human::~Human()
 {
-    --(Human::n);
+    --(Human::n_);
 }

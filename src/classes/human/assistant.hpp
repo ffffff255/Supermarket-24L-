@@ -4,7 +4,7 @@
 class Assistant : public Employee
 {
 public:
-    Assistant(const std::string &first_name, const std::string &last_name, const unsigned int &id);
+    Assistant(const std::string &name, const std::string &surname);
     void assign_task(const std::shared_ptr<void> &clients_ptr) override;
     void work() override;
 };

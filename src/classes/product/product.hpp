@@ -1,19 +1,15 @@
 #pragma once
 #include <string>
 #include <iostream>
+#include "../section.hpp"
 
-enum class Location
+enum class VAT : char
 {
-    Snacks,
-    Food,
-    Hygiene,
-    Drinks,
-    Unspecified,
-    ServicePoint,
-    Outside,
+    A = 23,
+    B = 8,
+    C = 5,
+    D = 0
 };
-
-std::ostream &operator<<(std::ostream &os, const Location &location);
 
 class Product
 {
@@ -21,8 +17,10 @@ private:
     static void validate_name(const std::string &name);
 
 protected:
-    unsigned int price;
     std::string name;
+    unsigned int price;
+    Section location;
+    VAT tax_cat;
 
 public:
     Product(const std::string &name, const unsigned int &price);
@@ -30,7 +28,7 @@ public:
     void set_price(const unsigned int &price) noexcept;
     void set_name(const std::string &name);
     const unsigned int &get_netto_price() const noexcept;
-    unsigned int get_vat_ammount() const noexcept;
+    unsigned int get_vat_amount() const noexcept;
     const std::string &get_name() const noexcept;
     virtual unsigned int get_brutto_price() const noexcept;
     virtual Location get_location() const noexcept;

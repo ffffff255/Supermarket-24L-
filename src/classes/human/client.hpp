@@ -2,38 +2,45 @@
 #include <memory>
 #include <vector>
 #include <random>
+#include "../section.hpp"
 #include "../product/product.hpp"
 #include "human.hpp"
 
-enum class Action
+enum class Action : uint_fast8_t // int value equal to action time needed
 {
-    AskQuestion,
-    GoToLocation,
-    CheckPrice,
-    PickProduct,
-    Leave,
+    Enter, // implied default action upon construction
+    PickProduct = 1,
+    AskQuestion = 5,
+    GoToLocation = 3,
+    CheckPrice = 1,
+    AddToCart = 1,
+    Leave = 3,
 };
 
-class Client : public Human
+template <typename T=uint_fast32_t> class Client : public Human
 {
 private:
-    const bool wants_invoice;
-    Location location;
-    std::vector<std::unique_ptr<Product>> cart;
-    void set_random_location(RandomType &random_engine) noexcept;
+    const uint_fast8_t max_cart_; // basically shopping list length
+    const bool wants_invoice_;
+    Section location_;
+    Action current_action_;
+    std::shared_ptr<Product> desired_product_;
+    std::vector<std::shared_ptr<Product>> cart_;
 
 public:
-    Client(const std::string &first_name, const std::string &last_name, const unsigned int &id);
-    Client(const std::string &first_name, const std::string &last_name, const unsigned int &id, const bool &wants_invoice);
-    void add_to_cart(std::unique_ptr<Product> product) noexcept;
-    std::unique_ptr<Product> remove_from_cart();
+    Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, bool &wants_invoice);
+    const bool &wants_invoice() const noexcept;
+    const Section &current_location() const noexcept;
+    const std::vector<std::shared_ptr<Product>> &cart() const noexcept;
     bool cart_empty() const noexcept;
-    const std::vector<std::unique_ptr<Product>> &get_cart() const noexcept;
-    void check_price() const;
-    const bool &get_wants_invoice() const noexcept;
+    virtual void pick_action(const T &random_number);
+    void set_action(const Action &action) noexcept;
+    void pick_desired_product(const std::shared_ptr<Product> &product);
+    void demand_info(); // not sure if necessary
+    void go_to(const Location &location) noexcept;
+    void check_price(const std::shared_ptr<Product> &product) const;
+    void add_to_cart(std::shared_ptr<Product> product) noexcept;
+    std::shared_ptr<Product> pop_cart();
     void go_to_register() const;
-    const Location &get_location() const noexcept;
-    void set_location(const Location &location) noexcept;
-    virtual Action pick_action(RandomType &random_engine);
     virtual ~Client() = default;
 };

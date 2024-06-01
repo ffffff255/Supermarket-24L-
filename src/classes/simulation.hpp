@@ -2,7 +2,7 @@
 #include <string>
 #include "supermarket.hpp"
 
-using U8P = std::pair<uint8_t, uint8_t>;
+using U8P = std::pair<uint_fast8_t, uint_fast8_t>;
 
 class Simulation
 {
@@ -18,7 +18,7 @@ private:
     U8P storeman_range; // min must be at least 1?
     ProductStock products;
     std::unique_ptr<Supermarket> supermarket; // unique ptr to avoid unnecessary constructor/operator definitions
-    void randomise_employees();
+    void generate_supermarket();
     void spawn_clients();
 
 public:

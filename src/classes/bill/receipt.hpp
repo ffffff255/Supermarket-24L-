@@ -4,5 +4,5 @@
 class Receipt : public Bill
 {
 public:
-    Receipt() = default;
+    Receipt();
 };

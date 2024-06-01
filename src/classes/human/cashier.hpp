@@ -5,7 +5,7 @@
 class Cashier : public Employee
 {
 public:
-    Cashier(const std::string &first_name, const std::string &last_name, const unsigned int &id);
+    Cashier(const std::string &name, const std::string &surname);
     void assign_task(const std::shared_ptr<void> &reg_ptr) override;
     void work() override;
 };

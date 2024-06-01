@@ -6,7 +6,7 @@
 class Bill
 {
 protected:
-    std::vector<std::unique_ptr<Product>> products;
+    std::vector<std::unique_ptr<Product>> products_;
 
 public:
     Bill() noexcept = default;

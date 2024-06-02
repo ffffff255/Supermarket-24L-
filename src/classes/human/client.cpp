@@ -8,9 +8,9 @@
 
 template <typename T>
 Client<T>::Client(const std::string &name, const std::string &surname,
-                  const uint_fast8_t &max_cart = 0, bool &wants_invoice = false) : Human(name, surname),
-                                                                                   max_cart_{max_cart}, wants_invoice_{wants_invoice},
-                                                                                   location_{Section::Entrance}, current_action_{Action::Enter} {}
+                  const uint_fast8_t &max_cart, bool &wants_invoice) : Human(name, surname),
+                                                                       max_cart_{max_cart}, wants_invoice_{wants_invoice},
+                                                                       location_{Section::Entrance}, current_action_{Action::Enter} {}
 
 template <typename T>
 const uint_fast8_t &Client<T>::shopping_list_length() const noexcept
@@ -118,7 +118,8 @@ void Client<T>::set_action(const Action &action) noexcept
 template <typename T>
 void Client<T>::pick_desired_product(const std::shared_ptr<Product> &product)
 {
-    validate_ptr(product);
+    // TODO write function
+    // validate_ptr(product);
     this->desired_product_ = product;
 }
 
@@ -137,5 +138,7 @@ void Client<T>::add_to_cart(std::shared_ptr<Product> product) noexcept
 template <typename T>
 std::shared_ptr<Product> Client<T>::pop_cart()
 {
-    return this->cart_.pop_back();
+    auto val = std::move(cart_[cart_.size() - 1]);
+    this->cart_.pop_back();
+    return val;
 }

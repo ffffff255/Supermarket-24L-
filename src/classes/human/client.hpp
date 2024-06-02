@@ -29,7 +29,7 @@ protected:
     std::vector<std::shared_ptr<Product>> cart_;
 
 public:
-    Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, bool &wants_invoice);
+    Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart = 0, bool &wants_invoice = false);
     const uint_fast8_t &shopping_list_length() const noexcept;
     const bool &wants_invoice() const noexcept;
     const Section &current_location() const noexcept;

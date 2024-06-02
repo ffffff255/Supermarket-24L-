@@ -84,7 +84,7 @@ void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client) noexcept
 template <typename R, typename T>
 void Supermarket<R, T>::client_actions(R &random_engine)
 {
-    for (auto it = roaming_clients.begin(); it != roaming_clients.end(); it++)
+    for (auto it = roaming_clients_.begin(); it != roaming_clients_.end(); it++)
     {
         ;
         switch ((*it)->pick_action(random_engine)) // TODO: replace cout with Output
@@ -98,10 +98,10 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             // Add client to helpdesk
             this->move_client_to_helpdesk(this->get_least_popular_helpdesk(), std::move((*it)), it);
             break;
-        case Action::GoToRegister:
-            std::cout << std::format("Client: {} {} has gone to the register\n", (*it)->get_first_name(), (*it)->get_last_name());
-            this->move_client_to_register(this->get_least_popular_register(), std::move((*it)), it);
-            break;
+        // case Action::GoToRegister:
+        //     std::cout << std::format("Client: {} {} has gone to the register\n", (*it)->get_first_name(), (*it)->get_last_name());
+        //     this->move_client_to_register(this->get_least_popular_register(), std::move((*it)), it);
+        //     break;
         case Action::GoToLocation:
             // everything was done in the function already
             // change the way we display where the client went
@@ -112,13 +112,13 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             (*it)->add_to_cart(std::make_unique<Product>(Product("A universal product for everything", 1000)));
             std::cout << std::format("Client: {} {} has put {} in their cart\n", (*it)->get_first_name(), (*it)->get_last_name(), (*it)->get_cart().back()->get_name());
             break;
-        case Action::Wait:
-            std::cout << std::format("Client: {} {} waited \n", (*it)->get_first_name(), (*it)->get_last_name());
-            break;
-        case Action::EnterMarket:
-            // There is no way this should happen
-            std::cout << std::format("Client: {} {} walked in \n", (*it)->get_first_name(), (*it)->get_last_name());
-            break;
+            // case Action::Wait:
+            //     std::cout << std::format("Client: {} {} waited \n", (*it)->get_first_name(), (*it)->get_last_name());
+            //     break;
+            // case Action::EnterMarket:
+            //     // There is no way this should happen
+            //     std::cout << std::format("Client: {} {} walked in \n", (*it)->get_first_name(), (*it)->get_last_name());
+            //     break;
         }
     }
 }

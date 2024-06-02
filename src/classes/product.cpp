@@ -73,7 +73,7 @@ Price Product::total_tax() const noexcept
 
 std::ostream &operator<<(std::ostream &os, const Product &product)
 {
-    return os << std::format("{} Product \"{}\" ({}{})", product.section(), product.name(), product.brutto_price(), CURRENCY_SYMBOL);
+    return os << std::format("{} Product \"{}\" ({}{})", std::to_string(product.section()), product.name(), std::to_string(product.brutto_price()), CURRENCY_SYMBOL);
     // alternative version in case Section and Price don't format properly:
     // return os << product.section() << std::format(" Product \"{}\" (", product.name()) << product.brutto_price() << CURRENCY_SYMBOL << ')';
 }

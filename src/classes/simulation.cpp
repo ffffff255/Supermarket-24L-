@@ -23,18 +23,18 @@
         std::make_pair(std::make_shared<Product>(Section::Hygiene, "Shampoo", 2540, VAT::B), 10), \
         std::make_pair(std::make_shared<Product>(Section::BakedGoods, "Bread", 666, VAT::D), 20), \
         std::make_pair(std::make_shared<Product>(Section::Alcohol, "Tequila", 4569, VAT::A), 7)
-const std::vector<const std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen",
-                                              "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
-const std::vector<const std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud",
-                                                 "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe",
-                                                 "Yareli", "Z"};
+std::vector<std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen",
+                                  "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
+std::vector<std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud",
+                                     "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe",
+                                     "Yareli", "Z"};
 #define RANDOM_NAME NAMES[this->random_engine_() % NAMES.size()]
 #define RANDOM_SURNAME SURNAMES[this->random_engine_() % SURNAMES.size()]
 
 template <typename R, typename T>
-void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath = "output.txt")
+void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
 {
-    this->supermarket_ = std::make_unique<Supermarket>(this->open_reg_range_.second, std::make_shared<ProductStock>(DEFAULT_PRODUCTS), Output(output_filepath));
+    this->supermarket_ = std::make_unique<Supermarket<R, T>>(this->open_reg_range_.second, std::make_shared<ProductStock>(DEFAULT_PRODUCTS), Output(output_filepath));
     uint_fast8_t open_regs{this->open_reg_range_.first}, assistants{this->assistant_range_.first}, storemen{this->storeman_range_.first};
     uint_fast8_t reg_diff{this->open_reg_range_.second - this->open_reg_range_.first},
         ass_diff{this->assistant_range_.second - this->assistant_range_.first},

@@ -2,31 +2,36 @@
 
 std::ostream &operator<<(std::ostream &os, const Section &section)
 {
+    return os << std::to_string(section);
+}
+
+std::string std::to_string(const Section &section)
+{
     switch (section)
     {
     case Section::Entrance:
-        return os << "Entrance";
+        return "Entrance";
     case Section::BakedGoods:
-        return os << "Baked Goods";
+        return "Baked Goods";
     case Section::Dairy:
-        return os << "Dairy";
+        return "Dairy";
     case Section::Snack:
-        return os << "Snack";
+        return "Snack";
     case Section::Fruit:
-        return os << "Fruit";
+        return "Fruit";
     case Section::Vegetable:
-        return os << "Vegetable";
+        return "Vegetable";
     case Section::Meat:
-        return os << "Meat";
+        return "Meat";
     case Section::Hygiene:
-        return os << "Hygiene";
+        return "Hygiene";
     case Section::Drink:
-        return os << "Drink";
+        return "Drink";
     case Section::Alcohol:
-        return os << "Alcohol";
+        return "Alcohol";
     case Section::Exit:
-        return os << "Exit";
+        return "Exit";
     default:
-        return os << "Undescribed";
+        return "Undescribed";
     }
 }

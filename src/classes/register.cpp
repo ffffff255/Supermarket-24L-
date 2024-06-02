@@ -1,5 +1,5 @@
-#include "../bill/invoice.hpp"
-#include "../bill/receipt.hpp"
+#include "./bill/invoice.hpp"
+#include "./bill/receipt.hpp"
 #include "register.hpp"
 
 // void Register::handle_client()

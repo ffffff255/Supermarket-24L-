@@ -3,6 +3,7 @@
 #include <iostream>
 #include "section.hpp"
 #include "price.hpp"
+#include <cstdint>
 
 enum class VAT : uint_fast8_t // VAT category, value is brutto % multiplier
 {

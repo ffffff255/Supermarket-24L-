@@ -1,9 +1,9 @@
 #include <iostream>
 // #include "supermarket.hpp"
-#include "simulation.hpp"
+#include "classes/simulation.hpp"
 int main()
 {
-    auto simulation = Simulation();
+    auto simulation = Simulation<>();
     simulation.run();
     return 0;
 }

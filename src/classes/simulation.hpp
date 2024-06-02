@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "supermarket.fwd.hpp"
 #include "supermarket.hpp"
 
 using U8P = std::pair<uint_fast8_t, uint_fast8_t>;
@@ -18,7 +19,7 @@ private:
     U8P assistant_range_;                            // min must be at least 1?
     U8P storeman_range_;                             // min must be at least 1?
     std::unique_ptr<Supermarket<R, T>> supermarket_; // smart ptr to avoid unnecessary constructor/operator definitions
-    void generate_supermarket_(const std::string &output_filepath);
+    void generate_supermarket_(const std::string &output_filepath = "output.txt");
     void spawn_clients_();
 
 public:

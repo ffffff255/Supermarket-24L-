@@ -9,6 +9,6 @@ private:
     std::shared_ptr<Register<T>> reg_;
 
 public:
-    Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg);
+    Cashier(const std::string &name, const std::string &surname);
     void work() override;
 };

@@ -2,9 +2,9 @@
 #include <queue>
 #include <optional>
 #include <memory>
-#include "../human/cashier.hpp"
-#include "../human/client.hpp"
-#include "../bill/bill.hpp"
+// #include "./human/cashier.hpp"
+#include "./human/client.hpp"
+#include "./bill/bill.hpp"
 
 template <typename T = uint_fast32_t>
 class Register

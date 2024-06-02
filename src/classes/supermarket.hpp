@@ -1,5 +1,6 @@
 #pragma once
 #include "human/employee.hpp"
+#include "supermarket.fwd.hpp"
 #include "output.hpp"
 #include "register.hpp"
 #include "product.hpp"
@@ -9,7 +10,7 @@ template <typename T = uint_fast32_t>
 using RegisterIterator = std::vector<std::shared_ptr<Register<T>>>::iterator;
 using EmployeeIterator = std::vector<std::unique_ptr<Employee>>::iterator;
 
-template <typename R = std::minstd_rand, typename T = uint_fast32_t>
+template <typename R, typename T>
 class Supermarket
 {
 private:

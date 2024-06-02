@@ -12,3 +12,7 @@ public:
     void set_value(const unsigned int &new_value) noexcept;
     friend std::ostream &operator<<(std::ostream &os, const Price &price);
 };
+namespace std
+{
+    string to_string(const Price &price);
+}

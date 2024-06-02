@@ -15,5 +15,5 @@ void Price::set_value(const unsigned int &new_value) noexcept
 
 std::ostream &operator<<(std::ostream &os, const Price &price)
 {
-    return os << std::format("{}.{:0>2}", price.value()/100, price.value()%100);
+    return os << std::format("{}.{:0>2}", price.value() / 100, price.value() % 100);
 }

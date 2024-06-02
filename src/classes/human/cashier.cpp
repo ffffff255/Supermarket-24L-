@@ -13,4 +13,9 @@
 //     return {};
 // }
 
-Cashier::Cashier(const std::string &name, const std::string &surname) : Employee{name, surname} {}
+template <typename T>
+Cashier<T>::Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg) : Employee(name, surname)
+{
+    Human::validate_pointer_(reg);
+    this->reg_ = reg;
+}

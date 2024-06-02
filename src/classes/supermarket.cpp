@@ -6,55 +6,10 @@
 #include "errors.hpp"
 #include "supermarket.hpp"
 
-Supermarket::Supermarket(const uint8_t &open_registers, const uint8_t &total_registers, const uint8_t &active_assistants, const uint8_t &open_helpdesks, std::unique_ptr<ProductStock> products_ptr)
+template <typename R, typename T>
+RegisterIterator<T> Supermarket<R, T>::get_least_popular_register_()
 {
-    if (total_registers < open_registers) throw RegisterAmountError("Can't have more open registers than total registers");
-    for (uint8_t i = 0; i != total_registers; ++i)
-    {
-        this->registers.emplace_back();
-    }
-    for (uint8_t i = 0; i != open_registers; ++i)
-    {
-        this->employees.push_back(std::move(std::make_unique<Cashier>()))
-    }
-    for (unsigned int i = 0; i < total_helpdesks; i++)
-    {
-        this->helpdesks.push_back(std::move(std::make_unique<HelpDesk>()));
-    }
-    for (unsigned int i = 0; i < open_helpdesks; i++)
-    {
-        this->helpdesks[i]->assign_assistant(std::make_unique<Assistant>("John", "Assistant", i));
-    }
-}
-
-void Supermarket::handle_registers()
-{
-    for (auto &cash_register : registers)
-    {
-        if (cash_register->is_open())
-        {
-            cash_register->handle_client();
-        }
-    }
-}
-void Supermarket::handle_helpdesks()
-{
-    for (auto &desk : helpdesks)
-    {
-        if (desk->is_open())
-        {
-            auto client = desk->answer_question();
-            if (client)
-            {
-                roaming_clients.push_back(std::move(client.value()));
-            }
-        }
-    }
-}
-
-std::vector<std::unique_ptr<Register>>::iterator Supermarket::get_least_popular_register()
-{
-    auto cmp = [](const std::unique_ptr<Register> &register1, const std::unique_ptr<Register> &register2)
+    auto cmp = [](const std::unique_ptr<Register<T>> &register1, const std::unique_ptr<Register<T>> &register2)
     {
         if (!register1->is_open())
         {
@@ -64,71 +19,75 @@ std::vector<std::unique_ptr<Register>>::iterator Supermarket::get_least_popular_
         {
             return true;
         }
-        return register1->queue_length() < register2->queue_length();
+        return register1->queue_len() < register2->queue_len();
     };
-    return std::min_element(registers.begin(), registers.end(), cmp);
+    return std::min_element(this->registers_.begin(), this->registers_.end(), cmp);
 }
 
-std::vector<std::unique_ptr<HelpDesk>>::iterator Supermarket::get_least_popular_helpdesk()
+// void Supermarket::collect_bills()
+// {
+//     std::vector<std::unique_ptr<Bill>> bills;
+//     for (auto &cash_register : registers)
+//     {
+//         for (auto &bill : cash_register->bills)
+//         {
+//             bills.push_back(std::move(bill));
+//         }
+//         cash_register->bills.clear();
+//     }
+//     unsigned int sum = 0;
+//     for (auto &bill : bills)
+//     {
+//         sum += bill->calculate_brutto_sum();
+//     }
+//     std::cout << "Total money made: " << sum / 100 << "." << sum % 100 << "\n";
+// }
+
+template <typename R, typename T>
+const std::vector<std::shared_ptr<Register<T>>> &Supermarket<R, T>::registers() const noexcept
 {
-    auto cmp = [](const std::unique_ptr<HelpDesk> &helpdesk1, const std::unique_ptr<HelpDesk> &helpdesk2)
-    {
-        if (!helpdesk1->is_open())
-        {
-            return false;
-        }
-        if (!helpdesk2->is_open())
-        {
-            return true;
-        }
-        return helpdesk1->queue_length() < helpdesk2->queue_length();
-    };
-    return std::min_element(helpdesks.begin(), helpdesks.end(), cmp);
+    return this->registers_;
 }
 
-void Supermarket::collect_bills()
+template <typename R, typename T>
+const std::shared_ptr<ProductStock> &Supermarket<R, T>::product_stock() const noexcept
 {
-    std::vector<std::unique_ptr<Bill>> bills;
-    for (auto &cash_register : registers)
-    {
-        for (auto &bill : cash_register->bills)
-        {
-            bills.push_back(std::move(bill));
-        }
-        cash_register->bills.clear();
-    }
-    unsigned int sum = 0;
-    for (auto &bill : bills)
-    {
-        sum += bill->calculate_brutto_sum();
-    }
-    std::cout << "Total money made: " << sum / 100 << "." << sum % 100 << "\n";
+    return this->product_stock_;
 }
 
-void Supermarket::add_client(std::unique_ptr<Client> client) noexcept
+template <typename R, typename T>
+const std::shared_ptr<ClientQueue<T>> &Supermarket<R, T>::help_queue() const noexcept
 {
-    this->roaming_clients.push_back(std::move(client));
+    return this->lost_souls_;
 }
 
-void Supermarket::move_client_to_register(const std::vector<std::unique_ptr<Register>>::iterator &reg, std::unique_ptr<Client> client, ClientIterator &client_it)
+template <typename R, typename T>
+void Supermarket<R, T>::add_employee(std::unique_ptr<Employee> employee)
 {
-    (*reg)->add_client(std::move(client));
-    std::erase(roaming_clients, nullptr);
-    --client_it;
+    this->employees_.push_back(std::move(employee));
 }
 
-void Supermarket::move_client_to_helpdesk(const std::vector<std::unique_ptr<HelpDesk>>::iterator &desk, std::unique_ptr<Client> client, ClientIterator &client_it)
+template <typename R, typename T>
+void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client) noexcept
 {
-    (*desk)->add_client(std::move(client));
-    std::erase(roaming_clients, nullptr);
-    --client_it;
+    this->roaming_clients_.push_back(std::move(client));
 }
 
-void Supermarket::handle_roaming_clients(RandomType &random_engine)
+// template <typename R, typename T>
+// void Supermarket<R, T>::move_client_to_register_(std::unique_ptr<Client<T>> client)
+// {
+//     (*reg)->add_client(std::move(client));
+//     std::erase(roaming_clients, nullptr);
+//     --client_it;
+// }
+
+template <typename R, typename T>
+void Supermarket<R, T>::client_actions(R &random_engine)
 {
     for (auto it = roaming_clients.begin(); it != roaming_clients.end(); it++)
-    {;
-        switch ((*it)->pick_action(random_engine))
+    {
+        ;
+        switch ((*it)->pick_action(random_engine)) // TODO: replace cout with Output
         {
         case Action::CheckPrice:
             // Check price of what exactly?

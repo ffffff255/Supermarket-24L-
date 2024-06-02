@@ -1,7 +1,7 @@
 #pragma once
 #include <ostream>
 // scoped enum for supermarket sections
-enum class Section : char
+enum class Section : uint_fast8_t
 {
     Entrance,
     Help,

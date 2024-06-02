@@ -7,14 +7,13 @@
 #define CLIENT_L_OUT_OF 4
 
 template <typename T>
-void Client<T>::validate_ptr(const std::shared_ptr<Product> &product)
-{
-    if (product == nullptr)
-        throw NullPointerError("Argument doesn't point to any product");
-}
+Client<T>::Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart = 0, bool &wants_invoice = false) : Human(name, surname), max_cart_{max_cart}, wants_invoice_{wants_invoice}, location_{Section::Entrance}, current_action_{Action::Enter} {}
 
 template <typename T>
-Client<T>::Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart = 0, bool &wants_invoice = false) : Human(name, surname), max_cart_{max_cart}, wants_invoice_{wants_invoice}, location_{Section::Entrance}, current_action_{Action::Enter} {}
+const uint_fast8_t &Client<T>::shopping_list_length() const noexcept
+{
+    return this->max_cart_;
+}
 
 template <typename T>
 const bool &Client<T>::wants_invoice() const noexcept
@@ -76,8 +75,8 @@ void Client<T>::pick_action(const T &random_number)
             {
                 goto already_there; // kind of a very special case
                 // alternative, if goto is bad practice:
-                //this->current_action_ = Action::GoToLocation;
-                //this->pick_action(random_number); // effectively jump to the GoToLocation case
+                // this->current_action_ = Action::GoToLocation;
+                // this->pick_action(random_number); // effectively jump to the GoToLocation case
                 //++(this->action_time_); // prevent doubled decrementation
                 break;
             }

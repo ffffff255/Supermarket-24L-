@@ -17,114 +17,117 @@
 #define STORE_RANGE 1, 5
 #define SPAWN_RANGE 0, 4
 #define CART_RANGE 0, 0
-#define DEFAULT_PRODUCTS                                                            \
-    {std::make_shared<Product>(Section::Drink, "Apple Juice", 500, VAT::C), 12},   \
-        {std::make_shared<Product>(Section::Snack, "Cookies", 1200, VAT::A), 15},   \
-        {std::make_shared<Product>(Section::Hygiene, "Shampoo", 2540, VAT::B), 10}, \
-        {std::make_shared<Product>(Section::BakedGoods, "Bread", 666, VAT::D), 20}, \
-        {std::make_shared<Product>(Section::Alcohol, "Tequila", 4569, VAT::A), 7},
+#define DEFAULT_PRODUCTS                                                                          \
+    std::make_pair(std::make_shared<Product>(Section::Drink, "Apple Juice", 500, VAT::C), 12),    \
+        std::make_pair(std::make_shared<Product>(Section::Snack, "Cookies", 1200, VAT::A), 15),   \
+        std::make_pair(std::make_shared<Product>(Section::Hygiene, "Shampoo", 2540, VAT::B), 10), \
+        std::make_pair(std::make_shared<Product>(Section::BakedGoods, "Bread", 666, VAT::D), 20), \
+        std::make_pair(std::make_shared<Product>(Section::Alcohol, "Tequila", 4569, VAT::A), 7)
 const std::vector<const std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen", "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
 const std::vector<const std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud", "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe", "Yareli", "Z"};
-#define RANDOM_NAME NAMES[this->random_engine() % NAMES.size()]
-#define RANDOM_SURNAME SURNAMES[this->random_engine() % SURNAMES.size()]
-#define RANDOM_BOOL this->random_engine() % 2
+#define RANDOM_NAME NAMES[this->random_engine_() % NAMES.size()]
+#define RANDOM_SURNAME SURNAMES[this->random_engine_() % SURNAMES.size()]
 
-void Simulation::generate_supermarket()
+template <typename R, typename T>
+void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath = "output.txt")
 {
-    this->supermarket = std::make_unique<Supermarket>(this->open_reg_range.second, std::make_unique<ProductStock>(this->products));
-    uint_fast8_t open_regs{this->open_reg_range.first}, assistants{this->assistant_range.first}, storemen{this->storeman_range.first};
-    uint_fast8_t reg_diff{this->open_reg_range.second - this->open_reg_range.first},
-        ass_diff{this->assistant_range.second - this->assistant_range.first},
-        store_diff{this->storeman_range.second - this->storeman_range.first};
+    this->supermarket_ = std::make_unique<Supermarket>(this->open_reg_range_.second, std::make_shared<ProductStock>(DEFAULT_PRODUCTS), Output(output_filepath));
+    uint_fast8_t open_regs{this->open_reg_range_.first}, assistants{this->assistant_range_.first}, storemen{this->storeman_range_.first};
+    uint_fast8_t reg_diff{this->open_reg_range_.second - this->open_reg_range_.first},
+        ass_diff{this->assistant_range_.second - this->assistant_range_.first},
+        store_diff{this->storeman_range_.second - this->storeman_range_.first};
     if (reg_diff != 0)
-        open_regs += this->random_engine() % reg_diff;
+        open_regs += this->random_engine_() % reg_diff;
     if (ass_diff != 0)
-        assistants += this->random_engine() % ass_diff;
+        assistants += this->random_engine_() % ass_diff;
     if (store_diff != 0)
-        storemen += this->random_engine() % store_diff;
+        storemen += this->random_engine_() % store_diff;
     std::string name, surname;
     for (uint_fast8_t i = 0; i != open_regs; ++i)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        supermarket->add_employee(std::make_unique<Cashier>(name, surname));
+        this->supermarket_->add_employee(std::make_unique<Cashier>(name, surname, this->supermarket_->registers()[i]));
     }
     for (uint_fast8_t i = 0; i != assistants; ++i)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        supermarket->add_employee(std::make_unique<Assistant>(name, surname));
+        this->supermarket_->add_employee(std::make_unique<Assistant>(name, surname, this->supermarket_->help_queue()));
     }
     for (uint_fast8_t i = 0; i != storemen; ++i)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        supermarket->add_employee(std::make_unique<Storeman>(name, surname));
+        this->supermarket_->add_employee(std::make_unique<Storeman>(name, surname, this->supermarket_->product_stock()));
     }
-    this->supermarket->assign_tasks();
+    this->supermarket_->assign_tasks();
 }
 
-void Simulation::spawn_clients()
+template <typename R, typename T>
+void Simulation<R, T>::spawn_clients_()
 {
-    uint_fast8_t count{this->client_spawn_range.first};
-    uint_fast8_t c_diff{this->client_cart_range.second - this->client_cart_range.first};
-    uint_fast8_t type;
+    uint_fast8_t count{this->client_spawn_range_.first}, cart_min{this->client_cart_range_.first};
+    uint_fast8_t count_diff{this->client_cart_range_.second - this->client_cart_range_.first}, cart_diff{this->client_cart_range_.second - this->client_cart_range_.first};
+    uint_fast8_t max_cart, type;
     std::string name, surname;
     bool wants_invoice;
-    if (c_diff != 0)
-        count += this->random_engine() % c_diff;
-    while (count != 0 && (this->supermarket->total_clients() != this->max_clients || this->max_clients == 0))
+    if (count_diff != 0)
+        count += this->random_engine_() % count_diff;
+    while (count != 0 && (this->supermarket_->total_clients() != this->max_clients_ || this->max_clients_ == 0))
     {
-        type = this->random_engine() % CLIENT_TYPES;
+        type = this->random_engine_() % CLIENT_TYPES;
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        wants_invoice = RANDOM_BOOL;
+        max_cart = cart_min + (this->random_engine_() % cart_diff);
+        wants_invoice = this->random_engine_() % 2;
         switch (type)
         {
         case 1:
-            this->supermarket->add_client(std::move(std::make_unique<NewClient>(/*args*/)));
+            // this->supermarket_->add_client(std::make_unique<NewClient>(/*args*/));
             break;
         case 2:
-            this->supermarket->add_client(std::move(std::make_unique<ScroogeClient>(/*args*/)));
+            // this->supermarket_->add_client(std::make_unique<ScroogeClient>(/*args*/));
             break;
         default: // just in case someone forgets to update CLIENT_TYPES
-            this->supermarket->add_client(std::move(std::make_unique<Client>(/*args*/)));
+            this->supermarket_->add_client(std::make_unique<Client<>>(name, surname, max_cart, wants_invoice));
             break;
         }
         --count;
     }
 }
 
-Simulation::Simulation() noexcept : max_ticks{MAX_TICKS}, client_spawn_interval{SPAWN_INTERVAL}, max_clients{MAX_CLIENTS}, client_spawn_range{SPAWN_RANGE}, client_cart_range{CART_RANGE}, open_reg_range{REG_RANGE}, assistant_range{ASS_RANGE}, storeman_range{STORE_RANGE}, products{DEFAULT_PRODUCTS}
+template <typename R, typename T>
+Simulation<R, T>::Simulation() noexcept : random_engine_{TIME_SEED}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS}, client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE}, storeman_range_{STORE_RANGE}
 {
-    this->generate_supermarket();
+    this->generate_supermarket_();
 }
 
-Simulation::Simulation(const std::string &config_filepath)
-{
-    // implement config loading, validation and stuff
-}
+// Simulation::Simulation(const std::string &config_filepath, const std::string &output_filepath)
+// {
+//     // implement config loading, validation and stuff
+// }
 
-void Simulation::run()
+template <typename R, typename T>
+void Simulation<R, T>::run()
 {
-    this->random_engine = RandomType(TIME_SEED);
-    this->spawn_clients();
-    if (this->client_spawn_interval == 0) // special case for no further client spawns
+    this->spawn_clients_();
+    if (this->client_spawn_interval_ == 0) // special case for no further client spawns
     {
-        for (unsigned int i = 1; i <= this->max_ticks; ++i)
+        for (unsigned int i = 1; i <= this->max_ticks_; ++i)
         {
-            this->supermarket->client_actions(this->random_engine);
-            this->supermarket->employee_reactions(this->random_engine);
+            this->supermarket_->client_actions(this->random_engine_);
+            this->supermarket_->commence_work();
         }
     }
     else
     {
-        for (unsigned int i = 1; i <= this->max_ticks; ++i)
+        for (unsigned int i = 1; i <= this->max_ticks_; ++i)
         {
-            this->supermarket->client_actions(this->random_engine);
-            this->supermarket->employee_reactions(this->random_engine);
-            if (i % this->client_spawn_interval == 0)
-                this->spawn_clients();
+            this->supermarket_->client_actions(this->random_engine_);
+            this->supermarket_->commence_work();
+            if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
+                this->spawn_clients_();
         }
     }
 }

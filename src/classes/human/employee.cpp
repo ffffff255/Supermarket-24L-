@@ -1,3 +1,3 @@
 #include "employee.hpp"
 
-Employee::Employee(const std::string &first_name, const std::string &last_name) : Human{first_name, last_name} {}
+Employee::Employee(const std::string &name, const std::string &surname) : Human(name, surname) {}

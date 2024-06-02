@@ -16,11 +16,11 @@ enum class Action : uint_fast8_t // int value equal to action time needed
     Leave = 3,
 };
 
-template <typename T=uint_fast32_t> class Client : public Human
+template <typename T = uint_fast32_t>
+class Client : public Human
 {
-private:
-    static void validate_ptr(const std::shared_ptr<Product> &product);
-    const uint_fast8_t max_cart_; // basically shopping list length
+protected:
+    const uint_fast8_t max_cart_;
     const bool wants_invoice_;
     Section location_;
     Action current_action_;
@@ -29,6 +29,7 @@ private:
 
 public:
     Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, bool &wants_invoice);
+    const uint_fast8_t &shopping_list_length() const noexcept;
     const bool &wants_invoice() const noexcept;
     const Section &current_location() const noexcept;
     const Action &current_action() const noexcept;
@@ -38,11 +39,11 @@ public:
     virtual void pick_action(const T &random_number);
     void set_action(const Action &action) noexcept;
     void pick_desired_product(const std::shared_ptr<Product> &product);
-    //void demand_info(); // not sure if necessary
+    // void demand_info(); // not sure if necessary
     void go_to(const Section &location) noexcept;
-    //void check_price(const std::shared_ptr<Product> &product) const; // likely also unnecessary
+    // void check_price(const std::shared_ptr<Product> &product) const; // likely also unnecessary
     void add_to_cart(std::shared_ptr<Product> product) noexcept;
     std::shared_ptr<Product> pop_cart();
-    //void go_to_register(); // probably also handled by the Simulation
+    // void go_to_register(); // probably also handled by the Simulation
     virtual ~Client() = default;
 };

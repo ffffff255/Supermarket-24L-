@@ -4,7 +4,7 @@
 #include "section.hpp"
 #include "price.hpp"
 
-enum class VAT : uint_fast8_t // brutto % multiplier
+enum class VAT : uint_fast8_t // VAT category, value is brutto % multiplier
 {
     A = 123,
     B = 108,

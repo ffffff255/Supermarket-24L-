@@ -1,10 +1,18 @@
 #include <stdexcept> // replace with custom error inclusion?
 #include <vector>
+#include "../errors.hpp"
 #include "human.hpp"
 
 void Human::validate_name_(const std::string &name)
 {
-    if (name.empty()) throw std::invalid_argument("Name cannot be empty");
+    if (name.empty())
+        throw std::invalid_argument("Name cannot be empty");
+}
+
+void Human::validate_pointer_(const std::shared_ptr<void> &ptr)
+{
+    if (ptr == nullptr)
+        throw NullPtrError();
 }
 
 unsigned int Human::n_{0};

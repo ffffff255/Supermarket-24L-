@@ -1,10 +1,13 @@
 #pragma once
 #include "employee.hpp"
 
+template <typename T = uint_fast32_t>
 class Cashier : public Employee
 {
+private:
+    std::shared_ptr<Register<T>> reg_;
+
 public:
-    Cashier(const std::string &name, const std::string &surname);
-    void assign_task(const std::shared_ptr<void> &reg_ptr) override;
+    Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg);
     void work() override;
 };

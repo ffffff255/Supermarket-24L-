@@ -8,6 +8,13 @@ Output::Output(const std::string &output_filename = "output.txt")
         throw FileError("Could not open output file");
 }
 
+template <typename T>
+Output &Output::operator<<(const T &obj)
+{
+    std::cout << obj;
+    this->file_ << obj;
+}
+
 Output::~Output()
 {
     this->file_.close();

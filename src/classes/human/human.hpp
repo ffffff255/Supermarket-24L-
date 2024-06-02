@@ -1,13 +1,13 @@
 #pragma once
 #include <random>
 #include <string>
-
-using RandomType = std::minstd_rand;
+#include <memory>
 
 class Human
 {
 protected:
     static void validate_name_(const std::string &name);
+    static void validate_pointer_(const std::shared_ptr<void> &ptr); // used by pretty much all subclasses
     static unsigned int n_;
     unsigned int id_;
     std::string name_;

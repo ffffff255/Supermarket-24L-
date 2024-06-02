@@ -7,8 +7,20 @@ public:
     FileError(const std::string &msg);
 };
 
+class EmptyProductStockError : public std::invalid_argument
+{
+public:
+    EmptyProductStockError();
+};
+
+class ProductNotFoundError : public std::invalid_argument
+{
+public:
+    ProductNotFoundError(const Product &product);
+};
+
 class NullPtrError : public std::invalid_argument
 {
 public:
-    NullPtrError();
+    NullPtrError(const std::string &msg);
 };

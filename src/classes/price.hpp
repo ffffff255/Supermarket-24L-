@@ -11,4 +11,5 @@ public:
     const unsigned int &value() const noexcept;
     void set_value(const unsigned int &new_value) noexcept;
     friend std::ostream &operator<<(std::ostream &os, const Price &price);
+    bool operator==(const Price &rhs) const noexcept = default;
 };

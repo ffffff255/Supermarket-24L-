@@ -2,7 +2,6 @@
 #include <queue>
 #include <optional>
 #include <memory>
-#include "../human/cashier.hpp"
 #include "../human/client.hpp"
 #include "../bill/bill.hpp"
 
@@ -18,5 +17,6 @@ private:
 public:
     Register() noexcept;
     const bool &is_open() const noexcept;
+    void join_queue(std::unique_ptr<Client<T>> client);
     unsigned short queue_len() const noexcept;
 };

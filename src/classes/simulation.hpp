@@ -23,6 +23,6 @@ private:
 
 public:
     Simulation() noexcept; // assumes that the default values won't cause errors, at least until we create validation functions
-    Simulation(const std::string &config_filepath, const std::string &output_filepath);
+    Simulation(const std::string &config_filepath, const std::string &output_filepath = "output.txt");
     void run();
 };

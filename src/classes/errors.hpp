@@ -1,5 +1,6 @@
 #pragma once
 #include <stdexcept>
+#include "product.hpp"
 
 class FileError : public std::invalid_argument
 {

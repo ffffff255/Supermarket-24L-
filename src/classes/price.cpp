@@ -17,3 +17,10 @@ std::ostream &operator<<(std::ostream &os, const Price &price)
 {
     return os << std::format("{}.{:0>2}", price.value() / 100, price.value() % 100);
 }
+namespace std
+{
+    std::string to_string(const Price &price)
+    {
+        return std::format("{}.{:0>2}", price.value() / 100, price.value() % 100);
+    }
+}

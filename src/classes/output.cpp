@@ -13,6 +13,7 @@ Output &Output::operator<<(const T &obj)
 {
     std::cout << obj;
     this->file_ << obj;
+    return *this;
 }
 
 Output::~Output()

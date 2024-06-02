@@ -1,5 +1,6 @@
 #pragma once
 #include <ostream>
+#include <cstdint>
 // scoped enum for supermarket sections
 enum class Section : uint_fast8_t
 {
@@ -18,3 +19,7 @@ enum class Section : uint_fast8_t
 };
 
 std::ostream &operator<<(std::ostream &os, const Section &section);
+namespace std
+{
+    string to_string(const Section &section);
+}

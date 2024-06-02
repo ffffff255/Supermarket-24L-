@@ -12,7 +12,7 @@ void Human::validate_name_(const std::string &name)
 void Human::validate_pointer_(const std::shared_ptr<void> &ptr)
 {
     if (ptr == nullptr)
-        throw NullPtrError();
+        throw NullPtrError("");
 }
 
 unsigned int Human::n_{0};

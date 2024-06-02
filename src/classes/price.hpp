@@ -13,3 +13,7 @@ public:
     friend std::ostream &operator<<(std::ostream &os, const Price &price);
     bool operator==(const Price &rhs) const noexcept = default;
 };
+namespace std
+{
+    string to_string(const Price &price);
+}

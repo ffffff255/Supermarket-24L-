@@ -34,7 +34,7 @@ const std::vector<std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", 
 template <typename R, typename T>
 void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
 {
-    this->supermarket_ = std::make_unique<Supermarket>(this->open_reg_range_.second, std::make_shared<ProductStock>(DEFAULT_PRODUCTS), Output(output_filepath));
+    this->supermarket_ = std::make_unique<Supermarket>(Supermarket(this->open_reg_range_.second, std::make_shared<ProductStock>(DEFAULT_PRODUCTS), Output(output_filepath)));
     uint_fast8_t open_regs{this->open_reg_range_.first}, assistants{this->assistant_range_.first}, storemen{this->storeman_range_.first};
     uint_fast8_t reg_diff{this->open_reg_range_.second - this->open_reg_range_.first},
         ass_diff{this->assistant_range_.second - this->assistant_range_.first},

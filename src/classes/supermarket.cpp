@@ -169,7 +169,9 @@ std::shared_ptr<Product> Supermarket<R, T>::random_product(R &random_engine) con
 template <typename R, typename T>
 void Supermarket<R, T>::commence_work()
 {
-    for (const auto &emp : this->employees_) emp->work(this->output_);
+    auto out = std::optional<Output>(output_);
+    for (const auto &emp : this->employees_)
+        emp->work(out);
 }
 
 template <typename R, typename T>

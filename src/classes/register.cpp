@@ -1,5 +1,5 @@
-#include "../bill/invoice.hpp"
-#include "../bill/receipt.hpp"
+#include "./bill/invoice.hpp"
+#include "./bill/receipt.hpp"
 #include "errors.hpp"
 #include "register.hpp"
 
@@ -55,7 +55,8 @@ const std::vector<std::unique_ptr<Bill>> &Register<T>::bills() const noexcept
 template <typename T>
 void Register<T>::join_queue(std::unique_ptr<Client<T>> client)
 {
-    if (client == nullptr) throw NullPtrError();
+    if (client == nullptr)
+        throw NullPtrError();
     this->queue_.push(client);
 }
 

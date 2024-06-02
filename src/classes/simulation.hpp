@@ -4,7 +4,7 @@
 
 using U8P = std::pair<uint_fast8_t, uint_fast8_t>;
 
-template <typename R = std::minstd_rand, typename T = uint_fast32_t>
+template <typename R = std::minstd_rand, typename T = uint_fast32_t> // R - random engine type, T - random engine return value type
 class Simulation
 {
 private:

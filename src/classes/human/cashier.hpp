@@ -1,4 +1,5 @@
 #pragma once
+#include "../register.hpp"
 #include "employee.hpp"
 
 template <typename T = uint_fast32_t>

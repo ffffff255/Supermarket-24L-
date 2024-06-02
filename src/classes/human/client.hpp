@@ -1,6 +1,7 @@
 #pragma once
 #include <memory>
 #include <vector>
+#include <queue>
 #include "../section.hpp"
 #include "../product.hpp"
 #include "human.hpp"
@@ -47,3 +48,6 @@ public:
     // void go_to_register(); // probably also handled by the Simulation
     virtual ~Client() = default;
 };
+
+template <typename T = uint_fast32_t>
+using ClientQueue = std::queue<std::unique_ptr<Client<T>>>;

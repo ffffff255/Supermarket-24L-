@@ -7,7 +7,10 @@
 #define CLIENT_L_OUT_OF 4
 
 template <typename T>
-Client<T>::Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart = 0, bool &wants_invoice = false) : Human(name, surname), max_cart_{max_cart}, wants_invoice_{wants_invoice}, location_{Section::Entrance}, current_action_{Action::Enter} {}
+Client<T>::Client(const std::string &name, const std::string &surname,
+                  const uint_fast8_t &max_cart = 0, bool &wants_invoice = false) : Human(name, surname),
+                                                                                   max_cart_{max_cart}, wants_invoice_{wants_invoice},
+                                                                                   location_{Section::Entrance}, current_action_{Action::Enter} {}
 
 template <typename T>
 const uint_fast8_t &Client<T>::shopping_list_length() const noexcept

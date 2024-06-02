@@ -8,7 +8,7 @@
 #include "simulation.hpp"
 
 #define CLIENT_TYPES 3
-#define TIME_SEED std::chrono::system_clock::now().time_since_epoch().count()
+#define RAND_SEED std::chrono::system_clock::now().time_since_epoch().count()
 #define MAX_TICKS 100
 #define SPAWN_INTERVAL 5
 #define MAX_CLIENTS 25
@@ -23,8 +23,11 @@
         std::make_pair(std::make_shared<Product>(Section::Hygiene, "Shampoo", 2540, VAT::B), 10), \
         std::make_pair(std::make_shared<Product>(Section::BakedGoods, "Bread", 666, VAT::D), 20), \
         std::make_pair(std::make_shared<Product>(Section::Alcohol, "Tequila", 4569, VAT::A), 7)
-const std::vector<const std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen", "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
-const std::vector<const std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud", "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe", "Yareli", "Z"};
+const std::vector<const std::string> NAMES = {"Adam", "Bob", "Charlie", "Dick", "Edward", "Felicia", "Greg", "Hannah", "Iris", "Jane", "Kate", "Leon", "Mark", "Noah", "Owen",
+                                              "Patrick", "Quentin", "Rose", "Scarlet", "Todd", "U.E.", "Valentina", "Wilfred", "Xavier", "Yosef", "Zaria"};
+const std::vector<const std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", "Evergreen", "Fitzgerald", "Green", "Howard", "Instant", "June", "Kann", "Loud",
+                                                 "Maidenless", "Nevel", "Ostrich", "Precious", "Quinn", "Red", "Smith", "Tarantino", "Umbra", "Valentine", "White", "Xanthe",
+                                                 "Yareli", "Z"};
 #define RANDOM_NAME NAMES[this->random_engine_() % NAMES.size()]
 #define RANDOM_SURNAME SURNAMES[this->random_engine_() % SURNAMES.size()]
 
@@ -98,7 +101,9 @@ void Simulation<R, T>::spawn_clients_()
 }
 
 template <typename R, typename T>
-Simulation<R, T>::Simulation() noexcept : random_engine_{TIME_SEED}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS}, client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE}, storeman_range_{STORE_RANGE}
+Simulation<R, T>::Simulation() noexcept : random_engine_{RAND_SEED}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS},
+                                          client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE},
+                                          storeman_range_{STORE_RANGE}
 {
     this->generate_supermarket_();
 }

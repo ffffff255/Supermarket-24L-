@@ -11,7 +11,7 @@ class Register
 {
 private:
     bool open_;
-    std::queue<std::unique_ptr<Client<T>>> queue_;
+    ClientQueue<T> queue_;
     std::vector<std::unique_ptr<Bill>> bills_;
     std::optional<std::unique_ptr<Bill>> current_bill_;
 

@@ -1,9 +1,5 @@
 #pragma once
-#include <queue>
-#include "client.hpp"
-
-template <typename T = uint_fast32_t>
-using ClientQueue = std::queue<std::unique_ptr<Client<T>>>;
+#include "human.hpp"
 
 class Employee : public Human
 {

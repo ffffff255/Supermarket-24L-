@@ -36,8 +36,9 @@ public:
     Price total_tax() const noexcept;
     friend std::ostream &operator<<(std::ostream &os, const Product &product);
     bool operator==(const Product &rh) const noexcept = default;
+    operator std::string() const;
 };
-namespace std
-{
-    string to_string(const Product &product);
-}
+// namespace std
+// {
+//     string to_string(const Product &product);
+// }

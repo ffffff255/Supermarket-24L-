@@ -64,7 +64,6 @@ void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
         surname = RANDOM_SURNAME;
         this->supermarket_->add_employee(std::make_unique<Storeman>(name, surname, this->supermarket_->product_stock()));
     }
-    this->supermarket_->assign_tasks();
 }
 
 template <typename R, typename T>

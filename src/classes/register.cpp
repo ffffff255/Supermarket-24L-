@@ -47,6 +47,12 @@ const bool &Register<T>::is_open() const noexcept
 }
 
 template <typename T>
+const std::vector<std::unique_ptr<Bill>> &Register<T>::bills() const noexcept
+{
+    return this->bills_;
+}
+
+template <typename T>
 void Register<T>::join_queue(std::unique_ptr<Client<T>> client)
 {
     if (client == nullptr) throw NullPtrError();
@@ -57,4 +63,10 @@ template <typename T>
 unsigned short Register<T>::queue_len() const noexcept
 {
     return this->queue_.size();
+}
+
+template <typename T>
+void Register<T>::clear_bills() noexcept
+{
+    this->bills_.clear();
 }

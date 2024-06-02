@@ -10,5 +10,5 @@ private:
 
 public:
     Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q);
-    void work() override;
+    void work(const std::optional<Output> &output) override;
 };

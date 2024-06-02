@@ -17,6 +17,8 @@ private:
 public:
     Register() noexcept;
     const bool &is_open() const noexcept;
+    const std::vector<std::unique_ptr<Bill>> &bills() const noexcept;
     void join_queue(std::unique_ptr<Client<T>> client);
     unsigned short queue_len() const noexcept;
+    void clear_bills() noexcept;
 };

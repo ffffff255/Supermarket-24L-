@@ -34,25 +34,6 @@ RegisterIterator<T> Supermarket<R, T>::get_least_popular_register_()
     return std::min_element(this->registers_.begin(), this->registers_.end(), cmp);
 }
 
-// void Supermarket::collect_bills()
-// {
-//     std::vector<std::unique_ptr<Bill>> bills;
-//     for (auto &cash_register : registers)
-//     {
-//         for (auto &bill : cash_register->bills)
-//         {
-//             bills.push_back(std::move(bill));
-//         }
-//         cash_register->bills.clear();
-//     }
-//     unsigned int sum = 0;
-//     for (auto &bill : bills)
-//     {
-//         sum += bill->calculate_brutto_sum();
-//     }
-//     std::cout << "Total money made: " << sum / 100 << "." << sum % 100 << "\n";
-// }
-
 template <typename R, typename T>
 Supermarket<R, T>::Supermarket(uint8_t total_registers, std::unique_ptr<ProductStock> products_ptr, const std::string &output_filepath) : output_{output_filepath}
 {
@@ -109,14 +90,6 @@ unsigned short Supermarket<R, T>::total_clients() const noexcept
     }
     return sum;
 }
-
-// template <typename R, typename T>
-// void Supermarket<R, T>::move_client_to_register_(std::unique_ptr<Client<T>> client)
-// {
-//     (*reg)->add_client(std::move(client));
-//     std::erase(roaming_clients, nullptr);
-//     --client_it;
-// }
 
 template <typename R, typename T>
 void Supermarket<R, T>::client_actions(R &random_engine)
@@ -191,4 +164,30 @@ template <typename R, typename T>
 std::shared_ptr<Product> Supermarket<R, T>::random_product(R &random_engine) const noexcept
 {
     return this->product_stock_->at(random_engine() % this->product_stock_->size()).first;
+}
+
+template <typename R, typename T>
+void Supermarket<R, T>::commence_work()
+{
+    for (const auto &emp : this->employees_) emp->work(this->output_);
+}
+
+template <typename R, typename T>
+void Supermarket<R, T>::collect_bills()
+{
+    std::vector<std::unique_ptr<Bill>> total_bills;
+    for (auto &cash_register : this->registers_)
+    {
+        for (auto &bill : cash_register->bills())
+        {
+            total_bills.push_back(std::move(bill));
+        }
+        cash_register->clear_bills();
+    }
+    unsigned int sum{0};
+    for (auto &bill : total_bills)
+    {
+        sum += bill->calculate_brutto_sum();
+    }
+    std::cout << "Total money made: " << Price(sum) << "\n";
 }

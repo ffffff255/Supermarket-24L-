@@ -122,3 +122,5 @@ void Supermarket<R, T>::client_actions(R &random_engine)
         }
     }
 }
+template <typename R, typename T>
+void Supermarket<R, T>::assign_tasks() {}

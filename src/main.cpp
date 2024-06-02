@@ -3,7 +3,7 @@
 #include "classes/simulation.hpp"
 int main()
 {
-    auto simulation = Simulation<>();
+    auto simulation = Simulation();
     simulation.run();
     return 0;
 }

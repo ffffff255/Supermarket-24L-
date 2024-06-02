@@ -6,6 +6,7 @@
 #include "human/storeman.hpp"
 #include "product.hpp"
 #include "simulation.hpp"
+#include "supermarket.hpp"
 
 #define CLIENT_TYPES 3
 #define RAND_SEED std::chrono::system_clock::now().time_since_epoch().count()

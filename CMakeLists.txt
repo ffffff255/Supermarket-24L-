@@ -18,7 +18,4 @@ tests/human/test_cashier.cpp src/classes/human/cashier.cpp
 tests/test_product.cpp src/classes/product.cpp)
 find_package(Catch2 3 REQUIRED)
 
-target_link_libraries(test_human PRIVATE Catch2::Catch2WithMain)
-target_link_libraries(test_client PRIVATE Catch2::Catch2WithMain)
-target_link_libraries(test_cashier PRIVATE Catch2::Catch2WithMain)
-target_link_libraries(test_products PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)

@@ -3,18 +3,19 @@ SET(GCC_COMPILE_FLAGS "-Wall -Werror -Wpedantic -std=c++20 -g")
 SET(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} ${GCC_COMPILE_FLAGS}")
 project(SupermarketSimulation)
 
-add_executable(simulation src/main.cpp 
-src/simulation.cpp
-src/supermarket.cpp
-src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/human/assistant.cpp 
-src/service_point/customer_service_point.cpp src/service_point/register.cpp src/service_point/help_desk.cpp
-src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp
-src/bill/bill.cpp src/bill/receipt.cpp src/bill/invoice.cpp
-src/errors.cpp)
-add_executable(test_human tests/human/test_human.cpp src/human/human.cpp)
-add_executable(test_client tests/human/test_human.cpp src/human/human.cpp src/human/client.cpp src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp)
-add_executable(test_cashier tests/human/test_human.cpp src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp)
-add_executable(test_products tests/test_product.cpp src/product/product.cpp src/product/drink_product.cpp src/product/snack_product.cpp src/product/hygiene_product.cpp src/product/food_product.cpp)
+add_executable(supermarket_sim src/main.cpp
+src/classes/bill/bill.cpp src/classes/bill/invoice.cpp src/classes/bill/receipt.cpp
+src/classes/human/human.cpp src/classes/human/employee.cpp src/classes/human/client.cpp
+src/classes/human/cashier.cpp src/classes/human/assistant.cpp src/classes/human/storeman.cpp
+src/classes/human/new_client.cpp src/classes/human/scrooge_client.cpp
+src/classes/errors.cpp src/classes/output.cpp src/classes/price.cpp src/classes/section.cpp
+src/classes/product.cpp src/classes/register.cpp
+src/classes/supermarket.cpp src/classes/simulation.cpp)
+add_executable(tests
+tests/human/test_human.cpp src/classes/human/human.cpp
+tests/human/test_client.cpp src/classes/human/client.cpp
+tests/human/test_cashier.cpp src/classes/human/cashier.cpp
+tests/test_product.cpp src/classes/product.cpp)
 find_package(Catch2 3 REQUIRED)
 
 target_link_libraries(test_human PRIVATE Catch2::Catch2WithMain)

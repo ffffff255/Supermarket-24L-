@@ -53,4 +53,25 @@ TEST_CASE("Cart methods")
 }
 TEST_CASE("Client pick_action")
 {
+    SECTION("Random events happening")
+    {
+        auto client = Client("John", "Client", 2, true);
+
+        client.pick_desired_product(std::make_shared<Product>(Section::Alcohol, "Name", 10, VAT::A));
+        REQUIRE(client.current_action() == Action::Enter);
+        client.pick_action(0);
+        REQUIRE(client.current_action() == Action::PickProduct);
+        client.set_action(Action::PickProduct);
+        client.pick_action(0);
+        client.pick_action(0);
+        REQUIRE(client.current_action() == Action::AskQuestion);
+        client.set_action(Action::PickProduct);
+        client.pick_action(4);
+        client.pick_action(4);
+        REQUIRE(client.current_action() == Action::GoToLocation);
+        client.pick_action(0);
+        client.pick_action(0);
+        client.pick_action(0);
+        REQUIRE(client.current_action() == Action::CheckPrice);
+    }
 }

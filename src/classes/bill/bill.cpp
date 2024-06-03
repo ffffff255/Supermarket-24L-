@@ -1,6 +1,6 @@
 #include "bill.hpp"
 
-void Bill::add_product(std::shared_ptr<Product> product) noexcept
+inline void Bill::add_product(std::shared_ptr<Product> product) noexcept
 {
     this->products_.push_back(std::move(product));
 }
@@ -25,7 +25,7 @@ unsigned int Bill::calculate_netto_sum() const noexcept
     return sum;
 }
 
-unsigned int Bill::calculate_vat_sum() const noexcept
+inline unsigned int Bill::calculate_vat_sum() const noexcept
 {
     return this->calculate_brutto_sum() - this->calculate_netto_sum();
 }

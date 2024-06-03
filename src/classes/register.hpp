@@ -1,6 +1,5 @@
 #pragma once
 #include <queue>
-#include <optional>
 #include <memory>
 #include "./human/client.hpp"
 #include "./bill/bill.hpp"
@@ -12,7 +11,7 @@ private:
     bool open_;
     ClientQueue<T> queue_;
     std::vector<std::unique_ptr<Bill>> bills_;
-    std::optional<std::unique_ptr<Bill>> current_bill_;
+    std::unique_ptr<Bill> current_bill_;
 
 public:
     Register() noexcept;
@@ -22,3 +21,38 @@ public:
     unsigned short queue_len() const noexcept;
     void clear_bills() noexcept;
 };
+
+template <typename T>
+inline Register<T>::Register() noexcept : open_{false} {}
+
+template <typename T>
+inline const bool &Register<T>::is_open() const noexcept
+{
+    return this->open_;
+}
+
+template <typename T>
+inline const std::vector<std::unique_ptr<Bill>> &Register<T>::bills() const noexcept
+{
+    return this->bills_;
+}
+
+template <typename T>
+inline void Register<T>::join_queue(std::unique_ptr<Client<T>> client)
+{
+    if (client == nullptr)
+        throw NullPtrError("A register received a null client ptr");
+    this->queue_.push(std::move(client));
+}
+
+template <typename T>
+inline unsigned short Register<T>::queue_len() const noexcept
+{
+    return this->queue_.size();
+}
+
+template <typename T>
+inline void Register<T>::clear_bills() noexcept
+{
+    this->bills_.clear();
+}

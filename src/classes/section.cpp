@@ -1,11 +1,6 @@
 #include "section.hpp"
 
-std::ostream &operator<<(std::ostream &os, const Section &section)
-{
-    return os << std::to_string(section);
-}
-
-std::string std::to_string(const Section &section)
+std::string str(const Section &section)
 {
     switch (section)
     {

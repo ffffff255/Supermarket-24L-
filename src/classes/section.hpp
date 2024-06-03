@@ -18,8 +18,4 @@ enum class Section : uint_fast8_t
     Exit
 };
 
-std::ostream &operator<<(std::ostream &os, const Section &section);
-namespace std
-{
-    string to_string(const Section &section);
-}
+std::string str(const Section &section);

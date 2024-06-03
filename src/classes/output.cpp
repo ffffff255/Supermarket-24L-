@@ -1,22 +1,15 @@
 #include "errors.hpp"
 #include "output.hpp"
 
-Output::Output(const std::string &output_filename = "output.txt")
+inline Output::Output(std::optional<const std::string>output_filename)
 {
-    this->file_.open(output_filename);
+    std::string path = output_filename.value_or("output.txt");
+    this->file_.open(path);
     if (!this->file_.is_open())
-        throw FileError("Could not open output file");
+        throw FileError("Failed to open output file");
 }
 
-template <typename T>
-Output &Output::operator<<(const T &obj)
-{
-    std::cout << obj;
-    this->file_ << obj;
-    return *this;
-}
-
-Output::~Output()
+inline Output::~Output()
 {
     this->file_.close();
 }

@@ -1,6 +1,6 @@
 #pragma once
 #include <ostream>
-// class for formatting price display in << operations
+// class for formatting price display
 class Price
 {
 private:
@@ -10,10 +10,6 @@ public:
     Price(const unsigned int &value);
     const unsigned int &value() const noexcept;
     void set_value(const unsigned int &new_value) noexcept;
-    friend std::ostream &operator<<(std::ostream &os, const Price &price);
+    operator std::string() const noexcept;
     bool operator==(const Price &rhs) const noexcept = default;
 };
-namespace std
-{
-    string to_string(const Price &price);
-}

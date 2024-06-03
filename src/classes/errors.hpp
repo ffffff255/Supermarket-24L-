@@ -8,6 +8,18 @@ public:
     FileError(const std::string &msg);
 };
 
+class EmptyNameError : public std::invalid_argument
+{
+public:
+    EmptyNameError();
+};
+
+class NoOpenRegistersError : public std::invalid_argument
+{
+public:
+    NoOpenRegistersError();
+};
+
 class EmptyProductStockError : public std::invalid_argument
 {
 public:

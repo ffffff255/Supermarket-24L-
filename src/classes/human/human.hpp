@@ -5,10 +5,10 @@
 
 class Human
 {
-protected:
+private:
     static void validate_name_(const std::string &name);
-    static void validate_pointer_(const std::shared_ptr<void> &ptr); // used by pretty much all subclasses
     static unsigned int n_;
+protected:
     unsigned int id_;
     std::string name_;
     std::string surname_;

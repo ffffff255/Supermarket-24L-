@@ -20,7 +20,7 @@ private:
     std::shared_ptr<Register<T>> get_least_popular_register_();
 
 public:
-    Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::string &output_filepath);
+    Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output);
     const std::vector<std::shared_ptr<Register<T>>> &registers() const noexcept;
     const std::shared_ptr<ProductStock> &product_stock() const noexcept;
     const std::shared_ptr<ClientQueue<T>> &help_queue() const noexcept;
@@ -75,7 +75,7 @@ std::shared_ptr<Output> Supermarket<R, T>::get_output() const
 }
 
 template <typename R, typename T>
-Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::string &output_filepath) : output_{std::make_shared<Output>(output_filepath)}
+Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output) : output_{output}
 {
     this->roaming_clients_ = std::make_shared<std::vector<std::unique_ptr<Client<T>>>>(std::vector<std::unique_ptr<Client<T>>>());
     this->lost_souls_ = std::make_shared<ClientQueue<T>>(ClientQueue<T>());

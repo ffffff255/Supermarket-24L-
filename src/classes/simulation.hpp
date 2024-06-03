@@ -36,28 +36,30 @@ class Simulation
 {
 private:
     R random_engine_;
-    unsigned int max_ticks_;                         // if 0, run until type limit reached? (or just don't run at all?)
-    unsigned int client_spawn_interval_;             // if 0, no clients spawn beyond the initial ones
-    unsigned short max_clients_;                     // max concurrent client amount, no limit if 0
-    U8P client_spawn_range_;                         // no special cases for 0 as min/max
-    U8P client_cart_range_;                          // no limit if 0, instead random chance to leave
-    U8P open_reg_range_;                             // min must be at least 1
-    U8P assistant_range_;                            // min must be at least 1?
-    U8P storeman_range_;                             // min must be at least 1?
+    unsigned int max_ticks_;             // if 0, run until type limit reached? (or just don't run at all?)
+    unsigned int client_spawn_interval_; // if 0, no clients spawn beyond the initial ones
+    unsigned short max_clients_;         // max concurrent client amount, no limit if 0
+    U8P client_spawn_range_;             // no special cases for 0 as min/max
+    U8P client_cart_range_;              // no limit if 0, instead random chance to leave
+    U8P open_reg_range_;                 // min must be at least 1
+    U8P assistant_range_;                // min must be at least 1?
+    U8P storeman_range_;                 // min must be at least 1?
+    unsigned int millis_delay_;
     std::unique_ptr<Supermarket<R, T>> supermarket_; // smart ptr to avoid unnecessary constructor/operator definitions
-    void generate_supermarket_(const std::string &output_filepath = "output.txt");
+    void generate_supermarket_(const std::string &output_filepath);
     void spawn_clients_();
 
 public:
-    Simulation() noexcept; // assumes that the default values won't cause errors, at least until we create validation functions
-    Simulation(const std::string &config_filepath, const std::string &output_filepath = "output.txt");
+    // Simulation() noexcept; // assumes that the default values won't cause errors, at least until we create validation functions
+    Simulation(const std::string &config_filepath = "config.txt", const std::string &output_filepath = "output.txt", const unsigned int &millis_delay = 1000) noexcept;
     void run();
 };
 
 template <typename R, typename T>
 void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
 {
-    this->supermarket_ = std::make_unique<Supermarket<R, T>>(this->open_reg_range_.second, std::make_shared<ProductStock>(ProductStock{DEFAULT_PRODUCTS}), output_filepath);
+    auto output = std::make_shared<Output>(output_filepath, this->millis_delay_);
+    this->supermarket_ = std::make_unique<Supermarket<R, T>>(this->open_reg_range_.second, std::make_shared<ProductStock>(ProductStock{DEFAULT_PRODUCTS}), output);
     uint_fast8_t open_regs{this->open_reg_range_.first}, assistants{this->assistant_range_.first}, storemen{this->storeman_range_.first};
     uint_fast8_t reg_diff = this->open_reg_range_.second - this->open_reg_range_.first,
                  ass_diff = this->assistant_range_.second - this->assistant_range_.first,
@@ -125,11 +127,11 @@ void Simulation<R, T>::spawn_clients_()
 }
 
 template <typename R, typename T>
-inline Simulation<R, T>::Simulation() noexcept : random_engine_{T(RAND_SEED)}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS},
-                                                 client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE},
-                                                 storeman_range_{STORE_RANGE}
+inline Simulation<R, T>::Simulation(const std::string &config_filepath, const std::string &output_filepath, const unsigned int &millis_delay) noexcept : random_engine_{T(RAND_SEED)}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS},
+                                                                                                                                                         client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE},
+                                                                                                                                                         storeman_range_{STORE_RANGE}, millis_delay_{millis_delay}
 {
-    this->generate_supermarket_();
+    this->generate_supermarket_(output_filepath);
 }
 
 template <typename R, typename T>

@@ -1,7 +1,6 @@
 #pragma once
 #include <format>
 #include "../register.hpp"
-#include "../bill/receipt.hpp"
 #include "../bill/invoice.hpp"
 #include "employee.hpp"
 
@@ -35,39 +34,33 @@ inline Cashier<T>::operator std::string() const noexcept
 template <typename T>
 void Cashier<T>::work(const std::shared_ptr<Output> &output)
 {
-
-    if (this->reg_->is_open())
+    if (this->current_client_ != nullptr)
     {
-        if (this->current_client_ != nullptr)
+        auto current_product{current_client_->pop_cart()};
+        if (current_product != nullptr)
         {
-            auto current_product = current_client_->pop_cart();
-            if (current_product != nullptr)
-            {
-                current_bill_->add_product(current_product);
-                *output << std::format("{} scanned {} at a register for {}", std::string(*this), std::string(*current_product), std::string(*current_client_));
-            }
-            else
-            {
-                *output << std::format("{} left the register with a bill of {}", std::string(*current_client_), std::string(current_bill_->calculate_brutto_sum()));
-                this->reg_->add_bill(std::move(current_bill_));
-                this->current_client_.reset();
-            }
+            current_bill_->add_product(current_product);
+            *output << std::format("{} scanned {} at their register for {}", std::string(*this), std::string(*current_product), std::string(*current_client_));
         }
-        else if (!this->reg_->get_queue().empty())
+        else
         {
-            // TODO queue has to be shared pointers, we can't move the client out of it unless we
-
-            this->current_client_ = std::move(this->reg_->get_queue().front());
-            this->reg_->get_queue().pop();
-            if (current_client_->wants_invoice())
-            {
-                this->current_bill_ = std::make_unique<Invoice>(Invoice());
-            }
-            else
-            {
-                this->current_bill_ = std::make_unique<Receipt>(Receipt());
-            }
-            *output << std::format("{} started handling {} at a register", std::string(*this), std::string(*current_client_));
+            *output << std::format("{} left the register with {} of {}", std::string(*current_client_), (current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(current_bill_->calculate_brutto_sum()));
+            this->reg_->add_bill(std::move(current_bill_));
+            this->current_client_.reset();
         }
+    }
+    else if (!this->reg_->get_queue().empty())
+    {
+        this->current_client_ = std::move(this->reg_->get_queue().front());
+        this->reg_->get_queue().pop();
+        if (current_client_->wants_invoice())
+        {
+            this->current_bill_ = std::make_unique<Invoice>();
+        }
+        else
+        {
+            this->current_bill_ = std::make_unique<Bill>();
+        }
+        *output << std::format("{} started handling {} at a register", std::string(*this), std::string(*current_client_));
     }
 }

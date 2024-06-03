@@ -29,3 +29,5 @@ inline Assistant<T>::operator std::string() const noexcept
 {
     return std::format("Assistant {} {} [{}]", this->name_, this->surname_, this->id_);
 }
+template <typename T>
+void Assistant<T>::work(const std::shared_ptr<Output> &output) {}

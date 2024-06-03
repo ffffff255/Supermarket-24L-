@@ -18,7 +18,8 @@ public:
 template <typename T>
 Cashier<T>::Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg) : Employee(name, surname)
 {
-    if (reg==nullptr) throw NullPtrError(std::format("{} received a null register ptr", std::string(*this)));
+    if (reg == nullptr)
+        throw NullPtrError(std::format("{} received a null register ptr", std::string(*this)));
     this->reg_ = reg;
 }
 
@@ -27,3 +28,5 @@ inline Cashier<T>::operator std::string() const noexcept
 {
     return std::format("Cashier {} {} [{}]", this->name_, this->surname_, this->id_);
 }
+template <typename T>
+void Cashier<T>::work(const std::shared_ptr<Output> &output) {}

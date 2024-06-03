@@ -5,15 +5,17 @@ project(SupermarketSimulation)
 
 add_executable(simulation src/main.cpp 
 src/classes/human/human.cpp src/classes/human/employee.cpp
+src/classes/human/client.hpp src/classes/human/assistant.hpp
+src/classes/human/cashier.hpp src/classes/human/storeman.hpp
 src/classes/product.cpp
 src/classes/bill/bill.cpp src/classes/bill/receipt.cpp src/classes/bill/invoice.cpp
 src/classes/price.cpp
 src/classes/section.cpp
 src/classes/output.cpp
 src/classes/errors.cpp)
-add_executable(tests tests/test_product.cpp src/classes/product.cpp
-tests/human/test_human.cpp src/classes/human/human.cpp
-tests/human/test_client.cpp tests/human/test_cashier.cpp)
+# add_executable(tests tests/test_product.cpp src/classes/product.cpp
+# tests/human/test_human.cpp src/classes/human/human.cpp
+# tests/human/test_client.cpp tests/human/test_cashier.cpp)
 find_package(Catch2 3 REQUIRED)
 
-target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
+# target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)

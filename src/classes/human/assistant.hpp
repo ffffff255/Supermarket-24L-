@@ -30,4 +30,10 @@ inline Assistant<T>::operator std::string() const noexcept
     return std::format("Assistant {} {} [{}]", this->name_, this->surname_, this->id_);
 }
 template <typename T>
-void Assistant<T>::work(const std::shared_ptr<Output> &output) {}
+void Assistant<T>::work(const std::shared_ptr<Output> &output)
+{
+    // TODO How do we move the client from lost souls back to roaming clients
+    // this->help_queue_->front();
+    // if (this->help_queue_->size() > 0)
+    //     *output << std::format("{} is answering a question asked by \n", std::string(*this));
+}

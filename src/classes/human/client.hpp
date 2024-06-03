@@ -151,7 +151,7 @@ template <typename T>
 inline void Client<T>::set_action(const Action &action) noexcept
 {
     this->current_action_ = action;
-    this->action_time_ = static_cast<uint_fast8_t>(action);
+    this->action_time_ = time(action);
 }
 
 template <typename T>
@@ -177,6 +177,10 @@ inline void Client<T>::add_to_cart(std::shared_ptr<Product> product) noexcept
 template <typename T>
 inline std::shared_ptr<Product> Client<T>::pop_cart()
 {
+    if (this->cart_empty())
+    {
+        return nullptr;
+    }
     auto product = std::move(this->cart_.top());
     this->cart_.pop();
     return product;

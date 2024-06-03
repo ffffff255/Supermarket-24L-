@@ -131,8 +131,6 @@ void Supermarket<R, T>::client_actions(R &random_engine)
 {
     for (std::unique_ptr<Client<T>> &client : this->roaming_clients_)
     {
-        // TODO verify if this is desired behaviour
-        // probably not
         client->pick_action(random_engine());
         switch (client->current_action())
         {
@@ -237,7 +235,7 @@ void Supermarket<R, T>::collect_bills()
         }
         cash_register->clear_bills();
     }
-    unsigned int sum{0};
+    auto sum = Price{0};
     for (auto &bill : total_bills)
     {
         sum += bill->calculate_brutto_sum();

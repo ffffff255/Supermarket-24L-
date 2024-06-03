@@ -72,6 +72,8 @@ void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
         this->supermarket_->add_employee(std::make_unique<Cashier<T>>(name, surname, this->supermarket_->registers().at(i)));
+        // Just assigned a cashier to the register, assume it's open
+        this->supermarket_->registers().at(i)->set_open(true);
     }
     for (uint_fast8_t i = 0; i != assistants; ++i)
     {

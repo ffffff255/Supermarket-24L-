@@ -18,7 +18,7 @@ public:
 template <typename T>
 inline Output &Output::operator<<(const T &obj)
 {
-    this->file_ << obj << "\n";
-    std::cout << obj;
+    this->file_ << obj << std::endl;
+    std::cout << obj << std::endl;
     return *this;
 }

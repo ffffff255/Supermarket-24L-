@@ -8,6 +8,7 @@ src/classes/human/human.cpp src/classes/human/employee.cpp
 src/classes/human/client.hpp src/classes/human/assistant.hpp
 src/classes/human/cashier.hpp src/classes/human/storeman.hpp
 src/classes/product.cpp
+src/classes/action.cpp
 src/classes/bill/bill.cpp src/classes/bill/receipt.cpp src/classes/bill/invoice.cpp
 src/classes/price.cpp
 src/classes/section.cpp

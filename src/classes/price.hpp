@@ -12,4 +12,8 @@ public:
     void set_value(const unsigned int &new_value) noexcept;
     operator std::string() const noexcept;
     bool operator==(const Price &rhs) const noexcept = default;
+    Price operator-(const Price &rhs) const noexcept;
+    Price &operator-=(const Price &rhs) noexcept;
+    Price operator+(const Price &rhs) const noexcept;
+    Price &operator+=(const Price &rhs) noexcept;
 };

@@ -29,6 +29,8 @@ public:
     unsigned short total_clients() const noexcept;
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
+    // Maybe delete later, now needed to show end of one simulation tick
+    std::shared_ptr<Output> get_output() const;
     void commence_work();
     void collect_bills();
 };
@@ -58,6 +60,12 @@ inline std::shared_ptr<Register<T>> Supermarket<R, T>::get_least_popular_registe
     if (!result->is_open())
         throw NoOpenRegistersError();
     return result;
+}
+
+template <typename R, typename T>
+std::shared_ptr<Output> Supermarket<R, T>::get_output() const
+{
+    return this->output_;
 }
 
 template <typename R, typename T>
@@ -123,6 +131,8 @@ void Supermarket<R, T>::client_actions(R &random_engine)
 {
     for (std::unique_ptr<Client<T>> &client : this->roaming_clients_)
     {
+        // TODO verify if this is desired behaviour
+        // probably not
         client->pick_action(random_engine());
         switch (client->current_action())
         {
@@ -152,11 +162,13 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             }
             else
                 *this->output_ << std::format("{} is going to the {} section", std::string(*client), str(client->desired_product()->section()));
+            break;
         case Action::CheckPrice:
             if (client->action_completed())
                 *this->output_ << std::format("{} checked the price of {}", std::string(*client), std::string(*(client->desired_product())));
             else
                 *this->output_ << std::format("{} is looking for the price of {}", std::string(*client), std::string(*(client->desired_product())));
+            break;
         case Action::AddToCart:
             if (client->action_completed())
             {
@@ -167,8 +179,14 @@ void Supermarket<R, T>::client_actions(R &random_engine)
                 {
                     --(entry_it->second);
                     client->add_to_cart(entry_it->first);
+                    *this->output_ << std::format("{} has added {} to their cart ", std::string(*client), std::string(*(client->desired_product())));
                 }
             }
+            else
+            {
+                *this->output_ << std::format("{} is adding {} to their cart ", std::string(*client), std::string(*(client->desired_product())));
+            }
+            break;
         case Action::Leave:
             if (client->cart_empty())
             {

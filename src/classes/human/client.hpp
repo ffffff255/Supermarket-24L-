@@ -48,8 +48,8 @@ using ClientQueue = std::queue<std::unique_ptr<Client<T>>>;
 
 template <typename T>
 Client<T>::Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, const bool &wants_invoice) : Human(name, surname),
-                                                                       max_cart_{max_cart}, wants_invoice_{wants_invoice},
-                                                                       location_{Section::Entrance}, current_action_{Action::Enter} {}
+                                                                                                                                  max_cart_{max_cart}, wants_invoice_{wants_invoice},
+                                                                                                                                  location_{Section::Entrance}, current_action_{Action::Enter} {}
 
 template <typename T>
 inline const uint_fast8_t &Client<T>::shopping_list_length() const noexcept
@@ -157,7 +157,8 @@ inline void Client<T>::set_action(const Action &action) noexcept
 template <typename T>
 inline void Client<T>::pick_desired_product(const std::shared_ptr<Product> &product)
 {
-    if (product == nullptr) throw NullPtrError(std::format("{} received a null product ptr", std::string(*this)));
+    if (product == nullptr)
+        throw NullPtrError(std::format("{} received a null product ptr", std::string(*this)));
     this->desired_product_ = product;
 }
 

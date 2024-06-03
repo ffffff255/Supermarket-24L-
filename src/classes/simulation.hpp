@@ -12,8 +12,8 @@
 #define REG_RANGE 1, 5
 #define ASS_RANGE 1, 5
 #define STORE_RANGE 1, 5
-#define SPAWN_RANGE 0, 4
-#define CART_RANGE 0, 0
+#define SPAWN_RANGE 2, 4
+#define CART_RANGE 1, 3
 #define DEFAULT_PRODUCTS std::make_pair<std::shared_ptr<Product>, unsigned short>(std::make_shared<Product>(Section::Drink, "Apple Juice", 500, VAT::C), 12), \
                          std::make_pair<std::shared_ptr<Product>, unsigned short>(std::make_shared<Product>(Section::Snack, "Cookies", 1200, VAT::A), 15),    \
                          std::make_pair<std::shared_ptr<Product>, unsigned short>(std::make_shared<Product>(Section::Hygiene, "Shampoo", 2540, VAT::B), 10),  \
@@ -83,7 +83,7 @@ void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        //this->supermarket_->add_employee(std::make_unique<Storeman>(name, surname, this->supermarket_->product_stock()));
+        // this->supermarket_->add_employee(std::make_unique<Storeman>(name, surname, this->supermarket_->product_stock()));
     }
 }
 
@@ -138,6 +138,7 @@ void Simulation<R, T>::run()
         {
             this->supermarket_->client_actions(this->random_engine_);
             this->supermarket_->commence_work();
+            *(this->supermarket_)->get_output() << "End of loop\n";
         }
     }
     else
@@ -148,6 +149,7 @@ void Simulation<R, T>::run()
             this->supermarket_->commence_work();
             if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
                 this->spawn_clients_();
+            *(this->supermarket_->get_output()) << "End of loop\n";
         }
     }
 }

@@ -1,7 +1,7 @@
 #include "errors.hpp"
 #include "output.hpp"
 
-inline Output::Output(std::optional<const std::string>output_filename)
+Output::Output(std::optional<const std::string>output_filename)
 {
     std::string path = output_filename.value_or("output.txt");
     this->file_.open(path);
@@ -9,7 +9,7 @@ inline Output::Output(std::optional<const std::string>output_filename)
         throw FileError("Failed to open output file");
 }
 
-inline Output::~Output()
+Output::~Output()
 {
     this->file_.close();
 }

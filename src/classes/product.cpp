@@ -2,70 +2,70 @@
 #include "product.hpp"
 #define CURRENCY_SYMBOL "$"
 
-inline void Product::validate_name_(const std::string &name)
+void Product::validate_name_(const std::string &name)
 {
     if (name.empty())
         throw std::invalid_argument("Name cannot be empty");
 }
 
-inline Product::Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax = VAT::A) : section_{section}, price_{price}, tax_cat_{tax}
+Product::Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax = VAT::A) : section_{section}, price_{price}, tax_cat_{tax}
 {
     validate_name_(name);
     this->name_ = name;
 }
 
-inline const Section &Product::section() const noexcept
+const Section &Product::section() const noexcept
 {
     return this->section_;
 }
 
-inline const std::string &Product::name() const noexcept
+const std::string &Product::name() const noexcept
 {
     return this->name_;
 }
 
-inline const VAT &Product::tax_category() const noexcept
+const VAT &Product::tax_category() const noexcept
 {
     return this->tax_cat_;
 }
 
-inline void Product::set_section(const Section &new_section) noexcept
+void Product::set_section(const Section &new_section) noexcept
 {
     this->section_ = new_section;
 }
 
-inline void Product::set_name(const std::string &name)
+void Product::set_name(const std::string &name)
 {
     validate_name_(name);
     this->name_ = name;
 }
 
-inline void Product::set_price(const unsigned int &price) noexcept
+void Product::set_price(const unsigned int &price) noexcept
 {
     this->price_ = price;
 }
 
-inline void Product::set_tax(const VAT &new_cat) noexcept
+void Product::set_tax(const VAT &new_cat) noexcept
 {
     this->tax_cat_ = new_cat;
 }
 
-inline Price Product::netto_price() const noexcept
+Price Product::netto_price() const noexcept
 {
     return this->price_;
 }
 
-inline Price Product::brutto_price() const noexcept
+Price Product::brutto_price() const noexcept
 {
     return Price(this->price_.value() * static_cast<unsigned int>(this->tax_cat_) / 100);
 }
 
-inline Price Product::total_tax() const noexcept
+Price Product::total_tax() const noexcept
 {
     return Price(this->brutto_price().value() - this->price_.value());
 }
 
-inline Product::operator std::string() const noexcept
+Product::operator std::string() const noexcept
 {
     return std::format("{} Product \"{}\" ({}{})", str(this->section_), this->name_, std::string(this->brutto_price()), CURRENCY_SYMBOL);
 }

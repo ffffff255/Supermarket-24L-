@@ -1,4 +1,5 @@
 #pragma once
+#include "human/human.hpp"
 #include "human/employee.hpp"
 #include "errors.hpp"
 #include "output.hpp"

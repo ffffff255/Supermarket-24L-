@@ -40,11 +40,17 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
         if (current_product != nullptr)
         {
             current_bill_->add_product(current_product);
-            *output << std::format("{} scanned {} at their register for {}", std::string(*this), std::string(*current_product), std::string(*current_client_));
+            if (output != nullptr)
+            {
+                *output << std::format("{} scanned {} at their register for {}", std::string(*this), std::string(*current_product), std::string(*current_client_));
+            }
         }
         else
         {
-            *output << std::format("{} left the register with {} of {}", std::string(*current_client_), (current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(current_bill_->calculate_brutto_sum()));
+            if (output != nullptr)
+            {
+                *output << std::format("{} left the register with {} of {}", std::string(*current_client_), (current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(current_bill_->calculate_brutto_sum()));
+            }
             this->reg_->add_bill(std::move(current_bill_));
             this->current_client_.reset();
         }
@@ -61,6 +67,9 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
         {
             this->current_bill_ = std::make_unique<Bill>();
         }
-        *output << std::format("{} started handling {} at a register", std::string(*this), std::string(*current_client_));
+        if (output != nullptr)
+        {
+            *output << std::format("{} started handling {} at a register", std::string(*this), std::string(*current_client_));
+        }
     }
 }

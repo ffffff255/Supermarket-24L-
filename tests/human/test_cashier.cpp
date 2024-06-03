@@ -2,8 +2,11 @@
 #include "../../src/classes/human/client.hpp"
 #include "../../src/classes/human/cashier.hpp"
 
-TEST_CASE("Scan product")
+TEST_CASE("Cashier init")
 {
+    REQUIRE_NOTHROW(Cashier("John", "Cashier", std::make_shared<Register<>>()));
+    std::shared_ptr<Register<>> reg;
+    REQUIRE_THROWS(Cashier("John", "Cashier", reg));
     // auto client = std::make_unique<Client>(Client("John", "Client", 150, true));
     // auto product = Product("Name", 100);
     // client->add_to_cart(std::make_unique<Product>(product));
@@ -13,4 +16,16 @@ TEST_CASE("Scan product")
     // REQUIRE(*(scanned_product.value()) == product);
     // scanned_product = cashier.scan_product(client);
     // REQUIRE(!scanned_product);
+}
+TEST_CASE("Cashier work")
+{
+    SECTION("Non empty queue")
+    {
+        auto reg = std::make_shared<Register<>>();
+        auto cashier = Cashier("John", "Cashier", reg);
+        auto client = Client("John", "Client");
+        client.add_to_cart(std::make_shared<Product>(Section::BakedGoods, "Name", 1000, VAT::A));
+        reg->join_queue(std::make_unique<Client<>>(client));
+        cashier.work();
+    }
 }

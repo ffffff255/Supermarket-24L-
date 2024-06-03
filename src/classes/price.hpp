@@ -1,5 +1,5 @@
 #pragma once
-#include <ostream>
+#include <string>
 // class for formatting price display
 class Price
 {

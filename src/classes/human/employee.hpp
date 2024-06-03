@@ -1,4 +1,5 @@
 #pragma once
+#include <memory>
 #include "../output.hpp"
 #include "human.hpp"
 

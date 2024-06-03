@@ -1,6 +1,6 @@
 #pragma once
-#include <ostream>
 #include <cstdint>
+#include <string>
 // scoped enum for supermarket sections
 enum class Section : uint_fast8_t
 {

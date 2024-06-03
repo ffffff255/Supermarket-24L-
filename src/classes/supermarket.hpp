@@ -1,10 +1,7 @@
 #pragma once
-#include "human/human.hpp"
+#include <random>
 #include "human/employee.hpp"
-#include "errors.hpp"
-#include "output.hpp"
 #include "register.hpp"
-#include "product.hpp"
 
 using ProductEntry = std::pair<std::shared_ptr<Product>, unsigned short>;
 using ProductStock = std::vector<ProductEntry>;

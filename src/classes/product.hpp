@@ -1,6 +1,4 @@
 #pragma once
-#include <string>
-#include <iostream>
 #include "section.hpp"
 #include "price.hpp"
 

@@ -1,7 +1,5 @@
 #pragma once
 #include <chrono>
-#include <string>
-#include <random>
 #include "human/assistant.hpp"
 #include "human/cashier.hpp"
 #include "human/storeman.hpp"

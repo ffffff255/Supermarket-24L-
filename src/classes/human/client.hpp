@@ -1,10 +1,9 @@
 #pragma once
 #include <format>
-#include <memory>
 #include <stack>
 #include <queue>
-#include "../section.hpp"
-#include "../product.hpp"
+#include <memory>
+#include "../errors.hpp"
 #include "../action.hpp"
 #include "human.hpp"
 #define CLIENT_Q_CHANCE 1 // chance to ask questions

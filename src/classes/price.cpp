@@ -1,7 +1,10 @@
 #include <format>
 #include "price.hpp"
+#define CURRENCY_SYMBOL "$"
 
-Price::Price(const unsigned int &value) : value_{value} {}
+Price::Price(const unsigned int &value) : value_{value}
+{
+}
 
 const unsigned int &Price::value() const noexcept
 {
@@ -15,7 +18,7 @@ void Price::set_value(const unsigned int &new_value) noexcept
 
 Price::operator std::string() const noexcept
 {
-    return std::format("{}.{:0>2}", this->value_ / 100, this->value_ % 100);
+    return std::format("{}.{:0>2}{}", this->value_ / 100, this->value_ % 100, CURRENCY_SYMBOL);
 }
 Price Price::operator-(const Price &rhs) const noexcept
 {

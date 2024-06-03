@@ -52,6 +52,7 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
                 {
                     this->current_bill_ = std::make_unique<Receipt>(Receipt());
                 }
+                *output << std::format("{} started handling {} at a register", std::string(*this), std::string(*current_client_));
             }
             else
             {

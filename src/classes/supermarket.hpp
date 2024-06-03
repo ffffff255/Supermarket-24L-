@@ -203,6 +203,10 @@ void Supermarket<R, T>::client_actions(R &random_engine)
                     std::cerr << e.what() << '\n';
                 }
             }
+            else
+            {
+                *this->output_ << std::format("{} is heading towards cash registers", std::string(*client));
+            }
         default:
             break;
         }

@@ -1,6 +1,5 @@
 #include <format>
 #include "product.hpp"
-#define CURRENCY_SYMBOL "$"
 
 void Product::validate_name_(const std::string &name)
 {
@@ -67,5 +66,5 @@ Price Product::total_tax() const noexcept
 
 Product::operator std::string() const noexcept
 {
-    return std::format("{} Product \"{}\" ({}{})", str(this->section_), this->name_, std::string(this->brutto_price()), CURRENCY_SYMBOL);
+    return std::format("{} Product \"{}\" ({})", str(this->section_), this->name_, std::string(this->brutto_price()));
 }

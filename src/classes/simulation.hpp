@@ -4,6 +4,8 @@
 #include "human/cashier.hpp"
 #include "human/storeman.hpp"
 #include "supermarket.hpp"
+#include "human/scrooge_client.hpp"
+#include "human/new_client.hpp"
 #define CLIENT_TYPES 3
 #define RAND_SEED std::chrono::system_clock::now().time_since_epoch().count()
 #define MAX_TICKS 100
@@ -109,10 +111,10 @@ void Simulation<R, T>::spawn_clients_()
         switch (type)
         {
         case 1:
-            // this->supermarket_->add_client(std::make_unique<NewClient>(/*args*/));
+            this->supermarket_->add_client(std::make_unique<NewClient<T>>(name, surname, max_cart, wants_invoice));
             break;
         case 2:
-            // this->supermarket_->add_client(std::make_unique<ScroogeClient>(/*args*/));
+            this->supermarket_->add_client(std::make_unique<ScroogeClient<T>>(name, surname, max_cart, wants_invoice));
             break;
         default: // just in case someone forgets to update CLIENT_TYPES
             this->supermarket_->add_client(std::make_unique<Client<T>>(name, surname, max_cart, wants_invoice));

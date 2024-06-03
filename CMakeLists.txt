@@ -5,7 +5,10 @@ project(SupermarketSimulation)
 
 add_executable(simulation src/main.cpp 
 src/classes/human/human.cpp src/classes/human/employee.cpp
-src/classes/human/client.hpp src/classes/human/assistant.hpp
+src/classes/human/client.hpp 
+src/classes/human/scrooge_client.hpp 
+src/classes/human/new_client.hpp 
+src/classes/human/assistant.hpp
 src/classes/human/cashier.hpp src/classes/human/storeman.hpp
 src/classes/product.cpp
 src/classes/action.cpp

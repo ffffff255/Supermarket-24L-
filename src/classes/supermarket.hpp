@@ -48,18 +48,22 @@ inline std::shared_ptr<Register<T>> Supermarket<R, T>::get_least_popular_registe
 {
     auto cmp = [](const std::shared_ptr<Register<T>> &register1, const std::shared_ptr<Register<T>> &register2)
     {
-        if (!register1->is_open()) return false;
-        if (!register2->is_open()) return true;
+        if (!register1->is_open())
+            return false;
+        if (!register2->is_open())
+            return true;
         return register1->queue_len() < register2->queue_len();
     };
     auto result = *std::min_element(this->registers_.begin(), this->registers_.end(), cmp);
-    if (!result->is_open()) throw NoOpenRegistersError();
+    if (!result->is_open())
+        throw NoOpenRegistersError();
     return result;
 }
 
 template <typename R, typename T>
 Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::string &output_filepath) : output_{std::make_shared<Output>(output_filepath)}
 {
+    this->lost_souls_ = std::make_shared<ClientQueue<T>>(ClientQueue<T>());
     if (products_ptr->empty())
         throw EmptyProductStockError();
     for (const ProductEntry &entry : *products_ptr)
@@ -178,7 +182,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
                 {
                     this->get_least_popular_register_()->join_queue(std::move(client));
                 }
-                catch(const std::exception& e)
+                catch (const std::exception &e)
                 {
                     std::cerr << e.what() << '\n';
                 }

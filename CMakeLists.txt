@@ -12,14 +12,15 @@ src/classes/human/assistant.hpp
 src/classes/human/cashier.hpp src/classes/human/storeman.hpp
 src/classes/product.cpp
 src/classes/action.cpp
-src/classes/bill/bill.cpp src/classes/bill/receipt.cpp src/classes/bill/invoice.cpp
+src/classes/bill/bill.cpp src/classes/bill/invoice.cpp
 src/classes/price.cpp
 src/classes/section.cpp
 src/classes/output.cpp
 src/classes/errors.cpp)
-# add_executable(tests tests/test_product.cpp src/classes/product.cpp
-# tests/human/test_human.cpp src/classes/human/human.cpp
-# tests/human/test_client.cpp tests/human/test_cashier.cpp)
+add_executable(tests tests/test_product.cpp src/classes/product.cpp
+tests/human/test_human.cpp src/classes/human/human.cpp
+tests/human/test_client.cpp tests/human/test_cashier.cpp src/classes/action.cpp
+src/classes/errors.cpp src/classes/section.cpp src/classes/price.cpp)
 find_package(Catch2 3 REQUIRED)
 
-# target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)

@@ -1,24 +1,26 @@
 #include "../../includes/catch_amalgamated.hpp"
-#include "../../src/human/client.hpp"
-TEST_CASE("Init")
+#include "../../src/classes/human/client.hpp"
+TEST_CASE("Client init")
 {
     SECTION("Valid init no invoice")
     {
-        auto client = Client("John", "Client", 150);
-        REQUIRE(client.get_first_name() == "John");
-        REQUIRE(client.get_last_name() == "Client");
-        REQUIRE(client.get_id() == 150);
-        REQUIRE(client.get_location() == Location::Unspecified);
-        REQUIRE(!client.get_wants_invoice());
+        auto client = Client("John", "Client");
+        REQUIRE(client.name() == "John");
+        REQUIRE(client.surname() == "Client");
+        REQUIRE(client.id() == 0);
+        REQUIRE(client.shopping_list_length() == 0);
+        REQUIRE(client.current_location() == Section::Entrance);
+        REQUIRE(!client.wants_invoice());
     }
     SECTION("Valid init with invoice")
     {
         auto client = Client("John", "Client", 150, true);
-        REQUIRE(client.get_first_name() == "John");
-        REQUIRE(client.get_last_name() == "Client");
-        REQUIRE(client.get_id() == 150);
-        REQUIRE(client.get_location() == Location::Unspecified);
-        REQUIRE(client.get_wants_invoice());
+        REQUIRE(client.name() == "John");
+        REQUIRE(client.surname() == "Client");
+        REQUIRE(client.id() == 0);
+        REQUIRE(client.shopping_list_length() == 150);
+        REQUIRE(client.current_location() == Section::Entrance);
+        REQUIRE(client.wants_invoice());
     }
     SECTION("Invalid init")
     {
@@ -33,19 +35,22 @@ TEST_CASE("Cart methods")
     SECTION("Add to cart")
     {
         auto client = Client("John", "Client", 150, true);
-        auto product = Product("Name", 100);
+        auto product = Product(Section::Alcohol, "Name", 10, VAT::A);
         client.add_to_cart(std::make_unique<Product>(product));
-        REQUIRE(product == *client.get_cart()[0]);
+        REQUIRE(product == *client.cart().top());
     }
     SECTION("Remove from cart")
     {
-        auto client = Client("John", "Client", 150, true);
-        auto product = Product("Name", 100);
-        auto product2 = Product("Name2", 100);
+        auto client = Client("John", "Client", 2, true);
+        auto product = Product(Section::Alcohol, "Name", 10, VAT::A);
+        auto product2 = Product(Section::Alcohol, "Name2", 10, VAT::A);
         client.add_to_cart(std::make_unique<Product>(product));
         client.add_to_cart(std::make_unique<Product>(product2));
-        REQUIRE(product2 == *(client.remove_from_cart()));
-        REQUIRE(product == *(client.remove_from_cart()));
+        REQUIRE(product2 == *(client.pop_cart()));
+        REQUIRE(product == *(client.pop_cart()));
         REQUIRE(client.cart_empty());
     }
+}
+TEST_CASE("Client pick_action")
+{
 }

@@ -9,19 +9,27 @@ class Assistant : public Employee
 {
 private:
     std::shared_ptr<ClientQueue<T>> help_queue_;
+    std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> roaming_clients_;
+    std::shared_ptr<ClientQueue<T>> lost_souls_;
 
 public:
-    Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q);
+    Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q, const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients);
     void work(const std::shared_ptr<Output> &output = nullptr) override;
     operator std::string() const noexcept;
 };
 
 template <typename T>
-Assistant<T>::Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q) : Employee(name, surname)
+Assistant<T>::Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q, const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients) : Employee(name, surname)
 {
+
     if (help_q == nullptr)
         throw NullPtrError(std::format("{} received a null client queue ptr", std::string(*this)));
+    if (roaming_clients == nullptr)
+    {
+        throw NullPtrError(std::format("{} received a null client queue ptr", std::string(*this)));
+    }
     this->help_queue_ = help_q;
+    this->roaming_clients_ = roaming_clients;
 }
 
 template <typename T>

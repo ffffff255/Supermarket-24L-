@@ -79,7 +79,7 @@ void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        this->supermarket_->add_employee(std::make_unique<Assistant<T>>(name, surname, this->supermarket_->help_queue()));
+        this->supermarket_->add_employee(std::make_unique<Assistant<T>>(name, surname, this->supermarket_->help_queue(), this->supermarket_->roaming_clients()));
     }
     for (uint_fast8_t i = 0; i != storemen; ++i)
     {

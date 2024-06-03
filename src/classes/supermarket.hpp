@@ -14,7 +14,7 @@ private:
     std::shared_ptr<ProductStock> product_stock_;
     std::shared_ptr<Output> output_;
     std::vector<std::unique_ptr<Employee>> employees_;
-    std::vector<std::unique_ptr<Client<T>>> roaming_clients_;
+    std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> roaming_clients_;
     std::shared_ptr<ClientQueue<T>> lost_souls_;
     ProductStock::iterator find_product_entry_(const std::shared_ptr<Product> &product) const;
     std::shared_ptr<Register<T>> get_least_popular_register_();
@@ -27,6 +27,8 @@ public:
     void add_employee(std::unique_ptr<Employee> employee);
     void add_client(std::unique_ptr<Client<T>> client) noexcept;
     unsigned short total_clients() const noexcept;
+    // TODO make this a pointer
+    const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients();
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     // Maybe delete later, now needed to show end of one simulation tick
@@ -34,7 +36,11 @@ public:
     void commence_work();
     void collect_bills();
 };
-
+template <typename R, typename T>
+const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &Supermarket<R, T>::roaming_clients()
+{
+    return this->roaming_clients_;
+}
 template <typename R, typename T>
 inline ProductStock::iterator Supermarket<R, T>::find_product_entry_(const std::shared_ptr<Product> &product) const
 {
@@ -71,6 +77,7 @@ std::shared_ptr<Output> Supermarket<R, T>::get_output() const
 template <typename R, typename T>
 Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::string &output_filepath) : output_{std::make_shared<Output>(output_filepath)}
 {
+    this->roaming_clients_ = std::make_shared<std::vector<std::unique_ptr<Client<T>>>>(std::vector<std::unique_ptr<Client<T>>>());
     this->lost_souls_ = std::make_shared<ClientQueue<T>>(ClientQueue<T>());
     if (products_ptr->empty())
         throw EmptyProductStockError();
@@ -112,13 +119,13 @@ inline void Supermarket<R, T>::add_employee(std::unique_ptr<Employee> employee)
 template <typename R, typename T>
 inline void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client) noexcept
 {
-    this->roaming_clients_.push_back(std::move(client));
+    this->roaming_clients_->push_back(std::move(client));
 }
 
 template <typename R, typename T>
 unsigned short Supermarket<R, T>::total_clients() const noexcept
 {
-    unsigned short sum = this->roaming_clients_.size() + this->lost_souls_->size();
+    unsigned short sum = this->roaming_clients_->size() + this->lost_souls_->size();
     for (const std::shared_ptr<Register<T>> &reg : this->registers_)
     {
         sum += reg->queue_len();
@@ -129,7 +136,7 @@ unsigned short Supermarket<R, T>::total_clients() const noexcept
 template <typename R, typename T>
 void Supermarket<R, T>::client_actions(R &random_engine)
 {
-    for (std::unique_ptr<Client<T>> &client : this->roaming_clients_)
+    for (std::unique_ptr<Client<T>> &client : *(this->roaming_clients_))
     {
         client->pick_action(random_engine());
         switch (client->current_action())
@@ -211,7 +218,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             break;
         }
     }
-    std::erase(this->roaming_clients_, nullptr);
+    std::erase(*(this->roaming_clients_), nullptr);
 }
 
 template <typename R, typename T>

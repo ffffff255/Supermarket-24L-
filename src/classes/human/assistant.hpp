@@ -41,7 +41,11 @@ template <typename T>
 void Assistant<T>::work(const std::shared_ptr<Output> &output)
 {
     // TODO How do we move the client from lost souls back to roaming clients
-    // this->help_queue_->front();
-    // if (this->help_queue_->size() > 0)
-    //     *output << std::format("{} is answering a question asked by \n", std::string(*this));
+    if (this->help_queue_->size() > 0)
+    {
+        auto client = std::move(this->help_queue_->front());
+        this->help_queue_->pop();
+        *output << std::format("{} answered a question asked by {}", std::string(*this), std::string(*client));
+        this->roaming_clients_->push_back(std::move(client));
+    }
 }

@@ -70,7 +70,6 @@ void Client<T>::pick_action_(const T &random_number, const U8P &q_chance, const 
                 // this->current_action_ = Action::GoToLocation;
                 // this->pick_action(random_number); // effectively jump to the GoToLocation case
                 //++(this->action_time_); // prevent doubled decrementation
-                break;
             }
         case Action::AskQuestion:
             this->set_action(Action::GoToLocation);

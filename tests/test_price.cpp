@@ -14,14 +14,14 @@ TEST_CASE("Operators")
         auto price2 = Price(1000);
         price1 += price2;
         REQUIRE(price1.value() == 2000);
-        REQUIRE(price1 + price2 == Price(2000));
+        REQUIRE((price1 + price2) == Price(3000));
     }
     SECTION("Subtract")
     {
         auto price1 = Price(1500);
-        auto price2 = Price(1000);
+        auto price2 = Price(500);
         price1 -= price2;
-        REQUIRE(price1.value() == 500);
+        REQUIRE(price1.value() == 1000);
         REQUIRE(price1 - price2 == Price(500));
     }
     SECTION("Equals")

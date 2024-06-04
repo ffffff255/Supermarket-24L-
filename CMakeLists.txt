@@ -31,7 +31,8 @@ add_executable(test_supermarket tests/test_supermarket.cpp
 src/classes/human/human.cpp src/classes/human/employee.cpp
 src/classes/human/storeman.cpp
 src/classes/product.cpp
-src/classes/action.cpp
+src/classes/actions/client_action.cpp
+src/classes/actions/cashier_action.cpp
 src/classes/receipt/receipt.cpp src/classes/receipt/invoice.cpp
 src/classes/price.cpp
 src/classes/section.cpp

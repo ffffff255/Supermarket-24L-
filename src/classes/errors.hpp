@@ -43,3 +43,9 @@ class EmptyCartError : public std::invalid_argument
 public:
     EmptyCartError(const std::string &msg);
 };
+
+class EmptyQueueError : public std::invalid_argument
+{
+public:
+    EmptyQueueError();
+};

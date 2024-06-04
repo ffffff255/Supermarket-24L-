@@ -14,3 +14,5 @@ ProductNotFoundError::ProductNotFoundError(const Product &product) : std::invali
 NullPtrError::NullPtrError(const std::string &msg) : std::invalid_argument(msg) {}
 
 EmptyCartError::EmptyCartError(const std::string &msg) : std::invalid_argument(msg) {}
+
+EmptyQueueError::EmptyQueueError() : std::invalid_argument("Attempted to remove client from an empty queue") {}

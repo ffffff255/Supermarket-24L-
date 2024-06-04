@@ -36,10 +36,9 @@ inline void Cashier<T>::set_action_(const CashierAction &action) noexcept
 template <typename T>
 inline void Cashier<T>::accept_new_client_(const std::shared_ptr<Output> &output)
 {
-    this->current_client_ = std::move(this->reg_->get_queue().front());
+    this->current_client_ = std::move(this->reg_->pop_queue());
     if (this->current_client_ == nullptr)
         throw NullPtrError(std::format("{} received a null client ptr", std::string(*this)));
-    this->reg_->get_queue().pop();
     if (current_client_->wants_invoice())
         this->current_receipt_ = std::make_unique<Invoice>(this->current_client_->id());
     else
@@ -98,7 +97,7 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
         switch (this->current_action_)
         {
         case CashierAction::Nothing:
-            if (this->reg_->get_queue().empty())
+            if (this->reg_->queue().empty())
             {
                 this->set_action_(CashierAction::Nothing);
                 return; // avoid decrementation of action time
@@ -118,7 +117,7 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
             break;
         case CashierAction::GiveReceipt:
             this->give_receipt_(output);
-            if (this->reg_->get_queue().empty())
+            if (this->reg_->queue().empty())
             {
                 this->set_action_(CashierAction::Nothing);
                 return; // avoid decrementation of action time

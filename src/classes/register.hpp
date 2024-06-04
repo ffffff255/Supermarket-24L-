@@ -13,14 +13,15 @@ private:
 public:
     Register() noexcept;
     const bool &is_open() const noexcept;
+    const ClientQueue<T> &queue();
     void open() noexcept;
     void close() noexcept;
     const std::vector<std::unique_ptr<Receipt>> &receipts() const noexcept;
     void join_queue(std::unique_ptr<Client<T>> client);
+    std::unique_ptr<Client<T>> pop_queue();
     unsigned short queue_len() const noexcept;
     void add_receipt(std::unique_ptr<Receipt> receipt) noexcept;
     void clear_receipts() noexcept;
-    ClientQueue<T> &get_queue();
 };
 
 template <typename T>
@@ -33,19 +34,19 @@ inline const bool &Register<T>::is_open() const noexcept
 }
 
 template <typename T>
-ClientQueue<T> &Register<T>::get_queue()
+inline const ClientQueue<T> &Register<T>::queue()
 {
     return this->queue_;
 }
 
 template <typename T>
-void Register<T>::open() noexcept
+inline void Register<T>::open() noexcept
 {
     this->open_ = true;
 }
 
 template <typename T>
-void Register<T>::close() noexcept
+inline void Register<T>::close() noexcept
 {
     this->open_ = false;
 }
@@ -62,6 +63,15 @@ inline void Register<T>::join_queue(std::unique_ptr<Client<T>> client)
     if (client == nullptr)
         throw NullPtrError("A register received a null client ptr");
     this->queue_.push(std::move(client));
+}
+
+template <typename T>
+inline std::unique_ptr<Client<T>> Register<T>::pop_queue()
+{
+    if (this->queue_.empty()) throw EmptyQueueError();
+    auto client = std::move(this->queue_.front());
+    this->queue_.pop();
+    return client;
 }
 
 template <typename T>

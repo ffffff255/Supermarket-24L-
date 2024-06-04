@@ -26,10 +26,22 @@ TEST_CASE("Cashier work")
         auto client = std::make_unique<Client<>>("John", "Client");
         client->add_to_cart(std::make_shared<Product>(Section::BakedGoods, "Name", 1000, VAT::A));
         reg->join_queue(std::move(client));
-        cashier.work();
+        // Accept client
+        do
+        {
+            cashier.work();
+        } while (!cashier.action_completed());
         REQUIRE(reg->queue_len() == 0);
-        cashier.work();
-        cashier.work();
+        // Scan products
+        do
+        {
+            cashier.work();
+        } while (!cashier.action_completed());
+        // Give the bill to the client
+        do
+        {
+            cashier.work();
+        } while (!cashier.action_completed());
         REQUIRE(reg->bills().size() == 1);
         REQUIRE(reg->bills()[0]->calculate_brutto_sum() == Price(1230));
     }

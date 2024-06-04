@@ -18,7 +18,7 @@ uint_fast8_t time(const CashierActions &action)
     case CashierActions::ScanProduct:
         return 0;
     case CashierActions::AcceptNewClient:
-        return 0;
+        return 1;
     case CashierActions::GiveBill:
         return 1;
     default:
@@ -36,12 +36,13 @@ private:
     void scan_product(const std::shared_ptr<Output> &output);
     void accept_new_client(const std::shared_ptr<Output> &output);
     void give_bill(const std::shared_ptr<Output> &output);
-    CashierActions current_action;
+    CashierActions current_action_;
     void set_action(const CashierActions &action);
 
 public:
     Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg);
     void work(const std::shared_ptr<Output> &output = nullptr) override;
+    CashierActions current_action() const;
     operator std::string() const noexcept;
     ~Cashier() noexcept;
 };
@@ -49,11 +50,11 @@ template <typename T>
 void Cashier<T>::set_action(const CashierActions &action)
 {
     this->action_time_ = time(action);
-    this->current_action = action;
+    this->current_action_ = action;
 }
 
 template <typename T>
-Cashier<T>::Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg) : Employee(name, surname), current_action{CashierActions::Nothing}
+Cashier<T>::Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg) : Employee(name, surname), current_action_{CashierActions::Nothing}
 {
     if (reg == nullptr)
         throw NullPtrError(std::format("{} received a null register ptr", std::string(*this)));
@@ -64,6 +65,12 @@ template <typename T>
 Cashier<T>::~Cashier() noexcept
 {
     this->reg_->close();
+}
+
+template <typename T>
+CashierActions Cashier<T>::current_action() const
+{
+    return this->current_action_;
 }
 
 template <typename T>
@@ -119,13 +126,20 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
 {
     if (this->action_completed())
     {
-        switch (this->current_action)
+        switch (this->current_action_)
         {
-        case CashierActions::ScanProduct:
-            this->scan_product(output);
-            break;
+            // Initialize with nothing, but if there's a client instantly, change to accept client
+        case CashierActions::Nothing:
+            if (this->reg_->get_queue().empty())
+            {
+                break;
+            }
+            this->set_action(CashierActions::AcceptNewClient);
         case CashierActions::AcceptNewClient:
             accept_new_client(output);
+            break;
+        case CashierActions::ScanProduct:
+            this->scan_product(output);
             break;
         case CashierActions::GiveBill:
             give_bill(output);
@@ -154,7 +168,7 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
         --this->action_time_;
         if (output != nullptr)
         {
-            switch (this->current_action)
+            switch (this->current_action_)
             {
             case CashierActions::AcceptNewClient:
                 *output << std::format("{} is still handling {} at a register", std::string(*this), std::string(*current_client_));

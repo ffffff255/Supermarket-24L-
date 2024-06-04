@@ -26,14 +26,19 @@ public:
     void add_employee(std::unique_ptr<Employee> employee);
     void add_client(std::unique_ptr<Client<T>> client);
     unsigned short total_clients() const noexcept;
-    // TODO make this a pointer
+    unsigned short total_employees() const noexcept;
     const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients();
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
-    // Maybe delete later, now needed to show end of one simulation tick
     void commence_work();
     void collect_receipts();
 };
+template <typename R, typename T>
+unsigned short Supermarket<R, T>::total_employees() const noexcept
+{
+    return this->employees_.size();
+}
+
 template <typename R, typename T>
 const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &Supermarket<R, T>::roaming_clients()
 {
@@ -69,7 +74,8 @@ inline std::shared_ptr<Register<T>> Supermarket<R, T>::get_least_popular_registe
 template <typename R, typename T>
 inline void Supermarket<R, T>::output_(const std::string &msg) const noexcept
 {
-    if (this->output_obj_!=nullptr) *this->output_obj_ << msg;
+    if (this->output_obj_ != nullptr)
+        *this->output_obj_ << msg;
 }
 
 template <typename R, typename T>
@@ -117,14 +123,16 @@ inline const std::shared_ptr<ClientQueue<T>> &Supermarket<R, T>::help_queue() co
 template <typename R, typename T>
 inline void Supermarket<R, T>::add_employee(std::unique_ptr<Employee> employee)
 {
-    if (employee == nullptr) throw NullPtrError("Supermarket received a null employee ptr");
+    if (employee == nullptr)
+        throw NullPtrError("Supermarket received a null employee ptr");
     this->employees_.push_back(std::move(employee));
 }
 
 template <typename R, typename T>
 inline void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client)
 {
-    if (client == nullptr) throw NullPtrError("Supermarket received a null client ptr");
+    if (client == nullptr)
+        throw NullPtrError("Supermarket received a null client ptr");
     this->roaming_clients_->push_back(std::move(client));
 }
 
@@ -215,8 +223,10 @@ void Supermarket<R, T>::client_actions(R &random_engine)
                 }
                 catch (const std::exception &e)
                 {
-                    if (this->output_obj_!=nullptr) *this->output_obj_ << e.what() << '\n';
-                    else std::cerr << e.what() << '\n';
+                    if (this->output_obj_ != nullptr)
+                        *this->output_obj_ << e.what() << '\n';
+                    else
+                        std::cerr << e.what() << '\n';
                 }
             }
             else

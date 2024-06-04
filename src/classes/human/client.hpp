@@ -101,9 +101,10 @@ void Client<T>::pick_action_(const T &random_number, const U8P &q_chance, const 
 }
 
 template <typename T>
-Client<T>::Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, const bool &wants_invoice) : Human(name, surname),
-                                                                                                                                  max_cart_{max_cart}, wants_invoice_{wants_invoice},
-                                                                                                                                  location_{Section::Entrance}, current_action_{Action::Enter} {}
+Client<T>::Client(const std::string &name, const std::string &surname,
+                  const uint_fast8_t &max_cart, const bool &wants_invoice) : Human(name, surname),
+                                                                             max_cart_{max_cart}, wants_invoice_{wants_invoice},
+                                                                             location_{Section::Entrance}, current_action_{Action::Enter} {}
 
 template <typename T>
 inline const uint_fast8_t &Client<T>::shopping_list_length() const noexcept

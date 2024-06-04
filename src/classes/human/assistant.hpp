@@ -12,13 +12,15 @@ private:
     std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> roaming_clients_;
 
 public:
-    Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q, const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients);
+    Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q,
+              const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients);
     void work(const std::shared_ptr<Output> &output = nullptr) override;
     operator std::string() const noexcept;
 };
 
 template <typename T>
-Assistant<T>::Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q, const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients) : Employee(name, surname)
+Assistant<T>::Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q,
+                        const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients) : Employee(name, surname)
 {
 
     if (help_q == nullptr)
@@ -41,10 +43,12 @@ void Assistant<T>::work(const std::shared_ptr<Output> &output)
     if (!this->help_queue_->empty())
     {
         auto client = std::move(this->help_queue_->front());
-        if (client->desired_product()==nullptr) throw NullPtrError(std::format("{} received {} with null desired product ptr", std::string(*this), std::string(*client)));
+        if (client->desired_product() == nullptr)
+            throw NullPtrError(std::format("{} received {} with null desired product ptr", std::string(*this), std::string(*client)));
         this->help_queue_->pop();
         if (output != nullptr)
-            *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client), std::string(*(client->desired_product())), str(client->desired_product()->section()));
+            *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client),
+                                   std::string(*(client->desired_product())), str(client->desired_product()->section()));
         this->roaming_clients_->push_back(std::move(client));
     }
 }

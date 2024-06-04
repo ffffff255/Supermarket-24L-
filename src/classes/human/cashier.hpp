@@ -56,7 +56,8 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
         {
             if (output != nullptr)
             {
-                *output << std::format("{} left the register with {} of {}", std::string(*current_client_), (current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(current_bill_->calculate_brutto_sum()));
+                *output << std::format("{} left the register with {} of {}", std::string(*current_client_),
+                                       (current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(current_bill_->calculate_brutto_sum()));
             }
             this->reg_->add_bill(std::move(current_bill_));
             this->current_client_.reset();

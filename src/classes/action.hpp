@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+
 enum class Action : uint_fast8_t
 {
     Enter, // implied completed default action upon construction

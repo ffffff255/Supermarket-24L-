@@ -3,6 +3,7 @@
 #include <vector>
 #include "../product.hpp"
 #include "../price.hpp"
+
 class Bill
 {
 protected:

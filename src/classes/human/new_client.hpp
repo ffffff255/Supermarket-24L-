@@ -1,5 +1,6 @@
 #pragma once
 #include "client.hpp"
+
 #define NEW_Q U8P(3, 5) // new client chance to ask questions
 #define NEW_P U8P(3, 5) // new client chance to check price
 #define NEW_L U8P(1, 4) // new client chance to leave
@@ -13,7 +14,8 @@ public:
 };
 
 template <typename T>
-NewClient<T>::NewClient(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, const bool &wants_invoice) : Client<T>(name, surname, max_cart, wants_invoice) {}
+NewClient<T>::NewClient(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart, const bool &wants_invoice)
+    : Client<T>(name, surname, max_cart, wants_invoice) {}
 
 template <typename T>
 void NewClient<T>::pick_action(const T &random_number)

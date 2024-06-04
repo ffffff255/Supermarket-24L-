@@ -6,6 +6,7 @@ class Human
 private:
     static void validate_name_(const std::string &name);
     static unsigned int n_;
+
 protected:
     unsigned int id_;
     std::string name_;

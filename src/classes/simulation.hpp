@@ -123,9 +123,10 @@ void Simulation<R, T>::spawn_clients_()
 }
 
 template <typename R, typename T>
-inline Simulation<R, T>::Simulation(const std::string &config_filepath, const std::string &output_filepath, const unsigned int &millis_delay) noexcept : random_engine_{T(RAND_SEED)}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS},
-                                                                                                                                                         client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE},
-                                                                                                                                                         storeman_range_{STORE_RANGE}, millis_delay_{millis_delay}
+inline Simulation<R, T>::Simulation(const std::string &config_filepath, const std::string &output_filepath, const unsigned int &millis_delay) noexcept
+    : random_engine_{T(RAND_SEED)}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS},
+      client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE},
+      storeman_range_{STORE_RANGE}, millis_delay_{millis_delay}
 {
     this->generate_supermarket_(output_filepath);
 }

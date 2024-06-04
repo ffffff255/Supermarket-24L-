@@ -3,7 +3,7 @@
 
 #define NEW_Q U8P(3, 5) // new client chance to ask questions
 #define NEW_P U8P(3, 5) // new client chance to check price
-#define NEW_L U8P(1, 4) // new client chance to leave
+#define NEW_A U8P(1, 4) // new client chance to add another product if max_cart == 0
 
 template <typename T = uint_fast32_t>
 class NewClient : public Client<T>
@@ -20,5 +20,5 @@ NewClient<T>::NewClient(const std::string &name, const std::string &surname, con
 template <typename T>
 void NewClient<T>::pick_action(const T &random_number)
 {
-    this->pick_action_(random_number, NEW_Q, NEW_P, NEW_L);
+    this->pick_action_(random_number, NEW_Q, NEW_P, NEW_A);
 }

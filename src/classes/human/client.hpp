@@ -10,7 +10,7 @@
 using U8P = std::pair<uint_fast8_t, uint_fast8_t>;
 #define BASE_Q U8P(1, 5) // base client chance to ask questions
 #define BASE_P U8P(2, 5) // base client chance to check price
-#define BASE_L U8P(1, 5) // base client chance to leave
+#define BASE_A U8P(1, 5) // base client chance to add another product if max_cart == 0
 
 template <typename T = uint_fast32_t>
 class Client : public Human
@@ -22,7 +22,7 @@ protected:
     Action current_action_;
     std::shared_ptr<Product> desired_product_;
     std::stack<std::shared_ptr<Product>> cart_;
-    void pick_action_(const T &random_number, const U8P &q_chance, const U8P &p_chance, const U8P &l_chance);
+    void pick_action_(const T &random_number, const U8P &q_chance, const U8P &p_chance, const U8P &a_chance);
 
 public:
     Client(const std::string &name, const std::string &surname, const uint_fast8_t &max_cart = 0, const bool &wants_invoice = false);
@@ -47,7 +47,7 @@ template <typename T = uint_fast32_t>
 using ClientQueue = std::queue<std::unique_ptr<Client<T>>>;
 
 template <typename T>
-void Client<T>::pick_action_(const T &random_number, const U8P &q_chance, const U8P &p_chance, const U8P &l_chance)
+void Client<T>::pick_action_(const T &random_number, const U8P &q_chance, const U8P &p_chance, const U8P &a_chance)
 {
     if (this->action_completed())
     {
@@ -86,11 +86,9 @@ void Client<T>::pick_action_(const T &random_number, const U8P &q_chance, const 
             this->set_action(Action::AddToCart);
             break;
         case Action::AddToCart:
-            if ((this->cart_.size() < this->max_cart_) || (this->max_cart_ == 0 && random_number % l_chance.second < l_chance.first))
-                this->set_action(Action::PickProduct);
-            else
-                this->set_action(Action::Leave);
-            break;
+            if (!(this->cart_.size() < this->max_cart_) || (this->max_cart_ == 0 && random_number % a_chance.second < a_chance.first))
+                this->set_action(Action::Leave)
+            // else continue picking products
         default: // case Enter, or Leave if that somehow happens
             this->set_action(Action::PickProduct);
             break;

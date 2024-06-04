@@ -3,7 +3,7 @@
 
 #define SCROOGE_Q U8P(0, 1) // scrooge client chance to ask questions
 #define SCROOGE_P U8P(1, 1) // scrooge client chance to check price
-#define SCROOGE_L U8P(1, 3) // scrooge client chance to leave
+#define SCROOGE_A U8P(1, 3) // scrooge client chance to add another product if max_cart == 0
 
 template <typename T = uint_fast32_t>
 class ScroogeClient : public Client<T>
@@ -20,5 +20,5 @@ ScroogeClient<T>::ScroogeClient(const std::string &name, const std::string &surn
 template <typename T>
 void ScroogeClient<T>::pick_action(const T &random_number)
 {
-    this->pick_action_(random_number, SCROOGE_Q, SCROOGE_P, SCROOGE_L);
+    this->pick_action_(random_number, SCROOGE_Q, SCROOGE_P, SCROOGE_A);
 }

@@ -2,7 +2,7 @@
 #include "price.hpp"
 #define CURRENCY_SYMBOL "$"
 
-Price::Price(const unsigned int &value) : value_{value}
+Price::Price(const unsigned int &value) noexcept : value_{value}
 {
 }
 

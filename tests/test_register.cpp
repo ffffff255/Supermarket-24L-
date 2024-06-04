@@ -28,3 +28,13 @@ TEST_CASE("Register queue")
         REQUIRE_THROWS(reg.join_queue(std::move(client)));
     }
 }
+TEST_CASE("Register bills")
+{
+    auto reg = Register();
+    auto bill = std::make_unique<Bill>();
+    bill->add_product(std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A));
+    reg.add_bill(std::move(bill));
+    REQUIRE(reg.bills().size() == 1);
+    reg.clear_bills();
+    REQUIRE(reg.bills().empty());
+}

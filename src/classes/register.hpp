@@ -13,7 +13,7 @@ private:
 public:
     Register() noexcept;
     const bool &is_open() const noexcept;
-    const ClientQueue<T> &queue();
+    const ClientQueue<T> &queue() const noexcept;
     void open() noexcept;
     void close() noexcept;
     const std::vector<std::unique_ptr<Receipt>> &receipts() const noexcept;
@@ -34,7 +34,7 @@ inline const bool &Register<T>::is_open() const noexcept
 }
 
 template <typename T>
-inline const ClientQueue<T> &Register<T>::queue()
+inline const ClientQueue<T> &Register<T>::queue() const noexcept
 {
     return this->queue_;
 }

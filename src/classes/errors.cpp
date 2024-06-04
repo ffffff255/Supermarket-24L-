@@ -12,3 +12,5 @@ EmptyProductStockError::EmptyProductStockError() : std::invalid_argument("Superm
 ProductNotFoundError::ProductNotFoundError(const Product &product) : std::invalid_argument(std::format("Failed to find {} in the product stock", std::string(product))) {}
 
 NullPtrError::NullPtrError(const std::string &msg) : std::invalid_argument(msg) {}
+
+EmptyCartError::EmptyCartError(const std::string &msg) : std::invalid_argument(msg) {}

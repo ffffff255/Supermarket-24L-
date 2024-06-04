@@ -18,21 +18,25 @@ Price::operator std::string() const noexcept
 {
     return std::format("{}.{:0>2}{}", this->value_ / 100, this->value_ % 100, CURRENCY_SYMBOL);
 }
+
 Price Price::operator-(const Price &rhs) const noexcept
 {
     auto ret_val = *this;
     return ret_val -= rhs;
 }
+
 Price &Price::operator-=(const Price &rhs) noexcept
 {
     this->value_ -= rhs.value();
     return *this;
 }
+
 Price Price::operator+(const Price &rhs) const noexcept
 {
     auto ret_val = *this;
     return ret_val += rhs;
 }
+
 Price &Price::operator+=(const Price &rhs) noexcept
 {
     this->value_ += rhs.value();

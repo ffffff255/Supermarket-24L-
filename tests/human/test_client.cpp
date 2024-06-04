@@ -58,52 +58,52 @@ TEST_CASE("Client pick_action")
         auto client = Client("John", "Client", 2, true);
 
         client.pick_desired_product(std::make_shared<Product>(Section::Alcohol, "Name", 10, VAT::A));
-        REQUIRE(client.current_action() == Action::Enter);
+        REQUIRE(client.current_action() == ClientAction::Enter);
         client.pick_action(0);
-        REQUIRE(client.current_action() == Action::PickProduct);
-        client.set_action(Action::PickProduct);
+        REQUIRE(client.current_action() == ClientAction::PickProduct);
+        client.set_action(ClientAction::PickProduct);
         client.pick_action(0);
         client.pick_action(0);
-        REQUIRE(client.current_action() == Action::AskQuestion);
-        client.set_action(Action::PickProduct);
+        REQUIRE(client.current_action() == ClientAction::AskQuestion);
+        client.set_action(ClientAction::PickProduct);
         client.pick_action(4);
         client.pick_action(4);
-        REQUIRE(client.current_action() == Action::GoToLocation);
+        REQUIRE(client.current_action() == ClientAction::GoToLocation);
         client.pick_action(0);
         client.pick_action(0);
         client.pick_action(0);
-        REQUIRE(client.current_action() == Action::CheckPrice);
+        REQUIRE(client.current_action() == ClientAction::CheckPrice);
     }
     SECTION("Random events not happening")
     {
         auto client = Client("John", "Client", 2, true);
         client.pick_desired_product(std::make_shared<Product>(Section::Alcohol, "Name", 10, VAT::A));
-        REQUIRE(client.current_action() == Action::Enter);
+        REQUIRE(client.current_action() == ClientAction::Enter);
         client.pick_action(3);
-        REQUIRE(client.current_action() == Action::PickProduct);
-        client.set_action(Action::PickProduct);
-        client.pick_action(3);
-        client.pick_action(3);
-        REQUIRE(client.current_action() == Action::GoToLocation);
-        client.set_action(Action::PickProduct);
+        REQUIRE(client.current_action() == ClientAction::PickProduct);
+        client.set_action(ClientAction::PickProduct);
         client.pick_action(3);
         client.pick_action(3);
-        REQUIRE(client.current_action() == Action::GoToLocation);
+        REQUIRE(client.current_action() == ClientAction::GoToLocation);
+        client.set_action(ClientAction::PickProduct);
+        client.pick_action(3);
+        client.pick_action(3);
+        REQUIRE(client.current_action() == ClientAction::GoToLocation);
         client.pick_action(3);
         client.pick_action(3);
         client.pick_action(3);
-        REQUIRE(client.current_action() == Action::AddToCart);
+        REQUIRE(client.current_action() == ClientAction::AddToCart);
         client.add_to_cart(std::make_shared<Product>(Section::Alcohol, "Name", 10, VAT::A));
         client.pick_action(3);
-        REQUIRE(client.current_action() == Action::PickProduct);
+        REQUIRE(client.current_action() == ClientAction::PickProduct);
         client.pick_action(3);
         client.pick_action(3);
         client.pick_action(3);
         client.pick_action(3);
-        REQUIRE(client.current_action() == Action::AddToCart);
+        REQUIRE(client.current_action() == ClientAction::AddToCart);
         client.add_to_cart(std::make_shared<Product>(Section::Alcohol, "Name", 10, VAT::A));
         client.pick_action(4);
-        REQUIRE(client.current_action() == Action::Leave);
+        REQUIRE(client.current_action() == ClientAction::Leave);
     }
 }
 TEST_CASE("Client to string")

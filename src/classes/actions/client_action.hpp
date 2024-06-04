@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-enum class Action : uint_fast8_t
+enum class ClientAction : uint_fast8_t
 {
     Enter, // implied completed default action upon construction
     PickProduct,
@@ -12,4 +12,4 @@ enum class Action : uint_fast8_t
     Leave,
 };
 
-uint_fast8_t time(const Action &action);
+uint_fast8_t time(const ClientAction &action);

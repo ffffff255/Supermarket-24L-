@@ -147,7 +147,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
         client->pick_action(random_engine());
         switch (client->current_action())
         {
-        case Action::PickProduct:
+        case ClientAction::PickProduct:
             if (client->action_completed())
             {
                 client->pick_desired_product(this->random_product(random_engine));
@@ -156,7 +156,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             else
                 this->output_(std::format("{} is deciding what they want to buy\n", std::string(*client)));
             break;
-        case Action::AskQuestion:
+        case ClientAction::AskQuestion:
             client->go_to(Section::Undefined); // abstract undefined location, suspend your disbelief in this superposition
             if (client->action_completed())
             {
@@ -166,7 +166,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             else
                 this->output_(std::format("{} seems lost and is looking for help\n", std::string(*client)));
             break;
-        case Action::GoToLocation:
+        case ClientAction::GoToLocation:
             if (client->action_completed())
             {
                 client->go_to(client->desired_product()->section());
@@ -175,13 +175,13 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             else
                 this->output_(std::format("{} is going to the {} section\n", std::string(*client), str(client->desired_product()->section())));
             break;
-        case Action::CheckPrice:
+        case ClientAction::CheckPrice:
             if (client->action_completed())
                 this->output_(std::format("{} checked the price of {}\n", std::string(*client), std::string(*(client->desired_product()))));
             else
                 this->output_(std::format("{} is looking for the price of {}\n", std::string(*client), std::string(*(client->desired_product()))));
             break;
-        case Action::AddToCart:
+        case ClientAction::AddToCart:
             if (client->action_completed())
             {
                 ProductStock::iterator entry_it = this->find_product_entry_(client->desired_product());
@@ -199,7 +199,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
                 this->output_(std::format("{} is adding {} to their cart\n", std::string(*client), std::string(*(client->desired_product()))));
             }
             break;
-        case Action::Leave:
+        case ClientAction::Leave:
             if (client->cart_empty())
             {
                 this->output_(std::format("{} left without buying anything!\n", std::string(*client)));

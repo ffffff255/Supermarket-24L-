@@ -31,6 +31,7 @@ inline const bool &Register<T>::is_open() const noexcept
 {
     return this->open_;
 }
+
 template <typename T>
 ClientQueue<T> &Register<T>::get_queue()
 {
@@ -42,6 +43,7 @@ void Register<T>::open() noexcept
 {
     this->open_ = true;
 }
+
 template <typename T>
 void Register<T>::close() noexcept
 {

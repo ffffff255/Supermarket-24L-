@@ -37,3 +37,9 @@ class NullPtrError : public std::invalid_argument
 public:
     NullPtrError(const std::string &msg);
 };
+
+class EmptyCartError : public std::invalid_argument
+{
+public:
+    EmptyCartError(const std::string &msg);
+};

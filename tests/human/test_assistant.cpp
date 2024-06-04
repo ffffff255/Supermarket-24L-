@@ -1,0 +1,39 @@
+#include "../../includes/catch_amalgamated.hpp"
+#include "../../src/classes/human/client.hpp"
+#include "../../src/classes/human/assistant.hpp"
+
+TEST_CASE("Assistant init")
+{
+    std::shared_ptr<ClientQueue<>> help_q;
+    std::shared_ptr<std::vector<std::unique_ptr<Client<>>>> client_v;
+    REQUIRE_NOTHROW(Assistant("John", "Cashier", std::make_shared<ClientQueue<>>(), std::make_shared<std::vector<std::unique_ptr<Client<>>>>()));
+    REQUIRE_THROWS(Assistant("John", "Cashier", help_q, client_v));
+}
+TEST_CASE("Assistant work")
+{
+    SECTION("Non empty queue")
+    {
+        auto help_q = std::make_shared<ClientQueue<>>();
+        auto client_v = std::make_shared<std::vector<std::unique_ptr<Client<>>>>();
+        auto assistant = Assistant("John", "Cashier", help_q, client_v);
+        help_q->push(std::make_unique<Client<>>("John", "Client"));
+        assistant.work();
+        REQUIRE(help_q->empty());
+        // Client got moved to the other vector after their question was answered
+        REQUIRE(client_v->size() == 1);
+    }
+    SECTION("Empty queue")
+    {
+        auto help_q = std::make_shared<ClientQueue<>>();
+        auto client_v = std::make_shared<std::vector<std::unique_ptr<Client<>>>>();
+        auto assistant = Assistant("John", "Cashier", help_q, client_v);
+        REQUIRE_NOTHROW(assistant.work());
+    }
+}
+TEST_CASE("Stringify assistant")
+{
+    auto help_q = std::make_shared<ClientQueue<>>();
+    auto client_v = std::make_shared<std::vector<std::unique_ptr<Client<>>>>();
+    auto assistant = Assistant("John", "Cashier", help_q, client_v);
+    REQUIRE("Assistant John Cashier [0]" == std::string(assistant));
+}

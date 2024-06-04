@@ -23,9 +23,9 @@ TEST_CASE("Cashier work")
     {
         auto reg = std::make_shared<Register<>>();
         auto cashier = Cashier("John", "Cashier", reg);
-        auto client = Client("John", "Client");
-        client.add_to_cart(std::make_shared<Product>(Section::BakedGoods, "Name", 1000, VAT::A));
-        reg->join_queue(std::make_unique<Client<>>(client));
+        auto client = std::make_unique<Client<>>("John", "Client");
+        client->add_to_cart(std::make_shared<Product>(Section::BakedGoods, "Name", 1000, VAT::A));
+        reg->join_queue(std::move(client));
         cashier.work();
         REQUIRE(reg->queue_len() == 0);
         cashier.work();
@@ -45,6 +45,5 @@ TEST_CASE("Stringify cashier")
 {
     auto reg = std::make_shared<Register<>>();
     auto cashier = Cashier("John", "Cashier", reg);
-    // TODO Weird id stuff
-    //  REQUIRE("Cashier John Cashier [0]" == std::string(cashier));
+    REQUIRE("Cashier John Cashier [0]" == std::string(cashier));
 }

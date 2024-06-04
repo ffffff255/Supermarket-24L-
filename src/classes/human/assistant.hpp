@@ -23,7 +23,8 @@ Assistant<T>::Assistant(const std::string &name, const std::string &surname, con
 
     if (help_q == nullptr)
         throw NullPtrError(std::format("{} received a null client queue ptr", std::string(*this)));
-    if (roaming_clients == nullptr) throw NullPtrError(std::format("{} received a null roaming clients ptr", std::string(*this)));
+    if (roaming_clients == nullptr)
+        throw NullPtrError(std::format("{} received a null roaming clients ptr", std::string(*this)));
     this->help_queue_ = help_q;
     this->roaming_clients_ = roaming_clients;
 }
@@ -41,7 +42,8 @@ void Assistant<T>::work(const std::shared_ptr<Output> &output)
     {
         auto client = std::move(this->help_queue_->front());
         this->help_queue_->pop();
-        *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client), std::string(*(client->desired_product())), str(client->desired_product()->section()));
+        if (output != nullptr)
+            *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client), std::string(*(client->desired_product())), str(client->desired_product()->section()));
         this->roaming_clients_->push_back(std::move(client));
     }
 }

@@ -32,7 +32,7 @@ public:
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     // Maybe delete later, now needed to show end of one simulation tick
     void commence_work();
-    void collect_bills();
+    void collect_receipts();
 };
 template <typename R, typename T>
 const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &Supermarket<R, T>::roaming_clients()
@@ -245,21 +245,21 @@ inline void Supermarket<R, T>::commence_work()
 }
 
 template <typename R, typename T>
-void Supermarket<R, T>::collect_bills()
+void Supermarket<R, T>::collect_receipts()
 {
-    std::vector<std::unique_ptr<Bill>> total_bills;
+    std::vector<std::unique_ptr<Receipt>> total_receipts;
     for (auto &cash_register : this->registers_)
     {
-        for (auto &bill : cash_register->bills())
+        for (auto &receipt : cash_register->receipts())
         {
-            total_bills.push_back(std::move(bill));
+            total_receipts.push_back(std::move(receipt));
         }
-        cash_register->clear_bills();
+        cash_register->clear_receipts();
     }
     auto sum = Price{0};
-    for (auto &bill : total_bills)
+    for (auto &receipt : total_receipts)
     {
-        sum += bill->calculate_brutto_sum();
+        sum += receipt->calculate_brutto_sum();
     }
     std::cout << std::format("\nTotal money made: {}\n", std::string(Price(sum)));
 }

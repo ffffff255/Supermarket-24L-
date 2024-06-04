@@ -1,7 +1,7 @@
 #pragma once
-#include "bill.hpp"
+#include "receipt.hpp"
 
-class Invoice : public Bill
+class Invoice : public Receipt
 {
 private:
     unsigned int client_id;

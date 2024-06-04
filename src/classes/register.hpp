@@ -1,6 +1,6 @@
 #pragma once
 #include "./human/client.hpp"
-#include "./bill/bill.hpp"
+#include "./receipt/receipt.hpp"
 
 template <typename T = uint_fast32_t>
 class Register
@@ -8,18 +8,18 @@ class Register
 private:
     bool open_;
     ClientQueue<T> queue_;
-    std::vector<std::unique_ptr<Bill>> bills_;
+    std::vector<std::unique_ptr<Receipt>> receipts_;
 
 public:
     Register() noexcept;
     const bool &is_open() const noexcept;
     void open() noexcept;
     void close() noexcept;
-    const std::vector<std::unique_ptr<Bill>> &bills() const noexcept;
+    const std::vector<std::unique_ptr<Receipt>> &receipts() const noexcept;
     void join_queue(std::unique_ptr<Client<T>> client);
     unsigned short queue_len() const noexcept;
-    void add_bill(std::unique_ptr<Bill> bill) noexcept;
-    void clear_bills() noexcept;
+    void add_receipt(std::unique_ptr<Receipt> receipt) noexcept;
+    void clear_receipts() noexcept;
     ClientQueue<T> &get_queue();
 };
 
@@ -49,9 +49,9 @@ void Register<T>::close() noexcept
 }
 
 template <typename T>
-inline const std::vector<std::unique_ptr<Bill>> &Register<T>::bills() const noexcept
+inline const std::vector<std::unique_ptr<Receipt>> &Register<T>::receipts() const noexcept
 {
-    return this->bills_;
+    return this->receipts_;
 }
 
 template <typename T>
@@ -69,13 +69,13 @@ inline unsigned short Register<T>::queue_len() const noexcept
 }
 
 template <typename T>
-inline void Register<T>::clear_bills() noexcept
+inline void Register<T>::clear_receipts() noexcept
 {
-    this->bills_.clear();
+    this->receipts_.clear();
 }
 
 template <typename T>
-inline void Register<T>::add_bill(std::unique_ptr<Bill> bill) noexcept
+inline void Register<T>::add_receipt(std::unique_ptr<Receipt> receipt) noexcept
 {
-    this->bills_.push_back(std::move(bill));
+    this->receipts_.push_back(std::move(receipt));
 }

@@ -4,19 +4,44 @@ SET(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} ${GCC_COMPILE_FLAGS}")
 project(SupermarketSimulation)
 
 add_executable(simulation src/main.cpp 
-src/simulation.cpp
-src/supermarket.cpp
-src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/human/assistant.cpp 
-src/service_point/customer_service_point.cpp src/service_point/register.cpp src/service_point/help_desk.cpp
-src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp
-src/bill/bill.cpp src/bill/receipt.cpp src/bill/invoice.cpp)
-add_executable(test_human tests/human/test_human.cpp src/human/human.cpp)
-add_executable(test_client tests/human/test_human.cpp src/human/human.cpp src/human/client.cpp src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp)
-add_executable(test_cashier tests/human/test_human.cpp src/human/human.cpp src/human/client.cpp src/human/employee.cpp src/human/cashier.cpp src/product/product.cpp  src/product/drink_product.cpp src/product/food_product.cpp src/product/hygiene_product.cpp src/product/snack_product.cpp)
-add_executable(test_products tests/test_product.cpp src/product/product.cpp src/product/drink_product.cpp src/product/snack_product.cpp src/product/hygiene_product.cpp src/product/food_product.cpp)
+src/classes/human/human.cpp src/classes/human/employee.cpp
+src/classes/human/storeman.cpp
+src/classes/actions/client_action.cpp src/classes/actions/cashier_action.cpp
+src/classes/product.cpp
+src/classes/receipt/receipt.cpp src/classes/receipt/invoice.cpp
+src/classes/price.cpp
+src/classes/section.cpp
+src/classes/output.cpp
+src/classes/errors.cpp)
+add_executable(test_human src/classes/product.cpp tests/human/test_assistant.cpp
+tests/human/test_human.cpp src/classes/human/human.cpp src/classes/human/employee.cpp
+tests/human/test_client.cpp tests/human/test_cashier.cpp src/classes/actions/client_action.cpp src/classes/actions/cashier_action.cpp
+src/classes/errors.cpp src/classes/section.cpp src/classes/price.cpp src/classes/receipt/invoice.cpp src/classes/receipt/receipt.cpp )
+add_executable(test_products tests/test_product.cpp src/classes/product.cpp src/classes/actions/client_action.cpp
+src/classes/errors.cpp src/classes/section.cpp src/classes/price.cpp src/classes/receipt/invoice.cpp src/classes/receipt/receipt.cpp )
+add_executable(test_register src/classes/product.cpp  tests/test_register.cpp
+ src/classes/human/human.cpp src/classes/human/employee.cpp src/classes/actions/client_action.cpp
+src/classes/errors.cpp src/classes/section.cpp src/classes/price.cpp src/classes/receipt/invoice.cpp src/classes/receipt/receipt.cpp )
+add_executable(test_price src/classes/price.cpp tests/test_price.cpp)
+add_executable(test_receipt tests/test_receipt.cpp 
+src/classes/receipt/receipt.cpp src/classes/receipt/invoice.cpp 
+src/classes/price.cpp src/classes/product.cpp src/classes/section.cpp 
+src/classes/errors.cpp)
+add_executable(test_supermarket tests/test_supermarket.cpp
+src/classes/human/human.cpp src/classes/human/employee.cpp
+src/classes/human/storeman.cpp
+src/classes/product.cpp
+src/classes/action.cpp
+src/classes/receipt/receipt.cpp src/classes/receipt/invoice.cpp
+src/classes/price.cpp
+src/classes/section.cpp
+src/classes/output.cpp
+src/classes/errors.cpp)
 find_package(Catch2 3 REQUIRED)
 
 target_link_libraries(test_human PRIVATE Catch2::Catch2WithMain)
-target_link_libraries(test_client PRIVATE Catch2::Catch2WithMain)
-target_link_libraries(test_cashier PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_products PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test_register PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test_price PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test_receipt PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test_supermarket PRIVATE Catch2::Catch2WithMain)

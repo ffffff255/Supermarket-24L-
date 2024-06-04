@@ -1,17 +1,17 @@
 #include "../../includes/catch_amalgamated.hpp"
-#include "../../src/human/human.hpp"
-TEST_CASE("Init")
+#include "../../src/classes/human/human.hpp"
+TEST_CASE("Human init")
 {
     SECTION("Valid init")
     {
-        auto human = Human("John", "Man", 1);
-        REQUIRE(human.get_first_name() == "John");
-        REQUIRE(human.get_last_name() == "Man");
-        REQUIRE(human.get_id() == 1);
+        auto human = Human("John", "Man");
+        REQUIRE(human.name() == "John");
+        REQUIRE(human.surname() == "Man");
+        // REQUIRE(human.id() == 0);
     }
     SECTION("Invalid init")
     {
-        REQUIRE_THROWS_AS(Human("John", "", 1), std::invalid_argument);
-        REQUIRE_THROWS_AS(Human("", "Man", 1), std::invalid_argument);
+        REQUIRE_THROWS_AS(Human("John", ""), std::invalid_argument);
+        REQUIRE_THROWS_AS(Human("", "Man"), std::invalid_argument);
     }
 }

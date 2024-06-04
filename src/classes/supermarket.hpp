@@ -3,9 +3,6 @@
 #include "human/employee.hpp"
 #include "register.hpp"
 
-using ProductEntry = std::pair<std::shared_ptr<Product>, unsigned short>;
-using ProductStock = std::vector<ProductEntry>;
-
 template <typename R = std::minstd_rand, typename T = uint_fast32_t>
 class Supermarket
 {

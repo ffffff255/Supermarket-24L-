@@ -1,4 +1,5 @@
 #pragma once
+#include <vector>
 #include "section.hpp"
 #include "price.hpp"
 
@@ -34,3 +35,6 @@ public:
     bool operator==(const Product &rh) const noexcept = default;
     operator std::string() const noexcept;
 };
+
+using ProductEntry = std::pair<std::shared_ptr<Product>, unsigned short>;
+using ProductStock = std::vector<ProductEntry>;

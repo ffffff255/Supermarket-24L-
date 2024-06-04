@@ -1,0 +1,30 @@
+#include "../includes/catch_amalgamated.hpp"
+#include "../src/classes/register.hpp"
+
+TEST_CASE("Register init")
+{
+    auto reg = Register();
+    REQUIRE(!reg.is_open());
+    REQUIRE(reg.bills().empty());
+    reg.open();
+    REQUIRE(reg.is_open());
+    reg.close();
+    REQUIRE(!reg.is_open());
+}
+TEST_CASE("Register queue")
+{
+
+    SECTION("Valid client ptr")
+    {
+        auto reg = Register();
+        auto client = std::make_unique<Client<>>("John", "Client");
+        reg.join_queue(std::move(client));
+        REQUIRE(reg.queue_len() != 0);
+    }
+    SECTION("Null client ptr")
+    {
+        auto reg = Register();
+        std::unique_ptr<Client<>> client;
+        REQUIRE_THROWS(reg.join_queue(std::move(client)));
+    }
+}

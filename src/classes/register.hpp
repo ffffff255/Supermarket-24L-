@@ -9,12 +9,12 @@ private:
     bool open_;
     ClientQueue<T> queue_;
     std::vector<std::unique_ptr<Bill>> bills_;
-    std::unique_ptr<Bill> current_bill_;
 
 public:
     Register() noexcept;
     const bool &is_open() const noexcept;
-    void set_open(const bool &open) noexcept;
+    void open() noexcept;
+    void close() noexcept;
     const std::vector<std::unique_ptr<Bill>> &bills() const noexcept;
     void join_queue(std::unique_ptr<Client<T>> client);
     unsigned short queue_len() const noexcept;
@@ -38,9 +38,14 @@ ClientQueue<T> &Register<T>::get_queue()
 }
 
 template <typename T>
-void Register<T>::set_open(const bool &open) noexcept
+void Register<T>::open() noexcept
 {
-    this->open_ = open;
+    this->open_ = true;
+}
+template <typename T>
+void Register<T>::close() noexcept
+{
+    this->open_ = false;
 }
 
 template <typename T>

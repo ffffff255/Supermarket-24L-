@@ -16,6 +16,7 @@ public:
     Cashier(const std::string &name, const std::string &surname, const std::shared_ptr<Register<T>> &reg);
     void work(const std::shared_ptr<Output> &output = nullptr) override;
     operator std::string() const noexcept;
+    ~Cashier() noexcept;
 };
 
 template <typename T>
@@ -24,6 +25,12 @@ Cashier<T>::Cashier(const std::string &name, const std::string &surname, const s
     if (reg == nullptr)
         throw NullPtrError(std::format("{} received a null register ptr", std::string(*this)));
     this->reg_ = reg;
+    this->reg_->open();
+}
+template <typename T>
+Cashier<T>::~Cashier() noexcept
+{
+    this->reg_->close();
 }
 
 template <typename T>

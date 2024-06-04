@@ -1,7 +1,7 @@
 #include "../errors.hpp"
 #include "bill.hpp"
 
-void Bill::add_product(std::shared_ptr<Product> product) noexcept
+void Bill::add_product(std::shared_ptr<Product> product)
 {
     if (product == nullptr)
         throw NullPtrError("A bill received a null product ptr");

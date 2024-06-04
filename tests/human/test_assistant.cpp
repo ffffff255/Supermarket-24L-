@@ -16,7 +16,10 @@ TEST_CASE("Assistant work")
         auto help_q = std::make_shared<ClientQueue<>>();
         auto client_v = std::make_shared<std::vector<std::unique_ptr<Client<>>>>();
         auto assistant = Assistant("John", "Cashier", help_q, client_v);
-        help_q->push(std::make_unique<Client<>>("John", "Client"));
+        auto client = std::make_unique<Client<>>("John", "Client");
+        auto product_a = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+        client->pick_desired_product(product_a);
+        help_q->push(std::move(client));
         assistant.work();
         REQUIRE(help_q->empty());
         // Client got moved to the other vector after their question was answered

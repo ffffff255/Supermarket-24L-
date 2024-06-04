@@ -11,6 +11,17 @@ TEST_CASE("Base product")
         REQUIRE(product.brutto_price() == Price(123));
         REQUIRE(product.section() == Section::Alcohol);
     }
+    SECTION("Tax categories")
+    {
+        auto product_a = Product(Section::Alcohol, "Name", 100, VAT::A);
+        auto product_b = Product(Section::Alcohol, "Name", 100, VAT::B);
+        auto product_c = Product(Section::Alcohol, "Name", 100, VAT::C);
+        auto product_d = Product(Section::Alcohol, "Name", 100, VAT::D);
+        REQUIRE(product_a.brutto_price() == Price(123));
+        REQUIRE(product_b.brutto_price() == Price(108));
+        REQUIRE(product_c.brutto_price() == Price(105));
+        REQUIRE(product_d.brutto_price() == Price(100));
+    }
     SECTION("Zero price")
     {
         auto product = Product(Section::Alcohol, "Name", 0, VAT::A);

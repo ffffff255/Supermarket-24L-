@@ -49,7 +49,7 @@ private:
 
 public:
     // Simulation() noexcept; // assumes that the default values won't cause errors, at least until we create validation functions
-    Simulation(const std::string &config_filepath = "config.txt", const std::string &output_filepath = "output.txt", const unsigned int &millis_delay = 1000) noexcept;
+    Simulation(const std::string &config_filepath = "config.txt", const std::string &output_filepath = "output.txt", const unsigned int &millis_delay = 0) noexcept;
     void run();
 };
 

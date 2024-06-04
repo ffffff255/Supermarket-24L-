@@ -27,9 +27,14 @@ add_executable(test_register src/classes/product.cpp  tests/test_register.cpp
  src/classes/human/human.cpp src/classes/human/employee.cpp src/classes/action.cpp
 src/classes/errors.cpp src/classes/section.cpp src/classes/price.cpp src/classes/bill/invoice.cpp src/classes/bill/bill.cpp )
 add_executable(test_price src/classes/price.cpp tests/test_price.cpp)
+add_executable(test_bill tests/test_bill.cpp 
+src/classes/bill/bill.cpp src/classes/bill/invoice.cpp 
+src/classes/price.cpp src/classes/product.cpp src/classes/section.cpp 
+src/classes/errors.cpp)
 find_package(Catch2 3 REQUIRED)
 
 target_link_libraries(test_human PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_products PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_register PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_price PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test_bill PRIVATE Catch2::Catch2WithMain)

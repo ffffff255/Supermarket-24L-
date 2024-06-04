@@ -30,18 +30,18 @@ TEST_CASE("Cashier work")
         do
         {
             cashier.work();
-        } while (!cashier.action_completed());
+        } while (cashier.current_action()!=CashierAction::ScanProduct);
         REQUIRE(reg->queue_len() == 0);
         // Scan products
         do
         {
             cashier.work();
-        } while (!cashier.action_completed());
+        } while (cashier.current_action()!=CashierAction::GiveReceipt);
         // Give the bill to the client
         do
         {
             cashier.work();
-        } while (!cashier.action_completed());
+        } while (cashier.current_action()==CashierAction::GiveReceipt);
         REQUIRE(reg->receipts().size() == 1);
         REQUIRE(reg->receipts()[0]->calculate_brutto_sum() == Price(1230));
     }

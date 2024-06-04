@@ -5,6 +5,10 @@ TEST_CASE("Bill init")
 {
     REQUIRE_NOTHROW(Bill());
 }
+TEST_CASE("Invoice init")
+{
+    REQUIRE_NOTHROW(Invoice(2));
+}
 TEST_CASE("Bill add product")
 {
     auto bill = Bill();

@@ -42,8 +42,8 @@ TEST_CASE("Cashier work")
         {
             cashier.work();
         } while (!cashier.action_completed());
-        REQUIRE(reg->bills().size() == 1);
-        REQUIRE(reg->bills()[0]->calculate_brutto_sum() == Price(1230));
+        REQUIRE(reg->receipts().size() == 1);
+        REQUIRE(reg->receipts()[0]->calculate_brutto_sum() == Price(1230));
     }
     SECTION("Empty queue")
     {

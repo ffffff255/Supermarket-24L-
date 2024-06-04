@@ -102,7 +102,7 @@ TEST_CASE("Client pick_action")
         client.pick_action(3);
         REQUIRE(client.current_action() == Action::AddToCart);
         client.add_to_cart(std::make_shared<Product>(Section::Alcohol, "Name", 10, VAT::A));
-        client.pick_action(3);
+        client.pick_action(4);
         REQUIRE(client.current_action() == Action::Leave);
     }
 }

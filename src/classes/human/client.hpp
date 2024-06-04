@@ -86,8 +86,12 @@ void Client<T>::pick_action_(const T &random_number, const U8P &q_chance, const 
             this->set_action(Action::AddToCart);
             break;
         case Action::AddToCart:
-            if (!(this->cart_.size() < this->max_cart_) || (this->max_cart_ == 0 && random_number % a_chance.second < a_chance.first))
-                this->set_action(Action::Leave)
+            if (this->cart_.size() >= this->max_cart_ || (this->max_cart_ == 0 && random_number % a_chance.second < a_chance.first))
+            {
+
+                this->set_action(Action::Leave);
+                break;
+            }
             // else continue picking products
         default: // case Enter, or Leave if that somehow happens
             this->set_action(Action::PickProduct);
@@ -187,7 +191,7 @@ inline std::shared_ptr<Product> Client<T>::pop_cart()
 template <typename T>
 inline void Client<T>::pick_action(const T &random_number)
 {
-    this->pick_action_(random_number, BASE_Q, BASE_P, BASE_L);
+    this->pick_action_(random_number, BASE_Q, BASE_P, BASE_A);
 }
 
 template <typename T>

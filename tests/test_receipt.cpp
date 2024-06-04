@@ -1,9 +1,9 @@
 #include "../includes/catch_amalgamated.hpp"
-#include "../src/classes/bill/invoice.hpp"
+#include "../src/classes/receipt/invoice.hpp"
 
 TEST_CASE("Bill init")
 {
-    REQUIRE_NOTHROW(Bill());
+    REQUIRE_NOTHROW(Receipt());
 }
 TEST_CASE("Invoice init")
 {
@@ -11,7 +11,7 @@ TEST_CASE("Invoice init")
 }
 TEST_CASE("Bill add product")
 {
-    auto bill = Bill();
+    auto bill = Receipt();
     bill.add_product(std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A));
     bill.add_product(std::make_shared<Product>(Section::Alcohol, "Name2", 100, VAT::B));
     REQUIRE(bill.calculate_brutto_sum() == 231);

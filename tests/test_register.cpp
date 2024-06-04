@@ -5,7 +5,7 @@ TEST_CASE("Register init")
 {
     auto reg = Register();
     REQUIRE(!reg.is_open());
-    REQUIRE(reg.bills().empty());
+    REQUIRE(reg.receipts().empty());
     reg.open();
     REQUIRE(reg.is_open());
     reg.close();
@@ -31,10 +31,10 @@ TEST_CASE("Register queue")
 TEST_CASE("Register bills")
 {
     auto reg = Register();
-    auto bill = std::make_unique<Bill>();
+    auto bill = std::make_unique<Receipt>();
     bill->add_product(std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A));
-    reg.add_bill(std::move(bill));
-    REQUIRE(reg.bills().size() == 1);
-    reg.clear_bills();
-    REQUIRE(reg.bills().empty());
+    reg.add_receipt(std::move(bill));
+    REQUIRE(reg.receipts().size() == 1);
+    reg.clear_receipts();
+    REQUIRE(reg.receipts().empty());
 }

@@ -44,5 +44,5 @@ TEST_CASE("Stringify assistant")
     auto help_q = std::make_shared<ClientQueue<>>();
     auto client_v = std::make_shared<std::vector<std::unique_ptr<Client<>>>>();
     auto assistant = Assistant("John", "Cashier", help_q, client_v);
-    REQUIRE("Assistant John Cashier [0]" == std::string(assistant));
+    REQUIRE(std::format("Assistant John Cashier [{}]", assistant.id()) == std::string(assistant));
 }

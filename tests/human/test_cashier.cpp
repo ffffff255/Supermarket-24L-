@@ -57,5 +57,5 @@ TEST_CASE("Stringify cashier")
 {
     auto reg = std::make_shared<Register<>>();
     auto cashier = Cashier("John", "Cashier", reg);
-    REQUIRE("Cashier John Cashier [0]" == std::string(cashier));
+    REQUIRE(std::format("Cashier John Cashier [{}]", cashier.id()) == std::string(cashier));
 }

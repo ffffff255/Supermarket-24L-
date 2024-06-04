@@ -1,10 +1,11 @@
 #include <format>
+#include "errors.hpp"
 #include "product.hpp"
 
 void Product::validate_name_(const std::string &name)
 {
     if (name.empty())
-        throw std::invalid_argument("Name cannot be empty");
+        throw EmptyNameError();
 }
 
 Product::Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax) : section_{section}, price_{price}, tax_cat_{tax}

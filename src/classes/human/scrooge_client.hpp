@@ -3,7 +3,7 @@
 
 #define SCROOGE_Q U8P(0, 1) // scrooge client chance to ask questions
 #define SCROOGE_P U8P(1, 1) // scrooge client chance to check price
-#define SCROOGE_A U8P(1, 3) // scrooge client chance to add another product if max_cart == 0
+#define SCROOGE_A U8P(2, 3) // scrooge client chance to add another product if max_cart == 0
 
 template <typename T = uint_fast32_t>
 class ScroogeClient : public Client<T>

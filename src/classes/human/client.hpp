@@ -10,7 +10,7 @@
 using U8P = std::pair<uint_fast8_t, uint_fast8_t>;
 #define BASE_Q U8P(1, 5) // base client chance to ask questions
 #define BASE_P U8P(2, 5) // base client chance to check price
-#define BASE_A U8P(1, 5) // base client chance to add another product if max_cart == 0
+#define BASE_A U8P(4, 5) // base client chance to add another product if max_cart == 0
 
 template <typename T = uint_fast32_t>
 class Client : public Human

@@ -3,7 +3,7 @@
 
 #define NEW_Q U8P(3, 5) // new client chance to ask questions
 #define NEW_P U8P(3, 5) // new client chance to check price
-#define NEW_A U8P(1, 4) // new client chance to add another product if max_cart == 0
+#define NEW_A U8P(3, 4) // new client chance to add another product if max_cart == 0
 
 template <typename T = uint_fast32_t>
 class NewClient : public Client<T>

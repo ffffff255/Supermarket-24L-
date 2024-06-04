@@ -120,6 +120,7 @@ void Cashier<T>::give_bill(const std::shared_ptr<Output> &output)
     }
     this->reg_->add_bill(std::move(current_bill_));
     this->current_client_.reset();
+    this->set_action(CashierActions::AcceptNewClient);
 }
 template <typename T>
 void Cashier<T>::work(const std::shared_ptr<Output> &output)
@@ -171,7 +172,8 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
             switch (this->current_action_)
             {
             case CashierActions::AcceptNewClient:
-                *output << std::format("{} is still handling {} at a register", std::string(*this), std::string(*current_client_));
+                if (current_client_ != nullptr)
+                    *output << std::format("{} is still handling {} at a register", std::string(*this), std::string(*current_client_));
                 break;
             case CashierActions::ScanProduct:
                 *output << std::format("{} is still scanning that product at their register for {}", std::string(*this), std::string(*current_client_));

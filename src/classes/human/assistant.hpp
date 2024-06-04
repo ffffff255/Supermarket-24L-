@@ -4,6 +4,8 @@
 #include "client.hpp"
 #include "employee.hpp"
 
+#define ASSISTANT_ANSWER_TIME 2
+
 template <typename T = uint_fast32_t>
 class Assistant : public Employee
 {
@@ -29,6 +31,7 @@ Assistant<T>::Assistant(const std::string &name, const std::string &surname, con
         throw NullPtrError(std::format("{} received a null roaming clients ptr", std::string(*this)));
     this->help_queue_ = help_q;
     this->roaming_clients_ = roaming_clients;
+    this->action_time_ = ASSISTANT_ANSWER_TIME;
 }
 
 template <typename T>
@@ -42,13 +45,21 @@ void Assistant<T>::work(const std::shared_ptr<Output> &output)
 {
     if (!this->help_queue_->empty())
     {
-        auto client = std::move(this->help_queue_->front());
-        if (client->desired_product() == nullptr)
-            throw NullPtrError(std::format("{} received {} with null desired product ptr", std::string(*this), std::string(*client)));
-        this->help_queue_->pop();
-        if (output != nullptr)
-            *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client),
-                                   std::string(*(client->desired_product())), str(client->desired_product()->section()));
-        this->roaming_clients_->push_back(std::move(client));
+        if (this->action_completed())
+        {
+            auto client = std::move(this->help_queue_->front());
+            if (client->desired_product() == nullptr)
+                throw NullPtrError(std::format("{} received {} with null desired product ptr", std::string(*this), std::string(*client)));
+            this->help_queue_->pop();
+            if (output != nullptr)
+                *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client),
+                                       std::string(*(client->desired_product())), str(client->desired_product()->section()));
+            this->roaming_clients_->push_back(std::move(client));
+            this->action_time_ = ASSISTANT_ANSWER_TIME;
+        }
+        else
+        {
+            --this->action_time_;
+        }
     }
 }

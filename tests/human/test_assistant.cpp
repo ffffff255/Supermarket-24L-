@@ -20,6 +20,12 @@ TEST_CASE("Assistant work")
         auto product_a = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
         client->pick_desired_product(product_a);
         help_q->push(std::move(client));
+        // Get the action time to 0
+        do
+        {
+            assistant.work();
+        } while (!assistant.action_completed());
+        // Actually answer the question
         assistant.work();
         REQUIRE(help_q->empty());
         // Client got moved to the other vector after their question was answered

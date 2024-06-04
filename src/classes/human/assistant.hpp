@@ -52,7 +52,7 @@ void Assistant<T>::work(const std::shared_ptr<Output> &output)
                 throw NullPtrError(std::format("{} received {} with null desired product ptr", std::string(*this), std::string(*client)));
             this->help_queue_->pop();
             if (output != nullptr)
-                *output << std::format("{} answered {} that {} is in the {} section", std::string(*this), std::string(*client),
+                *output << std::format("{} answered {} that {} is in the {} section\n", std::string(*this), std::string(*client),
                                        std::string(*(client->desired_product())), str(client->desired_product()->section()));
             this->roaming_clients_->push_back(std::move(client));
             this->action_time_ = ASSISTANT_ANSWER_TIME;

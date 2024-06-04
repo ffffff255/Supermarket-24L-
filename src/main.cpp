@@ -15,19 +15,17 @@ int main(int argc, char *argv[])
         {
             unsigned int delay = std::stoi(argv[3]);
             sim = Simulation(argv[1], argv[2], delay);
-            break;
         }
-        catch (const std::exception &e)
+        catch (const std::invalid_argument &e)
         {
             std::cerr << e.what() << '\n';
-            sim = Simulation();
+            sim = Simulation(argv[1], argv[2]);
         }
-
+        break;
     default:
         sim = Simulation();
         break;
     }
-
     sim.run();
     return 0;
 }

@@ -141,7 +141,7 @@ void Simulation<R, T>::run()
         {
             this->supermarket_->client_actions(this->random_engine_);
             this->supermarket_->commence_work();
-            *(this->supermarket_)->get_output() << "End of loop iteration";
+            *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
         }
     }
     else
@@ -152,7 +152,7 @@ void Simulation<R, T>::run()
             this->supermarket_->commence_work();
             if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
                 this->spawn_clients_();
-            *(this->supermarket_->get_output()) << "End of loop iteration ";
+            *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
         }
     }
 }

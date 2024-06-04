@@ -22,5 +22,5 @@ public:
     void set_surname(const std::string &new_surname);
     bool action_completed() const noexcept;
     bool operator==(const Human &rh) const noexcept;
-    virtual ~Human();
+    virtual ~Human() = default;
 };

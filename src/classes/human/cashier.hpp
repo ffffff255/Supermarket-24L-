@@ -86,7 +86,7 @@ void Cashier<T>::scan_product(const std::shared_ptr<Output> &output)
     current_bill_->add_product(current_product);
     if (output != nullptr)
     {
-        *output << std::format("{} scanned {} at their register for {}", std::string(*this), std::string(*current_product), std::string(*current_client_));
+        *output << std::format("{} scanned {} at their register for {}\n", std::string(*this), std::string(*current_product), std::string(*this->current_client_));
     }
 }
 template <typename T>
@@ -98,7 +98,7 @@ void Cashier<T>::accept_new_client(const std::shared_ptr<Output> &output)
         this->reg_->get_queue().pop();
         if (current_client_->wants_invoice())
         {
-            this->current_bill_ = std::make_unique<Invoice>(current_client_->id());
+            this->current_bill_ = std::make_unique<Invoice>(this->current_client_->id());
         }
         else
         {
@@ -106,7 +106,7 @@ void Cashier<T>::accept_new_client(const std::shared_ptr<Output> &output)
         }
         if (output != nullptr)
         {
-            *output << std::format("{} started handling {} at a register", std::string(*this), std::string(*current_client_));
+            *output << std::format("{} started handling {} at their register\n", std::string(*this), std::string(*this->current_client_));
         }
     }
 }
@@ -115,10 +115,10 @@ void Cashier<T>::give_bill(const std::shared_ptr<Output> &output)
 {
     if (output != nullptr)
     {
-        *output << std::format("{} left the register with {} of {}", std::string(*current_client_),
-                               (current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(current_bill_->calculate_brutto_sum()));
+        *output << std::format("{} left the register with {} of {}\n", std::string(*this->current_client_),
+                               (this->current_client_->wants_invoice()) ? "an invoice" : "a bill", std::string(this->current_bill_->calculate_brutto_sum()));
     }
-    this->reg_->add_bill(std::move(current_bill_));
+    this->reg_->add_bill(std::move(this->current_bill_));
     this->current_client_.reset();
     this->set_action(CashierActions::AcceptNewClient);
 }
@@ -173,15 +173,14 @@ void Cashier<T>::work(const std::shared_ptr<Output> &output)
             {
             case CashierActions::AcceptNewClient:
                 if (current_client_ != nullptr)
-                    *output << std::format("{} is still handling {} at a register", std::string(*this), std::string(*current_client_));
+                    *output << std::format("{} is handling {} at a register\n", std::string(*this), std::string(*this->current_client_));
                 break;
             case CashierActions::ScanProduct:
-                *output << std::format("{} is still scanning that product at their register for {}", std::string(*this), std::string(*current_client_));
+                *output << std::format("{} is scanning a product at their register for {}\n", std::string(*this), std::string(*this->current_client_));
                 break;
             case CashierActions::GiveBill:
-                *output << std::format("{} is still giving the bill to {}", std::string(*this), std::string(*current_client_));
+                *output << std::format("{} is giving the {} to {}\n", std::string(*this), (this->current_client_->wants_invoice()?"invoice":"bill"),std::string(*this->current_client_));
                 break;
-
             default:
                 break;
             }

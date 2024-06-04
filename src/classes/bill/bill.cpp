@@ -10,22 +10,22 @@ void Bill::add_product(std::shared_ptr<Product> product)
 
 Price Bill::calculate_brutto_sum() const noexcept
 {
-    unsigned int sum = 0;
-    for (const auto &product : products_)
+    Price sum{0};
+    for (const auto &product : this->products_)
     {
-        sum += product->brutto_price().value();
+        sum += product->brutto_price();
     }
-    return Price(sum);
+    return sum;
 }
 
 Price Bill::calculate_netto_sum() const noexcept
 {
-    unsigned int sum = 0;
+    Price sum{0};
     for (const auto &product : products_)
     {
-        sum += product->netto_price().value();
+        sum += product->netto_price();
     }
-    return Price(sum);
+    return sum;
 }
 
 Price Bill::calculate_vat_sum() const noexcept

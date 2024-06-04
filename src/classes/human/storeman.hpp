@@ -1,4 +1,5 @@
 #pragma once
+#include "../product.hpp"
 #include "employee.hpp"
 
 // class for employees that replenish product stock

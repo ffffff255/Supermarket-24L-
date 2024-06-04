@@ -4,6 +4,7 @@
 // scoped enum for supermarket sections
 enum class Section : uint_fast8_t
 {
+    Undefined,
     Entrance,
     Help,
     BakedGoods,

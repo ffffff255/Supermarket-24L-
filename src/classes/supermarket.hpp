@@ -9,27 +9,28 @@ class Supermarket
 private:
     std::vector<std::shared_ptr<Register<T>>> registers_;
     std::shared_ptr<ProductStock> product_stock_;
-    std::shared_ptr<Output> output_;
+    std::shared_ptr<Output> output_obj_;
     std::vector<std::unique_ptr<Employee>> employees_;
     std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> roaming_clients_;
-    std::shared_ptr<ClientQueue<T>> lost_souls_;
+    std::shared_ptr<ClientQueue<T>> help_queue_;
     ProductStock::iterator find_product_entry_(const std::shared_ptr<Product> &product) const;
     std::shared_ptr<Register<T>> get_least_popular_register_();
+    void output_(const std::string &msg) const noexcept;
 
 public:
     Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output);
     const std::vector<std::shared_ptr<Register<T>>> &registers() const noexcept;
     const std::shared_ptr<ProductStock> &product_stock() const noexcept;
+    const std::shared_ptr<Output> &output_obj() const noexcept;
     const std::shared_ptr<ClientQueue<T>> &help_queue() const noexcept;
     void add_employee(std::unique_ptr<Employee> employee);
-    void add_client(std::unique_ptr<Client<T>> client) noexcept;
+    void add_client(std::unique_ptr<Client<T>> client);
     unsigned short total_clients() const noexcept;
     // TODO make this a pointer
     const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients();
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     // Maybe delete later, now needed to show end of one simulation tick
-    std::shared_ptr<Output> get_output() const;
     void commence_work();
     void collect_bills();
 };
@@ -66,16 +67,16 @@ inline std::shared_ptr<Register<T>> Supermarket<R, T>::get_least_popular_registe
 }
 
 template <typename R, typename T>
-std::shared_ptr<Output> Supermarket<R, T>::get_output() const
+inline void Supermarket<R, T>::output_(const std::string &msg) const noexcept
 {
-    return this->output_;
+    if (this->output_obj_!=nullptr) *this->output_obj_ << msg;
 }
 
 template <typename R, typename T>
-Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output) : output_{output}
+Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output) : output_obj_{output}
 {
     this->roaming_clients_ = std::make_shared<std::vector<std::unique_ptr<Client<T>>>>(std::vector<std::unique_ptr<Client<T>>>());
-    this->lost_souls_ = std::make_shared<ClientQueue<T>>(ClientQueue<T>());
+    this->help_queue_ = std::make_shared<ClientQueue<T>>(ClientQueue<T>());
     if (products_ptr->empty())
         throw EmptyProductStockError();
     for (const ProductEntry &entry : *products_ptr)
@@ -102,27 +103,35 @@ inline const std::shared_ptr<ProductStock> &Supermarket<R, T>::product_stock() c
 }
 
 template <typename R, typename T>
+const std::shared_ptr<Output> &Supermarket<R, T>::output_obj() const noexcept
+{
+    return this->output_obj_;
+}
+
+template <typename R, typename T>
 inline const std::shared_ptr<ClientQueue<T>> &Supermarket<R, T>::help_queue() const noexcept
 {
-    return this->lost_souls_;
+    return this->help_queue_;
 }
 
 template <typename R, typename T>
 inline void Supermarket<R, T>::add_employee(std::unique_ptr<Employee> employee)
 {
+    if (employee == nullptr) throw NullPtrError("Supermarket received a null employee ptr");
     this->employees_.push_back(std::move(employee));
 }
 
 template <typename R, typename T>
-inline void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client) noexcept
+inline void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client)
 {
+    if (client == nullptr) throw NullPtrError("Supermarket received a null client ptr");
     this->roaming_clients_->push_back(std::move(client));
 }
 
 template <typename R, typename T>
 unsigned short Supermarket<R, T>::total_clients() const noexcept
 {
-    unsigned short sum = this->roaming_clients_->size() + this->lost_souls_->size();
+    unsigned short sum = this->roaming_clients_->size() + this->help_queue_->size();
     for (const std::shared_ptr<Register<T>> &reg : this->registers_)
     {
         sum += reg->queue_len();
@@ -142,75 +151,79 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             if (client->action_completed())
             {
                 client->pick_desired_product(this->random_product(random_engine));
-                *this->output_ << std::format("{} wants to buy {}", std::string(*client), std::string(*(client->desired_product())));
+                this->output_(std::format("{} wants to buy {}\n", std::string(*client), std::string(*(client->desired_product()))));
             }
             else
-                *this->output_ << std::format("{} is deciding what they want to buy", std::string(*client));
+                this->output_(std::format("{} is deciding what they want to buy\n", std::string(*client)));
             break;
         case Action::AskQuestion:
+            client->go_to(Section::Undefined); // abstract undefined location, suspend your disbelief in this superposition
             if (client->action_completed())
             {
-                *this->output_ << std::format("{} approached an assistant, seeking help", std::string(*client));
-                this->lost_souls_->push(std::move(client));
+                this->output_(std::format("{} approached an assistant, seeking help\n", std::string(*client)));
+                this->help_queue_->push(std::move(client));
             }
             else
-                *this->output_ << std::format("{} seems lost and is looking for help", std::string(*client));
+                this->output_(std::format("{} seems lost and is looking for help\n", std::string(*client)));
             break;
         case Action::GoToLocation:
             if (client->action_completed())
             {
                 client->go_to(client->desired_product()->section());
-                *this->output_ << std::format("{} is now in the {} section", std::string(*client), str(client->current_location()));
+                this->output_(std::format("{} is now in the {} section\n", std::string(*client), str(client->current_location())));
             }
             else
-                *this->output_ << std::format("{} is going to the {} section", std::string(*client), str(client->desired_product()->section()));
+                this->output_(std::format("{} is going to the {} section\n", std::string(*client), str(client->desired_product()->section())));
             break;
         case Action::CheckPrice:
             if (client->action_completed())
-                *this->output_ << std::format("{} checked the price of {}", std::string(*client), std::string(*(client->desired_product())));
+                this->output_(std::format("{} checked the price of {}\n", std::string(*client), std::string(*(client->desired_product()))));
             else
-                *this->output_ << std::format("{} is looking for the price of {}", std::string(*client), std::string(*(client->desired_product())));
+                this->output_(std::format("{} is looking for the price of {}\n", std::string(*client), std::string(*(client->desired_product()))));
             break;
         case Action::AddToCart:
             if (client->action_completed())
             {
                 ProductStock::iterator entry_it = this->find_product_entry_(client->desired_product());
                 if (entry_it->second == 0)
-                    *this->output_ << std::format("{} wanted to add {} to their cart, but the stock's empty!", std::string(*client), std::string(*(client->desired_product())));
+                    this->output_(std::format("{} wanted to add {} to their cart, but the stock's empty!\n", std::string(*client), std::string(*(client->desired_product()))));
                 else
                 {
                     --(entry_it->second);
                     client->add_to_cart(entry_it->first);
-                    *this->output_ << std::format("{} has added {} to their cart ", std::string(*client), std::string(*(client->desired_product())));
+                    this->output_(std::format("{} has added {} to their cart\n", std::string(*client), std::string(*(client->desired_product()))));
                 }
             }
             else
             {
-                *this->output_ << std::format("{} is adding {} to their cart ", std::string(*client), std::string(*(client->desired_product())));
+                this->output_(std::format("{} is adding {} to their cart\n", std::string(*client), std::string(*(client->desired_product()))));
             }
             break;
         case Action::Leave:
             if (client->cart_empty())
             {
-                *this->output_ << std::format("{} left without buying anything!", std::string(*client));
+                this->output_(std::format("{} left without buying anything!\n", std::string(*client)));
                 client.reset();
             }
             else if (client->action_completed())
             {
-                *this->output_ << std::format("{} reached the cash registers", std::string(*client));
+                this->output_(std::format("{} reached the cash registers\n", std::string(*client)));
+                client->go_to(Section::Exit);
                 try
                 {
                     this->get_least_popular_register_()->join_queue(std::move(client));
                 }
                 catch (const std::exception &e)
                 {
-                    std::cerr << e.what() << '\n';
+                    if (this->output_obj_!=nullptr) *this->output_obj_ << e.what() << '\n';
+                    else std::cerr << e.what() << '\n';
                 }
             }
             else
             {
-                *this->output_ << std::format("{} is heading towards cash registers", std::string(*client));
+                this->output_(std::format("{} is heading towards cash registers\n", std::string(*client)));
             }
+            break;
         default:
             break;
         }
@@ -228,7 +241,7 @@ template <typename R, typename T>
 inline void Supermarket<R, T>::commence_work()
 {
     for (const auto &emp : this->employees_)
-        emp->work(this->output_);
+        emp->work(this->output_obj_);
 }
 
 template <typename R, typename T>

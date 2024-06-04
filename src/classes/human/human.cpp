@@ -54,8 +54,3 @@ bool Human::operator==(const Human &rh) const noexcept
 {
     return this->id_ == rh.id();
 }
-
-Human::~Human()
-{
-    --(Human::n_);
-}

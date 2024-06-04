@@ -1,5 +1,4 @@
 #pragma once
-#include <optional>
 #include <fstream>
 #include <iostream>
 #include <chrono>
@@ -13,7 +12,7 @@ private:
     unsigned short millis_delay_;
 
 public:
-    Output(std::optional<const std::string> output_filename, const unsigned short &millis_delay = 50);
+    Output(const std::string &output_filename = "output.txt", const unsigned short &millis_delay = 0);
     template <typename T>
     Output &operator<<(const T &obj) noexcept;
     ~Output();

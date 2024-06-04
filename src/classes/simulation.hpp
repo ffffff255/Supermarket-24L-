@@ -29,8 +29,6 @@ const std::vector<std::string> SURNAMES = {"Avarice", "Berry", "Cheese", "Doe", 
 #define RANDOM_NAME NAMES[this->random_engine_() % NAMES.size()]
 #define RANDOM_SURNAME SURNAMES[this->random_engine_() % SURNAMES.size()]
 
-using U8P = std::pair<uint_fast8_t, uint_fast8_t>;
-
 template <typename R = std::minstd_rand, typename T = uint_fast32_t> // R - random engine type, T - random engine return value type
 class Simulation
 {

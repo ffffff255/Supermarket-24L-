@@ -3,6 +3,8 @@
 
 class Invoice : public Bill
 {
+private:
+    unsigned int client_id;
 public:
-    Invoice();
+    Invoice(const unsigned int &client_id) noexcept;
 };

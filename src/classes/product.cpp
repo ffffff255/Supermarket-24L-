@@ -7,7 +7,7 @@ void Product::validate_name_(const std::string &name)
         throw std::invalid_argument("Name cannot be empty");
 }
 
-Product::Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax = VAT::A) : section_{section}, price_{price}, tax_cat_{tax}
+Product::Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax) : section_{section}, price_{price}, tax_cat_{tax}
 {
     validate_name_(name);
     this->name_ = name;
@@ -56,12 +56,12 @@ Price Product::netto_price() const noexcept
 
 Price Product::brutto_price() const noexcept
 {
-    return Price(this->price_.value() * static_cast<unsigned int>(this->tax_cat_) / 100);
+    return Price((this->price_.value()*static_cast<unsigned int>(this->tax_cat_))/100);
 }
 
 Price Product::total_tax() const noexcept
 {
-    return Price(this->brutto_price().value() - this->price_.value());
+    return this->brutto_price() - this->price_;
 }
 
 Product::operator std::string() const noexcept

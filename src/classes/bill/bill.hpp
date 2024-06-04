@@ -10,7 +10,7 @@ protected:
 
 public:
     Bill() noexcept = default;
-    void add_product(std::shared_ptr<Product> product) noexcept;
+    void add_product(std::shared_ptr<Product> product);
     Price calculate_brutto_sum() const noexcept;
     Price calculate_netto_sum() const noexcept;
     Price calculate_vat_sum() const noexcept;

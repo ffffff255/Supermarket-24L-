@@ -20,7 +20,7 @@ private:
     VAT tax_cat_;
 
 public:
-    Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax);
+    Product(const Section &section, const std::string &name, const unsigned int &price, const VAT &tax = VAT::A);
     const Section &section() const noexcept;
     const std::string &name() const noexcept;
     const VAT &tax_category() const noexcept;

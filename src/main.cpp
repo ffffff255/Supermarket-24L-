@@ -6,7 +6,7 @@ int main(int argc, char *argv[]) // arguments: config_filepath, output_filepath,
     unsigned short output_delay_ms{300};
     switch (argc)
     {
-    default: // more arguments aren't excepted but shouldn't be a problem
+    default: // more arguments aren't expected but shouldn't be a problem
     case 4:
         if (std::stoi(argv[3]) < 0)
             std::cerr << std::format("Invalid delay value: \"{}\", using default instead.\n", argv[3]);

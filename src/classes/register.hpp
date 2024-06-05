@@ -8,7 +8,7 @@ class Register
 private:
     bool open_;
     ClientQueue<T> queue_;
-    std::vector<std::unique_ptr<Receipt>> receipts_;
+    std::deque<std::unique_ptr<Receipt>> receipts_;
 
 public:
     Register() noexcept;
@@ -16,7 +16,7 @@ public:
     const ClientQueue<T> &queue() const noexcept;
     void open() noexcept;
     void close() noexcept;
-    const std::vector<std::unique_ptr<Receipt>> &receipts() const noexcept;
+    const std::deque<std::unique_ptr<Receipt>> &receipts() const noexcept;
     void join_queue(std::unique_ptr<Client<T>> client);
     std::unique_ptr<Client<T>> pop_queue();
     unsigned short queue_len() const noexcept;
@@ -52,7 +52,7 @@ inline void Register<T>::close() noexcept
 }
 
 template <typename T>
-inline const std::vector<std::unique_ptr<Receipt>> &Register<T>::receipts() const noexcept
+inline const std::deque<std::unique_ptr<Receipt>> &Register<T>::receipts() const noexcept
 {
     return this->receipts_;
 }

@@ -12,23 +12,22 @@ Price Receipt::calculate_brutto_sum() const noexcept
 {
     Price sum{0};
     for (const auto &product : this->products_)
-    {
         sum += product->brutto_price();
-    }
     return sum;
 }
 
 Price Receipt::calculate_netto_sum() const noexcept
 {
     Price sum{0};
-    for (const auto &product : products_)
-    {
+    for (const auto &product : this->products_)
         sum += product->netto_price();
-    }
     return sum;
 }
 
 Price Receipt::calculate_vat_sum() const noexcept
 {
-    return this->calculate_brutto_sum() - this->calculate_netto_sum();
+    Price sum{0};
+    for (const auto &product : this->products_)
+        sum += product->total_tax();
+    return sum;
 }

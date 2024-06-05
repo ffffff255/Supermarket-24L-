@@ -1,5 +1,6 @@
 #pragma once
 #include <random>
+#include <list>
 #include "human/employee.hpp"
 #include "register.hpp"
 
@@ -11,7 +12,7 @@ private:
     std::shared_ptr<ProductStock> product_stock_;
     std::shared_ptr<Output> output_obj_;
     std::vector<std::unique_ptr<Employee>> employees_;
-    std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> roaming_clients_;
+    std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> roaming_clients_;
     std::shared_ptr<ClientQueue<T>> help_queue_;
     ProductStock::iterator find_product_entry_(const std::shared_ptr<Product> &product) const;
     std::shared_ptr<Register<T>> get_least_popular_register_();
@@ -27,7 +28,7 @@ public:
     void add_client(std::unique_ptr<Client<T>> client);
     unsigned short total_clients() const noexcept;
     unsigned short total_employees() const noexcept;
-    const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &roaming_clients();
+    const std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> &roaming_clients();
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     void commence_work();
@@ -40,13 +41,14 @@ unsigned short Supermarket<R, T>::total_employees() const noexcept
 }
 
 template <typename R, typename T>
-const std::shared_ptr<std::vector<std::unique_ptr<Client<T>>>> &Supermarket<R, T>::roaming_clients()
+const std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> &Supermarket<R, T>::roaming_clients()
 {
     return this->roaming_clients_;
 }
 template <typename R, typename T>
 inline ProductStock::iterator Supermarket<R, T>::find_product_entry_(const std::shared_ptr<Product> &product) const
 {
+    if (product == nullptr) throw NullPtrError("Attempted to find nullptr product in supermarket stock");
     auto it{std::find_if(this->product_stock_->begin(), this->product_stock_->end(), [&](const ProductEntry &entry)
                          { return entry.first == product; })};
     if (it == this->product_stock_->end())
@@ -79,10 +81,8 @@ inline void Supermarket<R, T>::output_(const std::string &msg) const noexcept
 }
 
 template <typename R, typename T>
-Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output) : output_obj_{output}
+Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output) : output_obj_{output}, roaming_clients_{std::make_shared<std::list<std::unique_ptr<Client<T>>>>()}, help_queue_{std::make_shared<ClientQueue<T>>()}
 {
-    this->roaming_clients_ = std::make_shared<std::vector<std::unique_ptr<Client<T>>>>(std::vector<std::unique_ptr<Client<T>>>());
-    this->help_queue_ = std::make_shared<ClientQueue<T>>(ClientQueue<T>());
     if (products_ptr->empty())
         throw EmptyProductStockError();
     for (const ProductEntry &entry : *products_ptr)
@@ -137,10 +137,10 @@ inline void Supermarket<R, T>::add_client(std::unique_ptr<Client<T>> client)
 }
 
 template <typename R, typename T>
-unsigned short Supermarket<R, T>::total_clients() const noexcept
+unsigned short Supermarket<R, T>::total_clients() const noexcept // won't count clients in the middle of checkout, but that's fine, since they're already leaving
 {
     unsigned short sum = this->roaming_clients_->size() + this->help_queue_->size();
-    for (const std::shared_ptr<Register<T>> &reg : this->registers_)
+    for (const auto &reg : this->registers_)
     {
         sum += reg->queue_len();
     }
@@ -231,7 +231,7 @@ void Supermarket<R, T>::client_actions(R &random_engine)
             }
             else
             {
-                this->output_(std::format("{} is heading towards cash registers\n", std::string(*client)));
+                this->output_(std::format("{} is heading towards the cash registers\n", std::string(*client)));
             }
             break;
         default:
@@ -257,7 +257,7 @@ inline void Supermarket<R, T>::commence_work()
 template <typename R, typename T>
 void Supermarket<R, T>::collect_receipts()
 {
-    std::vector<std::unique_ptr<Receipt>> total_receipts;
+    std::deque<std::unique_ptr<Receipt>> total_receipts;
     for (auto &cash_register : this->registers_)
     {
         for (auto &receipt : cash_register->receipts())

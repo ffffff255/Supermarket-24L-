@@ -1,13 +1,13 @@
 #pragma once
 #include <memory>
-#include <vector>
+#include <deque>
 #include "../product.hpp"
 #include "../price.hpp"
 
 class Receipt
 {
 protected:
-    std::vector<std::shared_ptr<Product>> products_;
+    std::deque<std::shared_ptr<Product>> products_;
 
 public:
     Receipt() noexcept = default;

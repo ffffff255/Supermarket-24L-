@@ -1,0 +1,8 @@
+100 5
+25 0 4 0 6
+1 5 1  1 5
+12 Drink Apple_Juice 500 C
+15 Snack Cookies 1200 A
+10 Hygiene Shampoo 2540 B
+20 Baked_Goods Bread 666 D
+7 Alcohol Tequila 4569 A

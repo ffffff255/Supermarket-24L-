@@ -35,7 +35,7 @@ public:
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     void commence_work();
-    void collect_receipts();
+    Price collect_receipts();
 };
 
 template <typename R, typename T>
@@ -53,7 +53,8 @@ inline const std::shared_ptr<ClientList<T>> &Supermarket<R, T>::roaming_clients(
 template <typename R, typename T>
 inline ProductStock::iterator Supermarket<R, T>::find_product_entry_(const std::shared_ptr<Product> &product) const
 {
-    if (product == nullptr) throw NullPtrError("Attempted to find nullptr product in supermarket stock");
+    if (product == nullptr)
+        throw NullPtrError("Attempted to find nullptr product in supermarket stock");
     auto it{std::find_if(this->product_stock_->begin(), this->product_stock_->end(), [&](const ProductEntry &entry)
                          { return entry.first == product; })};
     if (it == this->product_stock_->end())
@@ -260,14 +261,14 @@ inline void Supermarket<R, T>::commence_work()
 }
 
 template <typename R, typename T>
-void Supermarket<R, T>::collect_receipts()
+Price Supermarket<R, T>::collect_receipts()
 {
     RegisterContents total_receipts;
     for (auto &cash_register : this->registers_)
     {
-        for (auto &receipt : cash_register->receipts())
+        while (!cash_register->receipts().empty())
         {
-            total_receipts.push_back(std::move(receipt));
+            total_receipts.emplace_back(std::move(cash_register->pop_receipt()));
         }
         cash_register->clear_receipts();
     }
@@ -276,5 +277,6 @@ void Supermarket<R, T>::collect_receipts()
     {
         sum += receipt->calculate_brutto_sum();
     }
-    std::cout << std::format("\nTotal money made: {}\n", std::string(Price(sum)));
+    std::cout << std::format("\nTotal money made: {}\n", std::string(sum));
+    return sum;
 }

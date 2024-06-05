@@ -46,3 +46,50 @@ TEST_CASE("Add humans")
         REQUIRE(supermarket.total_clients() == 3);
     }
 }
+TEST_CASE("Random product")
+{
+    auto ps = std::make_shared<ProductStock>();
+    auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+    auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
+    ps->push_back(std::make_pair(p1, 5));
+    ps->push_back(std::make_pair(p2, 5));
+    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+    auto engine = std::minstd_rand(0);
+    REQUIRE(*supermarket.random_product(engine) == *p2);
+}
+TEST_CASE("Client actions")
+{
+    SECTION("Clients")
+    {
+        auto ps = std::make_shared<ProductStock>();
+        auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+        auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
+        ps->push_back(std::make_pair(p1, 5));
+        ps->push_back(std::make_pair(p2, 5));
+        auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+        supermarket.add_client(std::make_unique<Client<>>("John", "Client"));
+        auto engine = std::minstd_rand(0);
+        supermarket.client_actions(engine);
+        auto client = supermarket.roaming_clients()->begin();
+        REQUIRE((*client)->current_action() == ClientAction::PickProduct);
+        REQUIRE(*(*client)->desired_product() == *p1);
+    }
+}
+TEST_CASE("Collect receipts")
+{
+    auto ps = std::make_shared<ProductStock>();
+    auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+    auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
+    ps->push_back(std::make_pair(p1, 5));
+    ps->push_back(std::make_pair(p2, 5));
+    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+    auto receipt1 = std::make_unique<Receipt>();
+    auto receipt2 = std::make_unique<Receipt>();
+    receipt1->add_product(p1);
+    receipt1->add_product(p2);
+    receipt2->add_product(p1);
+    supermarket.registers()[0]->add_receipt(std::move(receipt1));
+    supermarket.registers()[1]->add_receipt(std::move(receipt2));
+    auto sum = supermarket.collect_receipts();
+    REQUIRE(sum == Price(375));
+}

@@ -68,6 +68,7 @@ int get_num2()
 }
 TEST_CASE("Client actions")
 {
+<<<<<<< HEAD
     SECTION("Check price")
     {
         auto ps = std::make_shared<ProductStock>();
@@ -128,6 +129,33 @@ TEST_CASE("Client actions")
         } while (supermarket.roaming_clients()->size() > 0 && !(*supermarket.roaming_clients()->begin())->action_completed());
         REQUIRE(supermarket.help_queue()->size() == 1);
     }
+=======
+    auto ps = std::make_shared<ProductStock>();
+    auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+    auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
+    ps->push_back(std::make_pair(p1, 5));
+    ps->push_back(std::make_pair(p2, 5));
+    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+    supermarket.add_client(std::make_unique<Client<>>("John", "Client", 1));
+    auto engine = std::minstd_rand(0);
+    supermarket.client_actions(engine);
+    auto client = supermarket.roaming_clients()->begin();
+    REQUIRE((*client)->current_action() == ClientAction::PickProduct);
+    REQUIRE(*(*client)->desired_product() == *p1);
+    engine.seed(0);
+    supermarket.client_actions(engine);
+    engine.seed(0);
+    supermarket.client_actions(engine);
+    engine.seed(0);
+    supermarket.client_actions(engine);
+    REQUIRE((*client)->current_action() == ClientAction::GoToLocation);
+    engine.seed(0);
+    supermarket.client_actions(engine);
+    REQUIRE((*client)->current_action() == ClientAction::CheckPrice);
+    engine.seed(0);
+    supermarket.client_actions(engine);
+    REQUIRE((*client)->current_action() == ClientAction::AddToCart);
+>>>>>>> 8ea2f95a90f8dbe6f1210f5f089491968dfa308d
 }
 TEST_CASE("Employee actions")
 {

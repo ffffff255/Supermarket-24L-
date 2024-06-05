@@ -20,7 +20,7 @@ public:
     void join_queue(std::unique_ptr<Client<T>> client);
     std::unique_ptr<Client<T>> pop_queue();
     unsigned short queue_len() const noexcept;
-    void add_receipt(std::unique_ptr<Receipt> receipt) noexcept;
+    void add_receipt(std::unique_ptr<Receipt> receipt);
     void clear_receipts() noexcept;
 };
 
@@ -87,7 +87,8 @@ inline void Register<T>::clear_receipts() noexcept
 }
 
 template <typename T>
-inline void Register<T>::add_receipt(std::unique_ptr<Receipt> receipt) noexcept
+inline void Register<T>::add_receipt(std::unique_ptr<Receipt> receipt)
 {
+    if (receipt == nullptr) throw NullPtrError("A register received a null receipt ptr");
     this->receipts_.push_back(std::move(receipt));
 }

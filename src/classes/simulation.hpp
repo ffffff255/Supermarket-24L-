@@ -69,23 +69,24 @@ void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
     if (store_diff != 0)
         storemen += this->random_engine_() % store_diff;
     std::string name, surname;
-    for (uint_fast8_t i = 0; i != open_regs; ++i)
+    uint_fast8_t i;
+    for (i = 0; i != open_regs; ++i)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
         this->supermarket_->add_employee(std::make_unique<Cashier<T>>(name, surname, this->supermarket_->registers().at(i)));
     }
-    for (uint_fast8_t i = 0; i != assistants; ++i)
+    for (i = 0; i != assistants; ++i)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
         this->supermarket_->add_employee(std::make_unique<Assistant<T>>(name, surname, this->supermarket_->help_queue(), this->supermarket_->roaming_clients()));
     }
-    for (uint_fast8_t i = 0; i != storemen; ++i)
+    for (i = 0; i != storemen; ++i)
     {
         name = RANDOM_NAME;
         surname = RANDOM_SURNAME;
-        // this->supermarket_->add_employee(std::make_unique<Storeman>(name, surname, this->supermarket_->product_stock()));
+        this->supermarket_->add_employee(std::make_unique<Storeman>(name, surname, this->supermarket_->product_stock()));
     }
 }
 

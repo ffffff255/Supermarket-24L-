@@ -36,7 +36,8 @@ public:
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     void commence_work();
-    Price collect_receipts();
+    Price total_income() noexcept;
+    void collect_receipts() noexcept;
 };
 
 template <typename R, typename T>
@@ -83,7 +84,7 @@ inline std::shared_ptr<Register<T>> Supermarket<R, T>::get_least_popular_registe
 template <typename R, typename T>
 inline void Supermarket<R, T>::output_(const std::string &msg) const noexcept
 {
-    if (this->output_obj_ != nullptr)
+    if (this->output_obj_!=nullptr)
         *this->output_obj_ << msg;
 }
 
@@ -92,6 +93,8 @@ Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<Pro
 {
     if (total_registers == 0)
         throw MinimumEmployeeError("Supermarket must have at least 1 register");
+    if (products_ptr==nullptr)
+        throw NullPtrError("Supermarket received null product stock ptr");
     if (products_ptr->empty())
         throw EmptyProductStockError("Supermarket received empty product stock");
     for (const ProductEntry &entry : *products_ptr)
@@ -270,22 +273,30 @@ inline void Supermarket<R, T>::commence_work()
 }
 
 template <typename R, typename T>
-Price Supermarket<R, T>::collect_receipts()
+inline Price Supermarket<R, T>::total_income() noexcept
 {
-    RegisterContents total_receipts;
+    Price sum{0};
+    for (const auto &cash_register : this->registers_)
+    {
+        for (const auto &receipt : cash_register->receipts())
+            sum += receipt->calculate_brutto_sum();
+    }
+    return sum;
+}
+
+template <typename R, typename T>
+void Supermarket<R, T>::collect_receipts() noexcept
+{
+    Price brutto{0}, netto{0};
+    std::unique_ptr<Receipt> current_receipt;
     for (auto &cash_register : this->registers_)
     {
         while (!cash_register->receipts().empty())
         {
-            total_receipts.emplace_back(std::move(cash_register->pop_receipt()));
+            current_receipt = std::move(cash_register->pop_receipt());
+            brutto += current_receipt->calculate_brutto_sum();
+            netto += current_receipt->calculate_netto_sum();
         }
-        cash_register->clear_receipts();
     }
-    auto sum = Price{0};
-    for (auto &receipt : total_receipts)
-    {
-        sum += receipt->calculate_brutto_sum();
-    }
-    std::cout << std::format("\nTotal money made: {}\n", std::string(sum));
-    return sum;
+    this->output_(std::format("Total income (tax included): {}\nTotal profit (tax excluded): {}\n", std::string(brutto), std::string(netto)));
 }

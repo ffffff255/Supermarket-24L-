@@ -124,7 +124,8 @@ void Simulation<R, T>::spawn_clients_()
         default: // just in case someone forgets to update CLIENT_TYPES
             client = std::make_unique<Client<T>>(name, surname, max_cart, wants_invoice);
         }
-        *this->supermarket_->output_obj() << std::format("{} entered the supermarket\n", std::string(*client));
+        if (this->supermarket_->output_obj() != nullptr)
+            *this->supermarket_->output_obj() << std::format("{} entered the supermarket\n", std::string(*client));
         this->supermarket_->add_client(std::move(client));
         --count;
     }
@@ -186,26 +187,51 @@ template <typename R, typename T>
 void Simulation<R, T>::run()
 {
     if (this->max_ticks_ == 0)
-        return;
+        return; // effectively don't run at all
     this->spawn_clients_();
-    if (this->client_spawn_interval_ == 0 || this->client_spawn_range_.second == 0) // special case for no further client spawns
+    if (this->supermarket_->output_obj() != nullptr)
     {
-        for (unsigned int i = 1; i <= this->max_ticks_; ++i)
+        if (this->client_spawn_interval_ != 0 && this->client_spawn_range_.second != 0)
         {
-            this->supermarket_->client_actions(this->random_engine_);
-            this->supermarket_->commence_work();
-            *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
+            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            {
+                this->supermarket_->client_actions(this->random_engine_);
+                this->supermarket_->commence_work();
+                *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
+                if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
+                    this->spawn_clients_();
+            }
         }
-    }
-    else
-    {
-        for (unsigned int i = 1; i <= this->max_ticks_; ++i)
+        else // special case for no further client spawns
         {
-            this->supermarket_->client_actions(this->random_engine_);
-            this->supermarket_->commence_work();
-            *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
-            if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
-                this->spawn_clients_();
+            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            {
+                this->supermarket_->client_actions(this->random_engine_);
+                this->supermarket_->commence_work();
+                *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
+            }
+        }
+        this->supermarket_->collect_receipts();
+    }
+    else // special case for no output
+    {
+        if (this->client_spawn_interval_ != 0 && this->client_spawn_range_.second != 0)
+        {
+            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            {
+                this->supermarket_->client_actions(this->random_engine_);
+                this->supermarket_->commence_work();
+                if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
+                    this->spawn_clients_();
+            }
+        }
+        else // special case for no further client spawns
+        {
+            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            {
+                this->supermarket_->client_actions(this->random_engine_);
+                this->supermarket_->commence_work();
+            }
         }
     }
 }

@@ -176,6 +176,6 @@ TEST_CASE("Collect receipts")
     receipt2->add_product(p1);
     supermarket.registers()[0]->add_receipt(std::move(receipt1));
     supermarket.registers()[1]->add_receipt(std::move(receipt2));
-    auto sum = supermarket.collect_receipts();
+    auto sum = supermarket.total_income();
     REQUIRE(sum == Price(375));
 }

@@ -1,6 +1,5 @@
 #pragma once
 #include <format>
-#include <list>
 #include "../errors.hpp"
 #include "client.hpp"
 #include "employee.hpp"
@@ -12,18 +11,18 @@ class Assistant : public Employee
 {
 private:
     std::shared_ptr<ClientQueue<T>> help_queue_;
-    std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> roaming_clients_;
+    std::shared_ptr<ClientList<T>> roaming_clients_;
 
 public:
     Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q,
-              const std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> &roaming_clients);
+              const std::shared_ptr<ClientList<T>> &roaming_clients);
     void work(const std::shared_ptr<Output> &output = nullptr) override;
     operator std::string() const noexcept;
 };
 
 template <typename T>
 Assistant<T>::Assistant(const std::string &name, const std::string &surname, const std::shared_ptr<ClientQueue<T>> &help_q,
-                        const std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> &roaming_clients) : Employee(name, surname)
+                        const std::shared_ptr<ClientList<T>> &roaming_clients) : Employee(name, surname)
 {
     if (help_q == nullptr)
         throw NullPtrError(std::format("{} received a null help queue ptr", std::string(*this)));

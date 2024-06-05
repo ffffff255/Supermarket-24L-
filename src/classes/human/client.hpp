@@ -2,6 +2,7 @@
 #include <format>
 #include <stack>
 #include <queue>
+#include <list>
 #include <memory>
 #include "../errors.hpp"
 #include "../product.hpp"
@@ -46,6 +47,8 @@ public:
 
 template <typename T = uint_fast32_t>
 using ClientQueue = std::queue<std::unique_ptr<Client<T>>>;
+template <typename T = uint_fast32_t>
+using ClientList = std::list<std::unique_ptr<Client<T>>>;
 
 template <typename T>
 inline void Client<T>::set_action(const ClientAction &action) noexcept

@@ -4,10 +4,12 @@
 #include "../product.hpp"
 #include "../price.hpp"
 
+using ReceiptContents = std::deque<std::shared_ptr<Product>>;
+
 class Receipt
 {
 protected:
-    std::deque<std::shared_ptr<Product>> products_;
+    ReceiptContents products_;
 
 public:
     Receipt() noexcept = default;

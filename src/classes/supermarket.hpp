@@ -1,18 +1,21 @@
 #pragma once
 #include <random>
-#include <list>
 #include "human/employee.hpp"
 #include "register.hpp"
+
+template <typename T = uint_fast32_t>
+using RegCollection = std::vector<std::shared_ptr<Register<T>>>;
+using EmpCollection = std::vector<std::unique_ptr<Employee>>;
 
 template <typename R = std::minstd_rand, typename T = uint_fast32_t>
 class Supermarket
 {
 private:
-    std::vector<std::shared_ptr<Register<T>>> registers_;
+    RegCollection<T> registers_;
     std::shared_ptr<ProductStock> product_stock_;
     std::shared_ptr<Output> output_obj_;
-    std::vector<std::unique_ptr<Employee>> employees_;
-    std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> roaming_clients_;
+    EmpCollection employees_;
+    std::shared_ptr<ClientList<T>> roaming_clients_;
     std::shared_ptr<ClientQueue<T>> help_queue_;
     ProductStock::iterator find_product_entry_(const std::shared_ptr<Product> &product) const;
     std::shared_ptr<Register<T>> get_least_popular_register_();
@@ -20,7 +23,7 @@ private:
 
 public:
     Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output);
-    const std::vector<std::shared_ptr<Register<T>>> &registers() const noexcept;
+    const RegCollection<T> &registers() const noexcept;
     const std::shared_ptr<ProductStock> &product_stock() const noexcept;
     const std::shared_ptr<Output> &output_obj() const noexcept;
     const std::shared_ptr<ClientQueue<T>> &help_queue() const noexcept;
@@ -28,12 +31,13 @@ public:
     void add_client(std::unique_ptr<Client<T>> client);
     unsigned short total_clients() const noexcept;
     unsigned short total_employees() const noexcept;
-    const std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> &roaming_clients();
+    const std::shared_ptr<ClientList<T>> &roaming_clients() const noexcept;
     void client_actions(R &random_engine);
     std::shared_ptr<Product> random_product(R &random_engine) const noexcept;
     void commence_work();
     void collect_receipts();
 };
+
 template <typename R, typename T>
 unsigned short Supermarket<R, T>::total_employees() const noexcept
 {
@@ -41,10 +45,11 @@ unsigned short Supermarket<R, T>::total_employees() const noexcept
 }
 
 template <typename R, typename T>
-const std::shared_ptr<std::list<std::unique_ptr<Client<T>>>> &Supermarket<R, T>::roaming_clients()
+inline const std::shared_ptr<ClientList<T>> &Supermarket<R, T>::roaming_clients() const noexcept
 {
     return this->roaming_clients_;
 }
+
 template <typename R, typename T>
 inline ProductStock::iterator Supermarket<R, T>::find_product_entry_(const std::shared_ptr<Product> &product) const
 {
@@ -97,7 +102,7 @@ Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<Pro
 }
 
 template <typename R, typename T>
-inline const std::vector<std::shared_ptr<Register<T>>> &Supermarket<R, T>::registers() const noexcept
+inline const RegCollection<T> &Supermarket<R, T>::registers() const noexcept
 {
     return this->registers_;
 }
@@ -257,7 +262,7 @@ inline void Supermarket<R, T>::commence_work()
 template <typename R, typename T>
 void Supermarket<R, T>::collect_receipts()
 {
-    std::deque<std::unique_ptr<Receipt>> total_receipts;
+    RegisterContents total_receipts;
     for (auto &cash_register : this->registers_)
     {
         for (auto &receipt : cash_register->receipts())

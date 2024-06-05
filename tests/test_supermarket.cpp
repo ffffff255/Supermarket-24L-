@@ -68,22 +68,21 @@ TEST_CASE("Client actions")
     supermarket.add_client(std::make_unique<Client<>>("John", "Client", 1));
     auto engine = std::minstd_rand(0);
     supermarket.client_actions(engine);
-    engine = std::minstd_rand(0);
     auto client = supermarket.roaming_clients()->begin();
     REQUIRE((*client)->current_action() == ClientAction::PickProduct);
     REQUIRE(*(*client)->desired_product() == *p1);
+    engine.seed(0);
     supermarket.client_actions(engine);
-    engine = std::minstd_rand(0);
+    engine.seed(0);
     supermarket.client_actions(engine);
-    engine = std::minstd_rand(0);
+    engine.seed(0);
     supermarket.client_actions(engine);
-    engine = std::minstd_rand(0);
     REQUIRE((*client)->current_action() == ClientAction::GoToLocation);
+    engine.seed(0);
     supermarket.client_actions(engine);
-    engine = std::minstd_rand(0);
     REQUIRE((*client)->current_action() == ClientAction::CheckPrice);
+    engine.seed(0);
     supermarket.client_actions(engine);
-    engine = std::minstd_rand(0);
     REQUIRE((*client)->current_action() == ClientAction::AddToCart);
 }
 TEST_CASE("Employee actions")

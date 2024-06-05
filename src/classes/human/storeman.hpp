@@ -2,6 +2,9 @@
 #include "../product.hpp"
 #include "employee.hpp"
 
+#define RESTOCK_TIME 3
+#define RESTOCK_AMOUNT 5
+
 // class for employees that replenish product stock
 class Storeman : public Employee
 {

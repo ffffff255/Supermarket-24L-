@@ -3,9 +3,6 @@
 #include "../errors.hpp"
 #include "storeman.hpp"
 
-#define RESTOCK_TIME 3
-#define RESTOCK_AMOUNT 5
-
 Storeman::Storeman(const std::string &name, const std::string &surname, const std::shared_ptr<ProductStock> &products) : Employee(name, surname)
 {
     if (products == nullptr)

@@ -11,7 +11,6 @@ private:
 public:
     ConfigReader(const std::string &file_name);
     Simulation<R, T> create_simulation();
-    ~ConfigReader();
 };
 
 template <typename R, typename T>
@@ -74,12 +73,6 @@ inline Simulation<R, T> ConfigReader<R, T>::create_simulation()
                       max_clients, U8P(std::stoi(min_spawn), std::stoi(max_spawn)), U8P(std::stoi(min_cart), std::stoi(max_cart)),
                       U8P(std::stoi(min_cash), std::stoi(max_cash)), U8P(std::stoi(min_ass), std::stoi(max_ass)), U8P(std::stoi(min_store), std::stoi(max_store)),
                       std::move(products));
-}
-
-template <typename R, typename T>
-inline ConfigReader<R, T>::~ConfigReader()
-{
-    this->file_.close();
 }
 
 /*

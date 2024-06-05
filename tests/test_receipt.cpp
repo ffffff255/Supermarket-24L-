@@ -8,6 +8,8 @@ TEST_CASE("Bill init")
 TEST_CASE("Invoice init")
 {
     REQUIRE_NOTHROW(Invoice(2));
+    auto invoice = Invoice(2);
+    REQUIRE(invoice.client_id() == 2);
 }
 TEST_CASE("Bill add product")
 {

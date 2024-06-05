@@ -33,3 +33,8 @@ TEST_CASE("Operators")
         REQUIRE(price1 != price3);
     }
 }
+TEST_CASE("Stringify price")
+{
+    auto price = Price(1000);
+    REQUIRE(std::string(price) == "10.00$$$");
+}

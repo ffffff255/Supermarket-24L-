@@ -49,6 +49,7 @@ TEST_CASE("Cart methods")
         REQUIRE(product2 == *(client.pop_cart()));
         REQUIRE(product == *(client.pop_cart()));
         REQUIRE(client.cart_empty());
+        REQUIRE_THROWS_AS(client.pop_cart(),EmptyCartError);
     }
 }
 void finish_client_action(Client<> &client, int num, bool run_last = true)

@@ -5,8 +5,11 @@
 TEST_CASE("Cashier init")
 {
     REQUIRE_NOTHROW(Cashier("John", "Cashier", std::make_shared<Register<>>()));
-    std::shared_ptr<Register<>> reg;
-    REQUIRE_THROWS_AS(Cashier("John", "Cashier", reg), NullPtrError);
+    auto reg = std::make_shared<Register<>>();
+    auto cs = Cashier("John", "Cashier", reg);
+    REQUIRE(reg->is_open());
+    std::shared_ptr<Register<>> invalid_reg;
+    REQUIRE_THROWS_AS(Cashier("John", "Cashier", invalid_reg), NullPtrError);
 }
 TEST_CASE("Cashier work")
 {

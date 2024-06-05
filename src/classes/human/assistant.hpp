@@ -41,6 +41,8 @@ void Assistant<T>::work(const std::shared_ptr<Output> &output)
         if (this->action_completed())
         {
             auto client = std::move(this->help_queue_->front());
+            if (client == nullptr)
+                throw NullPtrError(std::format("{} received null client ptr", std::string(*this)));
             if (client->desired_product() == nullptr)
                 throw NullPtrError(std::format("{} received {} with null desired product ptr", std::string(*this), std::string(*client)));
             this->help_queue_->pop();

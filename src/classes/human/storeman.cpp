@@ -7,6 +7,8 @@ Storeman::Storeman(const std::string &name, const std::string &surname, const st
 {
     if (products == nullptr)
         throw NullPtrError(std::format("{} received a null product stock ptr", std::string(*this)));
+    if (products->empty())
+        throw EmptyProductStockError(std::format("{} received an empty product stock", std::string(*this)));
     this->product_stock_ = products;
     this->action_time_ = RESTOCK_TIME;
 }

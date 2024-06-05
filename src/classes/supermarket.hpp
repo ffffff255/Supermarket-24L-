@@ -239,12 +239,9 @@ void Supermarket<R, T>::client_actions(R &random_engine)
                 {
                     this->get_least_popular_register_()->join_queue(std::move(client));
                 }
-                catch (const std::exception &e)
+                catch (const NoOpenRegistersError &e)
                 {
-                    if (this->output_obj_ != nullptr)
-                        *this->output_obj_ << e.what() << '\n';
-                    else
-                        std::cerr << e.what() << '\n';
+                    this->output_(std::format("{} tried to leave, but there are no open registers!\n", std::string(*client)));
                 }
             }
             else

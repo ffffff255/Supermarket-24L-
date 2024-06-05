@@ -11,7 +11,7 @@ src/classes/errors.cpp src/classes/output.cpp src/classes/price.cpp
 src/classes/product.cpp src/classes/section.cpp src/classes/vat.cpp)
 add_executable(test_human tests/human/test_assistant.cpp tests/human/test_cashier.cpp tests/human/test_client.cpp tests/human/test_human.cpp tests/human/test_storeman.cpp
 src/classes/human/human.cpp src/classes/human/employee.cpp src/classes/product.cpp src/classes/vat.cpp
-src/classes/actions/client_action.cpp src/classes/actions/cashier_action.cpp
+src/classes/actions/client_action.cpp src/classes/actions/cashier_action.cpp src/classes/errors.cpp src/classes/human/storeman.cpp
 src/classes/errors.cpp src/classes/section.cpp src/classes/price.cpp src/classes/receipt/invoice.cpp src/classes/receipt/receipt.cpp )
 add_executable(test_products tests/test_product.cpp
 src/classes/product.cpp src/classes/vat.cpp src/classes/actions/client_action.cpp

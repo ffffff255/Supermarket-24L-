@@ -11,11 +11,11 @@
 #define MAX_TICKS 100
 #define SPAWN_INTERVAL 5
 #define MAX_CLIENTS 25
-#define REG_RANGE 1, 5
-#define ASS_RANGE 1, 5
-#define STORE_RANGE 1, 5
-#define SPAWN_RANGE 2, 4
-#define CART_RANGE 1, 3
+#define SPAWN_RANGE U8P(0, 4)
+#define CART_RANGE U8P(0, 6)
+#define REG_RANGE U8P(1, 5)
+#define ASS_RANGE U8P(1, 5)
+#define STORE_RANGE U8P(1, 5)
 #define DEFAULT_PRODUCTS std::make_pair<std::shared_ptr<Product>, unsigned short>(std::make_shared<Product>(Section::Drink, "Apple Juice", 500, VAT::C), 12), \
                          std::make_pair<std::shared_ptr<Product>, unsigned short>(std::make_shared<Product>(Section::Snack, "Cookies", 1200, VAT::A), 15),    \
                          std::make_pair<std::shared_ptr<Product>, unsigned short>(std::make_shared<Product>(Section::Hygiene, "Shampoo", 2540, VAT::B), 10),  \
@@ -34,30 +34,33 @@ class Simulation
 {
 private:
     R random_engine_;
-    unsigned int max_ticks_;             // if 0, run until type limit reached? (or just don't run at all?)
-    unsigned int client_spawn_interval_; // if 0, no clients spawn beyond the initial ones
-    unsigned short max_clients_;         // max concurrent client amount, no limit if 0
-    U8P client_spawn_range_;             // no special cases for 0 as min/max
-    U8P client_cart_range_;              // no limit if 0, instead random chance to leave
-    U8P open_reg_range_;                 // min must be at least 1
-    U8P assistant_range_;                // min must be at least 1?
-    U8P storeman_range_;                 // min must be at least 1?
-    unsigned int millis_delay_;
+    unsigned int max_ticks_;                         // if 0, effectively don't run at all
+    unsigned int client_spawn_interval_;             // if 0, no clients spawn beyond the initial ones
+    unsigned short max_clients_;                     // max concurrent client amount, no limit if 0
+    U8P client_spawn_range_;                         // no special cases for 0 as min/max
+    U8P client_cart_range_;                          // no limit if 0, instead random chance to leave
+    U8P open_reg_range_;                             // min must be at least 1
+    U8P assistant_range_;                            // min must be at least 1?
+    U8P storeman_range_;                             // min must be at least 1?
     std::unique_ptr<Supermarket<R, T>> supermarket_; // smart ptr to avoid unnecessary constructor/operator definitions
-    void generate_supermarket_(const std::string &output_filepath);
+    void generate_supermarket_(std::shared_ptr<ProductStock> products);
     void spawn_clients_();
 
 public:
-    // Simulation() noexcept; // assumes that the default values won't cause errors, at least until we create validation functions
-    Simulation(const std::string &config_filepath = "config.txt", const std::string &output_filepath = "output.txt", const unsigned int &millis_delay = 0) noexcept;
+    Simulation();
+    Simulation(const R &random_engine,
+               const unsigned int &max_ticks, const unsigned int &client_spawn_interval,
+               const unsigned short &max_clients, const U8P &client_spawn_range, const U8P &client_cart_range,
+               const U8P &open_register_range, const U8P &assistant_range, const U8P &storeman_range,
+               const std::shared_ptr<ProductStock> &products);
+    void set_output(const std::shared_ptr<Output> &output) noexcept;
     void run();
 };
 
 template <typename R, typename T>
-void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
+void Simulation<R, T>::generate_supermarket_(std::shared_ptr<ProductStock> products)
 {
-    auto output = std::make_shared<Output>(output_filepath, this->millis_delay_);
-    this->supermarket_ = std::make_unique<Supermarket<R, T>>(this->open_reg_range_.second, std::make_shared<ProductStock>(ProductStock{DEFAULT_PRODUCTS}), output);
+    this->supermarket_ = std::make_unique<Supermarket<R, T>>(this->open_reg_range_.second, std::move(products));
     uint_fast8_t open_regs{this->open_reg_range_.first}, assistants{this->assistant_range_.first}, storemen{this->storeman_range_.first};
     uint_fast8_t reg_diff = this->open_reg_range_.second - this->open_reg_range_.first,
                  ass_diff = this->assistant_range_.second - this->assistant_range_.first,
@@ -93,11 +96,14 @@ void Simulation<R, T>::generate_supermarket_(const std::string &output_filepath)
 template <typename R, typename T>
 void Simulation<R, T>::spawn_clients_()
 {
+    if (this->client_spawn_range_.second == 0)
+        return;
     uint_fast8_t count{this->client_spawn_range_.first}, cart_min{this->client_cart_range_.first};
     uint_fast8_t count_diff = this->client_cart_range_.second - this->client_cart_range_.first, cart_diff = this->client_cart_range_.second - this->client_cart_range_.first;
     uint_fast8_t max_cart, type;
     std::string name, surname;
     bool wants_invoice;
+    std::unique_ptr<Client<T>> client;
     if (count_diff != 0)
         count += this->random_engine_() % count_diff;
     while (count != 0 && (this->supermarket_->total_clients() != this->max_clients_ || this->max_clients_ == 0))
@@ -110,33 +116,79 @@ void Simulation<R, T>::spawn_clients_()
         switch (type)
         {
         case 1:
-            this->supermarket_->add_client(std::make_unique<NewClient<T>>(name, surname, max_cart, wants_invoice));
+            client = std::make_unique<NewClient<T>>(name, surname, max_cart, wants_invoice);
             break;
         case 2:
-            this->supermarket_->add_client(std::make_unique<ScroogeClient<T>>(name, surname, max_cart, wants_invoice));
+            client = std::make_unique<ScroogeClient<T>>(name, surname, max_cart, wants_invoice);
             break;
         default: // just in case someone forgets to update CLIENT_TYPES
-            this->supermarket_->add_client(std::make_unique<Client<T>>(name, surname, max_cart, wants_invoice));
-            break;
+            client = std::make_unique<Client<T>>(name, surname, max_cart, wants_invoice);
         }
+        *this->supermarket_->output_obj() << std::format("{} entered the supermarket\n", std::string(*client));
+        this->supermarket_->add_client(std::move(client));
         --count;
     }
 }
 
 template <typename R, typename T>
-inline Simulation<R, T>::Simulation(const std::string &config_filepath, const std::string &output_filepath, const unsigned int &millis_delay) noexcept
-    : random_engine_{T(RAND_SEED)}, max_ticks_{MAX_TICKS}, client_spawn_interval_{SPAWN_INTERVAL}, max_clients_{MAX_CLIENTS},
-      client_spawn_range_{SPAWN_RANGE}, client_cart_range_{CART_RANGE}, open_reg_range_{REG_RANGE}, assistant_range_{ASS_RANGE},
-      storeman_range_{STORE_RANGE}, millis_delay_{millis_delay}
+inline Simulation<R, T>::Simulation() : Simulation<R, T>(R(T(RAND_SEED)),
+                                                         MAX_TICKS, SPAWN_INTERVAL,
+                                                         MAX_CLIENTS, SPAWN_RANGE, CART_RANGE,
+                                                         REG_RANGE, ASS_RANGE, STORE_RANGE,
+                                                         std::make_shared<ProductStock>(ProductStock{DEFAULT_PRODUCTS})) {}
+
+template <typename R, typename T>
+Simulation<R, T>::Simulation(const R &random_engine,
+                             const unsigned int &max_ticks, const unsigned int &client_spawn_interval,
+                             const unsigned short &max_clients, const U8P &client_spawn_range, const U8P &client_cart_range,
+                             const U8P &open_register_range, const U8P &assistant_range, const U8P &storeman_range,
+                             const std::shared_ptr<ProductStock> &products)
+    : random_engine_{random_engine}, max_ticks_{max_ticks}, client_spawn_interval_{client_spawn_interval}, max_clients_{max_clients}
 {
-    this->generate_supermarket_(output_filepath);
+    if (client_spawn_range.second < client_spawn_range.first)
+        throw RangeError("Invalid client spawn range");
+    if (client_cart_range.second < client_cart_range.first)
+        throw RangeError("Invalid client cart range");
+    if (open_register_range.second < open_register_range.first)
+        throw RangeError("Invalid open register range");
+    if (open_register_range.first == 0)
+        throw MinimumEmployeeError("Simulation must have at least 1 open register");
+    if (assistant_range.second < assistant_range.first)
+        throw RangeError("Invalid assistant range");
+    if (assistant_range.first == 0)
+        throw MinimumEmployeeError("Simulation must have at least 1 active assistant");
+    if (storeman_range.second < storeman_range.first)
+        throw RangeError("Invalid storeman range");
+    if (storeman_range.first == 0)
+        throw MinimumEmployeeError("Simulation must have at least 1 active storeman");
+    if (products == nullptr)
+        throw NullPtrError("Simulation received null product stock ptr");
+    if (products->empty())
+        throw EmptyProductStockError("Simulation received empty product stock");
+    for (const auto &entry : *products)
+        if (entry.first == nullptr)
+            throw NullPtrError("Simulation received product stock with a nullptr entry");
+    this->client_spawn_range_ = client_spawn_range;
+    this->client_cart_range_ = client_cart_range;
+    this->open_reg_range_ = open_register_range;
+    this->assistant_range_ = assistant_range;
+    this->storeman_range_ = storeman_range;
+    this->generate_supermarket_(std::move(products));
+}
+
+template <typename R, typename T>
+inline void Simulation<R, T>::set_output(const std::shared_ptr<Output> &output) noexcept
+{
+    this->supermarket_->set_output(output);
 }
 
 template <typename R, typename T>
 void Simulation<R, T>::run()
 {
+    if (this->max_ticks_ == 0)
+        return;
     this->spawn_clients_();
-    if (this->client_spawn_interval_ == 0) // special case for no further client spawns
+    if (this->client_spawn_interval_ == 0 || this->client_spawn_range_.second == 0) // special case for no further client spawns
     {
         for (unsigned int i = 1; i <= this->max_ticks_; ++i)
         {

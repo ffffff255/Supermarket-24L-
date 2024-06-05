@@ -1,31 +1,20 @@
-#include "classes/simulation.hpp"
-int main(int argc, char *argv[])
+#include "classes/config_reader.hpp"
+
+int main(int argc, char *argv[]) // arguments: config_filepath, output_filepath, output_delay_ms
 {
-    Simulation sim;
+    std::string config_filepath{"config.txt"}, output_filepath{"output.txt"};
+    unsigned short output_delay_ms{0};
     switch (argc)
     {
-    case 2:
-        sim = Simulation(argv[1]);
-        break;
-    case 3:
-        sim = Simulation(argv[1], argv[2]);
-        break;
     case 4:
-        try
-        {
-            unsigned int delay = std::stoi(argv[3]);
-            sim = Simulation(argv[1], argv[2], delay);
-        }
-        catch (const std::invalid_argument &e)
-        {
-            std::cerr << e.what() << '\n';
-            sim = Simulation(argv[1], argv[2]);
-        }
-        break;
-    default:
-        sim = Simulation();
-        break;
+        output_delay_ms = std::stoi(argv[3]);
+    case 3:
+        output_filepath = argv[2];
+    case 2:
+        config_filepath = argv[1];
     }
+    Simulation<> sim = ConfigReader<>(config_filepath).create_simulation();
+    sim.set_output(std::make_shared<Output>(output_filepath, output_delay_ms));
     sim.run();
     return 0;
 }

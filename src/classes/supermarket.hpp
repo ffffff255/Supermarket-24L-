@@ -22,11 +22,12 @@ private:
     void output_(const std::string &msg) const noexcept;
 
 public:
-    Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output);
+    Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr);
     const RegCollection<T> &registers() const noexcept;
     const std::shared_ptr<ProductStock> &product_stock() const noexcept;
     const std::shared_ptr<Output> &output_obj() const noexcept;
     const std::shared_ptr<ClientQueue<T>> &help_queue() const noexcept;
+    void set_output(const std::shared_ptr<Output> &output) noexcept;
     void add_employee(std::unique_ptr<Employee> employee);
     void add_client(std::unique_ptr<Client<T>> client);
     unsigned short total_clients() const noexcept;
@@ -87,13 +88,15 @@ inline void Supermarket<R, T>::output_(const std::string &msg) const noexcept
 }
 
 template <typename R, typename T>
-Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr, const std::shared_ptr<Output> &output) : output_obj_{output}, roaming_clients_{std::make_shared<std::list<std::unique_ptr<Client<T>>>>()}, help_queue_{std::make_shared<ClientQueue<T>>()}
+Supermarket<R, T>::Supermarket(uint_fast8_t total_registers, std::shared_ptr<ProductStock> products_ptr) : roaming_clients_{std::make_shared<std::list<std::unique_ptr<Client<T>>>>()}, help_queue_{std::make_shared<ClientQueue<T>>()}
 {
+    if (total_registers == 0)
+        throw MinimumEmployeeError("Supermarket must have at least 1 register");
     if (products_ptr->empty())
-        throw EmptyProductStockError();
+        throw EmptyProductStockError("Supermarket received empty product stock");
     for (const ProductEntry &entry : *products_ptr)
         if (entry.first == nullptr)
-            throw NullPtrError("The supermarket product stock contains null entries");
+            throw NullPtrError("Supermarket received product stock with a nullptr entry");
     this->product_stock_ = products_ptr;
     while (total_registers != 0)
     {
@@ -124,6 +127,12 @@ template <typename R, typename T>
 inline const std::shared_ptr<ClientQueue<T>> &Supermarket<R, T>::help_queue() const noexcept
 {
     return this->help_queue_;
+}
+
+template <typename R, typename T>
+inline void Supermarket<R, T>::set_output(const std::shared_ptr<Output> &output) noexcept
+{
+    this->output_obj_ = output;
 }
 
 template <typename R, typename T>

@@ -18,18 +18,18 @@ TEST_CASE("Supermarket init")
     {
         auto ps = std::make_shared<ProductStock>();
         ps->push_back(std::make_pair(std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A), 5));
-        REQUIRE_NOTHROW(Supermarket(2, ps, nullptr));
-        REQUIRE_NOTHROW(Supermarket(2, ps, std::make_shared<Output>("s.txt")));
-        auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+        REQUIRE_NOTHROW(Supermarket(2, ps));
+        auto supermarket = Supermarket(2, ps);
         REQUIRE(supermarket.roaming_clients()->empty());
         REQUIRE(supermarket.help_queue()->empty());
     }
     SECTION("Invalid")
     {
         auto ps = std::make_shared<ProductStock>();
-        REQUIRE_THROWS_AS(Supermarket(2, ps, nullptr), EmptyProductStockError);
+        REQUIRE_THROWS_AS(Supermarket(2, ps), EmptyProductStockError);
         ps->push_back(std::make_pair(nullptr, 5));
-        REQUIRE_THROWS_AS(Supermarket(2, ps, nullptr), NullPtrError);
+        REQUIRE_THROWS_AS(Supermarket(2, ps), NullPtrError);
+        REQUIRE_THROWS_AS(Supermarket(0, ps), MinimumEmployeeError);
     }
 }
 TEST_CASE("Add humans")
@@ -38,7 +38,7 @@ TEST_CASE("Add humans")
     {
         auto ps = std::make_shared<ProductStock>();
         ps->push_back(std::make_pair(std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A), 5));
-        auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+        auto supermarket = Supermarket(2, ps);
         supermarket.add_employee(std::make_unique<Cashier<>>("John", "Cashier", supermarket.registers()[0]));
         supermarket.add_employee(std::make_unique<Assistant<>>("John", "Assistant", supermarket.help_queue(), supermarket.roaming_clients()));
         supermarket.add_employee(std::make_unique<Storeman>("John", "Storeman", supermarket.product_stock()));
@@ -48,7 +48,7 @@ TEST_CASE("Add humans")
     {
         auto ps = std::make_shared<ProductStock>();
         ps->push_back(std::make_pair(std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A), 5));
-        auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+        auto supermarket = Supermarket(2, ps);
         supermarket.add_client(std::make_unique<Client<>>("John", "Client"));
         supermarket.add_client(std::make_unique<Client<>>("John", "Client"));
         supermarket.add_client(std::make_unique<Client<>>("John", "Client"));
@@ -62,7 +62,7 @@ TEST_CASE("Random product")
     auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
     ps->push_back(std::make_pair(p1, 5));
     ps->push_back(std::make_pair(p2, 5));
-    auto supermarket = Supermarket<int()>(2, ps, std::make_shared<Output>("s.txt"));
+    auto supermarket = Supermarket<int()>(2, ps);
     REQUIRE(*supermarket.random_product(get_num) == *p1);
 }
 
@@ -75,7 +75,7 @@ TEST_CASE("Client actions")
         auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
         ps->push_back(std::make_pair(p1, 5));
         ps->push_back(std::make_pair(p2, 5));
-        auto supermarket = Supermarket<int()>(1, ps, std::make_shared<Output>("s.txt"));
+        auto supermarket = Supermarket<int()>(1, ps);
 
         supermarket.add_client(std::make_unique<Client<>>("John", "Client", 1));
         supermarket.add_employee(std::make_unique<Cashier<>>("John", "Cashier", supermarket.registers()[0]));
@@ -114,7 +114,7 @@ TEST_CASE("Client actions")
         auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
         ps->push_back(std::make_pair(p1, 5));
         ps->push_back(std::make_pair(p2, 5));
-        auto supermarket = Supermarket<int()>(1, ps, std::make_shared<Output>("s.txt"));
+        auto supermarket = Supermarket<int()>(1, ps);
         supermarket.add_client(std::make_unique<Client<>>("John", "Client", 1));
         auto client = supermarket.roaming_clients()->begin();
         do
@@ -136,7 +136,7 @@ TEST_CASE("Employee actions")
     auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
     ps->push_back(std::make_pair(p1, 5));
     // ps->push_back(std::make_pair(p2, 5));
-    auto supermarket = Supermarket<int()>(1, ps, std::make_shared<Output>("s.txt"));
+    auto supermarket = Supermarket<int()>(1, ps);
     supermarket.add_client(std::make_unique<Client<>>("John", "Client", 1));
     supermarket.add_employee(std::make_unique<Cashier<>>("John", "Cashier", supermarket.registers()[0]));
     supermarket.add_employee(std::make_unique<Assistant<>>("John", "Assistant", supermarket.help_queue(), supermarket.roaming_clients()));
@@ -168,7 +168,7 @@ TEST_CASE("Collect receipts")
     auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
     ps->push_back(std::make_pair(p1, 5));
     ps->push_back(std::make_pair(p2, 5));
-    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+    auto supermarket = Supermarket(2, ps);
     auto receipt1 = std::make_unique<Receipt>();
     auto receipt2 = std::make_unique<Receipt>();
     receipt1->add_product(p1);

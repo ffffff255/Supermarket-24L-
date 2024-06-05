@@ -1,4 +1,4 @@
-#include "../includes/catch_amalgamated.hpp"
+#include "../../includes/catch_amalgamated.hpp"
 
 TEST_CASE("Storeman init")
 {

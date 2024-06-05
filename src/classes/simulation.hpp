@@ -6,6 +6,7 @@
 #include "supermarket.hpp"
 #include "human/scrooge_client.hpp"
 #include "human/new_client.hpp"
+
 #define CLIENT_TYPES 3
 #define RAND_SEED std::chrono::system_clock::now().time_since_epoch().count()
 #define MAX_TICKS 100
@@ -189,26 +190,27 @@ void Simulation<R, T>::run()
     if (this->max_ticks_ == 0)
         return; // effectively don't run at all
     this->spawn_clients_();
+    unsigned int i{0};
     if (this->supermarket_->output_obj() != nullptr)
     {
         if (this->client_spawn_interval_ != 0 && this->client_spawn_range_.second != 0)
         {
-            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            while (i!=this->max_ticks_)
             {
                 this->supermarket_->client_actions(this->random_engine_);
                 this->supermarket_->commence_work();
-                *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
+                *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", ++i, this->max_ticks_);
                 if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
                     this->spawn_clients_();
             }
         }
         else // special case for no further client spawns
         {
-            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            while (i!=this->max_ticks_)
             {
                 this->supermarket_->client_actions(this->random_engine_);
                 this->supermarket_->commence_work();
-                *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", i, this->max_ticks_);
+                *(this->supermarket_->output_obj()) << std::format("\t[End of iteration {}/{}]\n", ++i, this->max_ticks_);
             }
         }
         this->supermarket_->collect_receipts();
@@ -217,20 +219,21 @@ void Simulation<R, T>::run()
     {
         if (this->client_spawn_interval_ != 0 && this->client_spawn_range_.second != 0)
         {
-            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            while (i!=this->max_ticks_)
             {
                 this->supermarket_->client_actions(this->random_engine_);
                 this->supermarket_->commence_work();
-                if (i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
+                if (++i % this->client_spawn_interval_ == 0) // causes the .spawn_clients() method to be called every n interval
                     this->spawn_clients_();
             }
         }
         else // special case for no further client spawns
         {
-            for (unsigned int i = 1; i != this->max_ticks_; ++i)
+            while (i!=this->max_ticks_)
             {
                 this->supermarket_->client_actions(this->random_engine_);
                 this->supermarket_->commence_work();
+                ++i;
             }
         }
     }

@@ -2,6 +2,8 @@
 #include <string>
 #include <istream>
 
+#define CURRENCY_SYMBOL '$'
+
 // class for formatting price display
 class Price
 {

@@ -19,7 +19,7 @@ void Storeman::work(const std::shared_ptr<Output> &output)
                                       { return lhs.second < rhs.second; });
         least->second += RESTOCK_AMOUNT;
         if (output != nullptr)
-            *output << std::format("{} restocked {} by {} units\n", std::string(*this), std::string(*least->first), RESTOCK_AMOUNT);
+            *output << std::format("{} restocked {} by {} unit{}\n", std::string(*this), std::string(*least->first), RESTOCK_AMOUNT, (RESTOCK_AMOUNT!=1)?"s":"");
         this->action_time_ = RESTOCK_TIME;
     }
     --this->action_time_;

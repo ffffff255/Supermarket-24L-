@@ -6,12 +6,15 @@ int main(int argc, char *argv[]) // arguments: config_filepath, output_filepath,
     unsigned short output_delay_ms{0};
     switch (argc)
     {
+    default: // more arguments aren't excepted but shouldn't be a problem
     case 4:
         output_delay_ms = std::stoi(argv[3]);
     case 3:
         output_filepath = argv[2];
     case 2:
         config_filepath = argv[1];
+    case 1:
+    // case 0 isn't really possible
     }
     Simulation<> sim = ConfigReader<>(config_filepath).create_simulation();
     sim.set_output(std::make_shared<Output>(output_filepath, output_delay_ms));

@@ -4,6 +4,14 @@
 #include "../src/classes/human/assistant.hpp"
 #include "../src/classes/human/storeman.hpp"
 #include <functional>
+int get_num()
+{
+    return 0;
+}
+int get_num2()
+{
+    return 2;
+}
 TEST_CASE("Supermarket init")
 {
     SECTION("Valid")
@@ -54,18 +62,10 @@ TEST_CASE("Random product")
     auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
     ps->push_back(std::make_pair(p1, 5));
     ps->push_back(std::make_pair(p2, 5));
-    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
-    auto engine = std::minstd_rand(0);
-    REQUIRE(*supermarket.random_product(engine) == *p2);
+    auto supermarket = Supermarket<int()>(2, ps, std::make_shared<Output>("s.txt"));
+    REQUIRE(*supermarket.random_product(get_num) == *p1);
 }
-int get_num()
-{
-    return 0;
-}
-int get_num2()
-{
-    return 2;
-}
+
 TEST_CASE("Client actions")
 {
     SECTION("Check price")

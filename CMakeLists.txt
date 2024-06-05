@@ -35,6 +35,18 @@ src/classes/price.cpp
 src/classes/section.cpp
 src/classes/output.cpp
 src/classes/errors.cpp)
+add_executable(test_simulation tests/test_simulation.cpp
+src/classes/human/human.cpp src/classes/human/employee.cpp
+src/classes/human/storeman.cpp
+src/classes/product.cpp src/classes/vat.cpp
+src/classes/actions/client_action.cpp
+src/classes/actions/cashier_action.cpp
+src/classes/receipt/receipt.cpp src/classes/receipt/invoice.cpp
+src/classes/simulation.hpp
+src/classes/price.cpp
+src/classes/section.cpp
+src/classes/output.cpp
+src/classes/errors.cpp)
 find_package(Catch2 3 REQUIRED)
 
 target_link_libraries(test_human PRIVATE Catch2::Catch2WithMain)
@@ -43,3 +55,4 @@ target_link_libraries(test_register PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_price PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_receipt PRIVATE Catch2::Catch2WithMain)
 target_link_libraries(test_supermarket PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(test_simulation PRIVATE Catch2::Catch2WithMain)

@@ -59,21 +59,46 @@ TEST_CASE("Random product")
 }
 TEST_CASE("Client actions")
 {
-    SECTION("Clients")
-    {
-        auto ps = std::make_shared<ProductStock>();
-        auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
-        auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
-        ps->push_back(std::make_pair(p1, 5));
-        ps->push_back(std::make_pair(p2, 5));
-        auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
-        supermarket.add_client(std::make_unique<Client<>>("John", "Client"));
-        auto engine = std::minstd_rand(0);
-        supermarket.client_actions(engine);
-        auto client = supermarket.roaming_clients()->begin();
-        REQUIRE((*client)->current_action() == ClientAction::PickProduct);
-        REQUIRE(*(*client)->desired_product() == *p1);
-    }
+    auto ps = std::make_shared<ProductStock>();
+    auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+    auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
+    ps->push_back(std::make_pair(p1, 5));
+    ps->push_back(std::make_pair(p2, 5));
+    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+    supermarket.add_client(std::make_unique<Client<>>("John", "Client", 1));
+    auto engine = std::minstd_rand(0);
+    supermarket.client_actions(engine);
+    engine = std::minstd_rand(0);
+    auto client = supermarket.roaming_clients()->begin();
+    REQUIRE((*client)->current_action() == ClientAction::PickProduct);
+    REQUIRE(*(*client)->desired_product() == *p1);
+    supermarket.client_actions(engine);
+    engine = std::minstd_rand(0);
+    supermarket.client_actions(engine);
+    engine = std::minstd_rand(0);
+    supermarket.client_actions(engine);
+    engine = std::minstd_rand(0);
+    REQUIRE((*client)->current_action() == ClientAction::GoToLocation);
+    supermarket.client_actions(engine);
+    engine = std::minstd_rand(0);
+    REQUIRE((*client)->current_action() == ClientAction::CheckPrice);
+    supermarket.client_actions(engine);
+    REQUIRE((*client)->current_action() == ClientAction::CheckPrice);
+    engine = std::minstd_rand(0);
+}
+TEST_CASE("Employee actions")
+{
+    auto ps = std::make_shared<ProductStock>();
+    auto p1 = std::make_shared<Product>(Section::Alcohol, "Name", 100, VAT::A);
+    auto p2 = std::make_shared<Product>(Section::BakedGoods, "Name2", 120, VAT::B);
+    ps->push_back(std::make_pair(p1, 5));
+    // ps->push_back(std::make_pair(p2, 5));
+    auto supermarket = Supermarket(2, ps, std::make_shared<Output>("s.txt"));
+    supermarket.add_client(std::make_unique<Client<>>("John", "Client"));
+    supermarket.add_employee(std::make_unique<Cashier<>>("John", "Cashier", supermarket.registers()[0]));
+    supermarket.add_employee(std::make_unique<Assistant<>>("John", "Assistant", supermarket.help_queue(), supermarket.roaming_clients()));
+    supermarket.add_employee(std::make_unique<Storeman>("John", "Storeman", supermarket.product_stock()));
+    (*supermarket.roaming_clients()->begin())->set_action(ClientAction::AskQuestion);
 }
 TEST_CASE("Collect receipts")
 {

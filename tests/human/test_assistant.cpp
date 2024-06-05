@@ -7,7 +7,7 @@ TEST_CASE("Assistant init")
     std::shared_ptr<ClientQueue<>> help_q;
     std::shared_ptr<std::list<std::unique_ptr<Client<>>>> client_l;
     REQUIRE_NOTHROW(Assistant("John", "Cashier", std::make_shared<ClientQueue<>>(), std::make_shared<std::list<std::unique_ptr<Client<>>>>()));
-    REQUIRE_THROWS(Assistant("John", "Cashier", help_q, client_l));
+    REQUIRE_THROWS_AS(Assistant("John", "Cashier", help_q, client_l), NullPtrError);
 }
 TEST_CASE("Assistant work")
 {

@@ -83,8 +83,8 @@ TEST_CASE("Client actions")
     engine = std::minstd_rand(0);
     REQUIRE((*client)->current_action() == ClientAction::CheckPrice);
     supermarket.client_actions(engine);
-    REQUIRE((*client)->current_action() == ClientAction::CheckPrice);
     engine = std::minstd_rand(0);
+    REQUIRE((*client)->current_action() == ClientAction::AddToCart);
 }
 TEST_CASE("Employee actions")
 {

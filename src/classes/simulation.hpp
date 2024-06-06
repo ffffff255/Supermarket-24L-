@@ -41,8 +41,8 @@ private:
     U8P client_spawn_range_;                         // no special cases for 0 as min/max
     U8P client_cart_range_;                          // no limit if 0, instead random chance to leave
     U8P open_reg_range_;                             // min must be at least 1
-    U8P assistant_range_;                            // min must be at least 1?
-    U8P storeman_range_;                             // min must be at least 1?
+    U8P assistant_range_;                            // min must be at least 1
+    U8P storeman_range_;                             // min must be at least 1
     std::unique_ptr<Supermarket<R, T>> supermarket_; // smart ptr to avoid unnecessary constructor/operator definitions
     void generate_supermarket_(std::shared_ptr<ProductStock> products);
     void spawn_clients_();
